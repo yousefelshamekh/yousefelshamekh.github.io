@@ -391,7 +391,7 @@ function product(id){
   <h1>${esc(p.name)}</h1>
   <div class="price">${fmt(p.price)}</div>
   <div class="facts">
-   ${p.facts.map(f=>`<div class="f"><span>${f[0]}</span><span class="${/\d/.test(f[1])?"num":""}">${f[1]}</span></div>`).join("")}
+   ${p.facts.map(f=>`<div class="f"><span>${f[0]}</span><span class="${/^[\d\s.,×A-Za-z-]+$/.test(f[1])?"num":""}">${f[1]}</span></div>`).join("")}
    <div class="f"><span>الضمان</span><span>ضمان مسلم جروب</span></div>
    <div class="f"><span>الدفع</span><span>عند الاستلام أو انستاباي</span></div>
   </div>
