@@ -686,6 +686,7 @@ function shop(id){
 function product(id){
  const p=P.find(x=>x.id===id); if(!p) return home();
  vtId=id; vtUsed=true;
+ const out=pkg()===10&&p.stock===0;
  let slides=p.imgs.map((u,i)=>`<div class="slide"><img${i===0?' class="vt"':""} src="${u}" alt="" decoding="async"></div>`);
  if(p.stages){
   slides.push(`<div class="slide poster"><div class="big num">7</div><div class="cap">مراحل تنقية</div><small>من أول الرمل والصدأ لحد الطعم والريحة</small></div>`);
@@ -704,7 +705,7 @@ function product(id){
    <div class="crumb"><a href="#/">الرئيسية</a><span>‹</span><a href="#/c/${p.cat}">${CATS[p.cat].t}</a></div>
    <h1>${esc(p.name)}</h1>
    <div class="price">${fmt(p.price)}</div>
-   ${p.stock===0?`<p class="stock-l warn r">خلص دلوقتي. كلمنا واتساب نعرّفك أول ما يرجع.</p>`:p.stock!=null&&p.stock<=3?`<p class="stock-l warn">فاضل <span class="num">${p.stock}</span> بس</p>`:""}
+   ${out?`<p class="stock-l warn r">غير متوفر دلوقتي</p>`:""}
    <p class="assure">ضمان مسلم جروب على المنتج. الدفع عند الاستلام أو انستاباي.</p>
    <div class="facts">${(p.facts||[]).map(f=>`<div class="f"><span>${f[0]}</span><span class="${/^[\d\s.,×A-Za-z-]+$/.test(f[1])?"num":""}">${f[1]}</span></div>`).join("")}${p.brand?`<div class="f"><span>الماركة</span><span>${esc(p.brand)}</span></div>`:""}</div>
    ${feats}
@@ -713,7 +714,7 @@ function product(id){
    <h2 class="h-m rel-h">ممكن يعجبك</h2>
    <div class="rail">${related.map(card).join("")}</div>
   </main>
-  <div class="buybar"><div class="pp-p"><small>السعر</small><b>${fmt(p.price)}</b></div><button class="btn btn-ink" ${p.stock===0?"disabled":""} onclick="openOrder('${p.id}')">${p.stock===0?"مش متوفر":"اطلب دلوقتي"}</button></div>
+  <div class="buybar"><div class="pp-p"><small>السعر</small><b>${fmt(p.price)}</b></div><button class="btn btn-ink" ${out?"disabled":""} onclick="openOrder('${p.id}')">${out?"غير متوفر":"اطلب دلوقتي"}</button></div>
  </div>`;
  const g=$("#gal"), segs=$("#segs");
  if(segs)segSync(g,segs);
@@ -892,42 +893,43 @@ function aToday(){
   ${sec("تذكيرات الأسبوع",rem.map(r=>remRow(r,sent)).join(""),'<a href="#/admin/clients">كل العملاء</a>')}`;
 }
 function aProducts(){
+ const full=pkg()===10;
  return `<div class="a-hd"><div><h1 class="a-h1">المنتجات</h1><p class="a-q">إيه المعروض في المحل؟</p></div><button class="btn btn-line sm" onclick="openProd()">ضيف منتج</button></div>
-  <div style="margin-top:14px;border-top:1px solid var(--line)">${P.map(p=>`<div class="prow ${p.hidden?"off":""}"><button class="prow-m" onclick="openProd('${p.id}')"><img src="${p.imgs[0]}" alt="" loading="lazy"><span><b>${esc(p.name)}</b><small>${fmt(p.price)}${p.stock!=null?"، "+stk(p):""}</small></span></button><button class="sw" role="switch" aria-checked="${!p.hidden}" aria-label="معروض في الموقع" onclick="togProd('${p.id}',this)"></button></div>`).join("")}</div>`;
+  <div style="margin-top:14px;border-top:1px solid var(--line)">${P.map(p=>`<div class="prow ${p.hidden?"off":""}"><button class="prow-m" onclick="openProd('${p.id}')"><img src="${p.imgs[0]}" alt="" loading="lazy"><span><b>${esc(p.name)}</b><small>${fmt(p.price)}${full&&p.stock!=null?"، "+stk(p):""}</small></span></button><button class="sw" role="switch" aria-checked="${!p.hidden}" aria-label="معروض في الموقع" onclick="togProd('${p.id}',this)"></button></div>`).join("")}</div>`;
 }
 function togProd(id,el){const p=P.find(x=>x.id===id);p.hidden=!p.hidden;saveProd(p);el.setAttribute("aria-checked",!p.hidden);el.parentElement.classList.toggle("off",p.hidden);toast(p.hidden?"اتخفى من الموقع":"بقى معروض في الموقع")}
 const pInt=s=>{const v=$(s).value.replace(/\D/g,"");return v===""?NaN:parseInt(v,10)};
 function openProd(id){
- const p=id?P.find(x=>x.id===id):null, v=k=>p&&p[k]!=null?p[k]:"";
+ const full=pkg()===10, p=id?P.find(x=>x.id===id):null, v=k=>p&&p[k]!=null?p[k]:"";
  const num=(i,l,k,e)=>`<div class="fld"><label for="${i}">${l}</label><input id="${i}" type="tel" inputmode="numeric" dir="ltr" style="text-align:right" value="${v(k)}"><div class="err">${e}</div></div>`;
  openSheet(`${sheetHead(p?"عدّل المنتج":"ضيف منتج",p?"التعديل بيظهر في الموقع على طول":"هيظهر في الموقع أول ما تحفظ")}
   <div class="fld"><label for="p-n">اسم المنتج</label><input id="p-n" value="${p?esc(p.name):""}"><div class="err">اكتب اسم المنتج.</div></div>
-  <div class="two">${num("p-p","سعر البيع","price","اكتب السعر.")}${num("p-k","التكلفة عليك","cost","اكتب التكلفة.")}</div>
+  ${full?`<div class="two">${num("p-p","سعر البيع","price","اكتب السعر.")}${num("p-k","التكلفة عليك","cost","اكتب التكلفة.")}</div>
   <div class="pft" id="p-f"></div>
-  ${num("p-s","المخزون، كام قطعة عندك","stock","اكتب عدد القطع.")}
+  ${num("p-s","المخزون، كام قطعة عندك","stock","اكتب عدد القطع.")}`:num("p-p","سعر البيع","price","اكتب السعر.")}
   ${p?"":`<div class="fld"><div class="lb">القسم</div><div class="opts" id="p-c"><button class="opt on" data-v="filters">فلاتر</button><button class="opt" data-v="ac">تكييفات</button><button class="opt" data-v="cams">كاميرات</button></div></div>
   <div class="fld" id="p-if"><div class="lb">صورة المنتج</div><label class="upl on"><div class="box" style="margin-top:0"><input type="file" accept="image/*" id="p-i"><b style="color:var(--ink)" id="p-il">اختار صورة</b><div>الأفضل تكون على خلفية بيضا</div></div></label><div class="err">اختار صورة للمنتج.</div></div>`}
   <button class="btn btn-ink" onclick="saveProdForm(${p?`'${p.id}'`:""})">احفظ</button>`);
  const upd=()=>{const a=pInt("#p-p"),b=pInt("#p-k");$("#p-f").innerHTML=(a>0&&!isNaN(b))?`الربح في القطعة ${fmt(a-b)}`:""};
- ["#p-p","#p-k"].forEach(s=>$(s).addEventListener("input",upd));upd();
+ if(full){["#p-p","#p-k"].forEach(s=>$(s).addEventListener("input",upd));upd()}
  if(!p){optGroup($("#p-c"));$("#p-i").addEventListener("change",e=>{if(e.target.files[0])$("#p-il").textContent=e.target.files[0].name})}
 }
 function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const m=720,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.85))};im.src=r.result};r.readAsDataURL(file)})}
 async function saveProdForm(id){
- const n=$("#p-n"),name=n.value.trim(),price=pInt("#p-p"),cost=pInt("#p-k"),stock=pInt("#p-s");
+ const full=pkg()===10,n=$("#p-n"),name=n.value.trim(),price=pInt("#p-p"),cost=full?pInt("#p-k"):NaN,stock=full?pInt("#p-s"):NaN;
  const bad=(s,c)=>$(s).parentElement.classList.toggle("bad",c);
- bad("#p-n",!name);bad("#p-p",!(price>0));bad("#p-k",isNaN(cost));bad("#p-s",isNaN(stock));
- if(!name||!(price>0)||isNaN(cost)||isNaN(stock))return;
- if(id){const p=P.find(x=>x.id===id);Object.assign(p,{name,price,cost,stock});saveProd(p);closeSheet();aView();toast("اتحفظ");return}
+ bad("#p-n",!name);bad("#p-p",!(price>0));if(full){bad("#p-k",isNaN(cost));bad("#p-s",isNaN(stock))}
+ if(!name||!(price>0)||(full&&(isNaN(cost)||isNaN(stock))))return;
+ if(id){const p=P.find(x=>x.id===id);Object.assign(p,full?{name,price,cost,stock}:{name,price});saveProd(p);closeSheet();aView();toast("اتحفظ");return}
  const f=$("#p-i").files[0]; $("#p-if").classList.toggle("bad",!f); if(!f)return;
  let img; try{img=await shrink(f)}catch(e){$("#p-if").classList.add("bad");return}
  const cat=$("#p-c .opt.on").dataset.v;
- const p={id:"c"+Date.now(),custom:true,cat,brand:"",name,price,cost,stock,imgs:[img],feats:[],facts:[],filter:cat==="filters",ac:cat==="ac"};
+ const p={id:"c"+Date.now(),custom:true,cat,brand:"",name,price,...(full?{cost,stock}:{}),imgs:[img],feats:[],facts:[],filter:cat==="filters",ac:cat==="ac"};
  P.push(p);saveProd(p);closeSheet();
  if(aSub==="products")aView();else{fwd=true;location.hash="#/admin/products"}
  toast("المنتج اتضاف وبقى في الموقع");
 }
-function setSt(i,st,msg){const l=orders();l[i].st=st;store.set("orders",l);if(st==="ok"&&l[i].type==="order"){const p=P.find(x=>x.id===l[i].pid);if(p&&p.stock>0){p.stock--;saveProd(p)}}closeSheet();aView();toast(msg)}
+function setSt(i,st,msg){const l=orders();l[i].st=st;store.set("orders",l);if(st==="ok"&&l[i].type==="order"&&pkg()===10){const p=P.find(x=>x.id===l[i].pid);if(p&&p.stock>0){p.stock--;saveProd(p)}}closeSheet();aView();toast(msg)}
 function openOrderA(i){
  const o=orders()[i], st=o.st||"new";
  const act=st==="new"?`<button class="btn btn-ink" onclick="setSt(${i},'ok','الطلب اتأكد')">${o.pay==="ip"?"التحويل وصل، أكّد الطلب":"أكّد الطلب"}</button>`:st==="ok"?`<button class="btn btn-ink" onclick="setSt(${i},'done','اتسجّل إنه اتسلّم')">اتسلّم للعميل</button>`:"";
@@ -952,6 +954,9 @@ function aOrders(){
   ${l.length?l.map(x=>oTab==="orders"?ordRow(x.o,x.i):bookRow(x.o,x.i)).join(""):`<div class="empty">${oTab==="orders"?"مفيش طلبات لسه.":"مفيش حجوزات لسه."}<br><a href="#/">افتح الموقع واعمل واحد تجربة</a></div>`}`;
 }
 function aSales(){
+ if(pkg()!==10)return `<h1 class="a-h1">المبيعات</h1><p class="a-q">القسم ده في الباقة الكاملة</p>
+  <div class="lock-l"><div><b>المخزون لكل منتج</b><small>بينقص لوحده مع كل طلب، والمنتج يتقفل في الموقع لما يخلص.</small></div><div><b>التكلفة والربح في القطعة</b><small>يكتب تكلفة المنتج عليه، والربح يتحسب لوحده.</small></div><div><b>المبيعات والأرباح</b><small>إجمالي المبيعات والربح، ومن كل منتج لوحده.</small></div></div>
+  <button class="btn btn-ink" onclick="setPkg(10)">شغّل الباقة الكاملة</button>`;
  const now=new Date(), from=sPer==="week"?now.getTime()-7*864e5:sPer==="month"?new Date(now.getFullYear(),now.getMonth(),1).getTime():0;
  const l=orders().filter(o=>o.type==="order"&&(o.st==="ok"||o.st==="done")&&o.at>=from);
  const cst=o=>o.cost!=null?o.cost:(P.find(p=>p.id===o.pid)||{}).cost;
@@ -997,8 +1002,8 @@ function aClients(){
 }
 function openCompare(){
  openSheet(`${sheetHead("الفرق بين الباقتين","بدّل بينهم من فوق وشوف اللوحة بتتغير")}
-  <div class="cmp"><h3>الأساسية</h3><ul><li>المتجر واستقبال الطلبات</li><li>حجز الصيانة من الموقع</li><li>إضافة وتعديل المنتجات والأسعار</li><li>المخزون والتكلفة لكل منتج</li><li>المبيعات والأرباح</li><li>متابعة الطلبات والحجوزات</li></ul>
-  <h3>الكاملة</h3><ul class="plus-l"><li style="color:var(--ink2);font-weight:400">كل اللي في الأساسية، ومعاه:</li><li>سجل الأجهزة لكل عميل</li><li>تذكيرات الشمع والصيانة بالواتساب</li><li>صفحة «اعرف ضمانك» للعميل</li><li>«اعرف الفلتر المناسب» في 3 أسئلة</li><li>صفحات المناطق عشان بحث جوجل</li></ul></div>`);
+  <div class="cmp"><h3>الأساسية</h3><ul><li>المتجر واستقبال الطلبات</li><li>حجز الصيانة من الموقع</li><li>إضافة وتعديل المنتجات والأسعار</li><li>متابعة الطلبات والحجوزات</li></ul>
+  <h3>الكاملة</h3><ul class="plus-l"><li style="color:var(--ink2);font-weight:400">كل اللي في الأساسية، ومعاه:</li><li>المخزون والتكلفة لكل منتج</li><li>المبيعات والأرباح من كل منتج</li><li>سجل الأجهزة لكل عميل</li><li>تذكيرات الشمع والصيانة بالواتساب</li><li>صفحة «اعرف ضمانك» للعميل</li><li>«اعرف الفلتر المناسب» في 3 أسئلة</li><li>صفحات المناطق عشان بحث جوجل</li></ul></div>`);
 }
 function openReset(){openSheet(`${sheetHead("بيانات التجربة","عملا وطلبات وحجوزات متجهزة عشان تشوف اللوحة شغالة")}<button class="btn btn-ink" onclick="doReset(0)">رجّع بيانات التجربة زي الأول</button><button class="btn btn-line" style="margin-top:10px" onclick="doReset(1)">امسح كل حاجة وابدأ فاضي</button>`)}
 function doReset(empty){["orders","last","sent","prods","pov","wm","seeded"].forEach(k=>{try{localStorage.removeItem("mg_"+k)}catch(e){}});if(empty)store.set("seeded",1);location.hash="#/admin";location.reload()}
