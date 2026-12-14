@@ -380,7 +380,7 @@ h1,h2,h3,p{margin:0}
 .wform input{flex:1;min-width:0;font:inherit;font-size:16px;background:#fff;border:1.5px solid transparent;border-radius:14px;padding:12px 14px;min-height:52px;outline:none;color:var(--ink)}
 .wform input:focus{border-color:var(--ink)}
 .wform .btn{width:auto;min-height:52px;padding:0 22px}
-.abar{position:fixed;right:0;left:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 68px 1fr 1fr;align-items:center;padding:6px 6px calc(6px + var(--sb));background:var(--paper);box-shadow:0 -1px 0 var(--line);view-transition-name:abar}
+.abar{position:fixed;right:0;left:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:6px 6px calc(6px + var(--sb));background:var(--paper);box-shadow:0 -1px 0 var(--line);view-transition-name:abar}
 .abar a{position:relative;min-height:52px;display:grid;place-items:center;font-size:14px;font-weight:500;color:var(--ink3)}
 .abar a.on{color:var(--ink);font-weight:700}
 .abar a.on::before{content:"";position:absolute;top:-6px;right:50%;margin-right:-12px;width:24px;height:2px;border-radius:2px;background:var(--ink)}
@@ -388,6 +388,16 @@ h1,h2,h3,p{margin:0}
 .abar .plus:active{transform:scale(.92)}
 .abar .plus svg{width:22px;height:22px}
 .wpage{padding:calc(var(--hh) + 26px) 22px 60px}
+.a-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.btn.sm{width:auto;min-height:46px;padding:0 20px;font-size:15px;flex:0 0 auto}
+.a-hero .n.s{font-size:58px}
+.a-card .v.mny{font-family:"TSans";font-weight:700;font-size:19px;line-height:1.6;margin-top:10px}
+.warn{color:#B4540A;font-weight:500}
+.warn.r{color:#B3261E}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.pft{font-size:15px;font-weight:500;color:var(--limed);margin:-6px 0 14px;min-height:24px}
+.stock-l{font-size:15px;margin-top:6px}
+.btn[disabled]{opacity:.45;pointer-events:none}
 .toast{position:fixed;bottom:calc(24px + var(--sb));right:50%;transform:translate3d(50%,20px,0);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;transition:all .3s var(--ez);z-index:60;white-space:nowrap;pointer-events:none}
 .toast.on{opacity:1;transform:translate3d(50%,0,0)}
 .toast.up{bottom:calc(92px + var(--sb))}
@@ -490,27 +500,56 @@ const orders=()=>store.get("orders",[]);
 const cnt=(n,s,p)=>`<span class="num">${n}</span> ${n>=3&&n<=10?p:s}`;
 function loadProds(){
  const ov=store.get("pov",{});
- P.forEach(p=>{const o=ov[p.id];if(o){if(o.name)p.name=o.name;if(o.price)p.price=o.price;p.hidden=!!o.hidden}});
+ P.forEach(p=>{const o=ov[p.id];if(o){if(o.name)p.name=o.name;if(o.price)p.price=o.price;p.hidden=!!o.hidden;if(o.cost!=null)p.cost=o.cost;if(o.stock!=null)p.stock=o.stock}});
  store.get("prods",[]).forEach(c=>{if(!P.find(p=>p.id===c.id))P.push(c)});
 }
 function saveProd(p){
  if(p.custom){const l=store.get("prods",[]);const k=l.findIndex(x=>x.id===p.id);if(k>=0)l[k]=p;else l.push(p);store.set("prods",l)}
- else{const ov=store.get("pov",{});ov[p.id]={name:p.name,price:p.price,hidden:!!p.hidden};store.set("pov",ov)}
+ else{const ov=store.get("pov",{});ov[p.id]={name:p.name,price:p.price,hidden:!!p.hidden,cost:p.cost,stock:p.stock};store.set("pov",ov)}
 }
-loadProds();
+function seedDemo(){
+ if(store.get("seeded"))return;
+ const now=Date.now(),H=36e5,D=864e5;
+ const def={skf12:[4300,8],aquasoft:[4450,5],cart3:[520,24],sharp15:[22400,3],c6:[5600,2]};
+ const ov=store.get("pov",{});
+ P.forEach(p=>{const d=def[p.id];if(!d)return;const o=ov[p.id]||(ov[p.id]={name:p.name,price:p.price,hidden:false});if(o.cost==null)o.cost=d[0];if(o.stock==null)o.stock=d[1]});
+ store.set("pov",ov);
+ const pr=id=>P.find(p=>p.id===id);
+ const O=(name,ph,pid,pay,st,at)=>({type:"order",demo:true,pid,pname:pr(pid).name,total:pr(pid).price,cost:def[pid][0],name,phone:ph,pay,st,at});
+ const B=(name,ph,dev,brand,svc,st,at)=>({type:"booking",demo:true,dev,brand,svc,name,phone:ph,st,at});
+ const m3=addMonths(new Date(now+4*D),-3).getTime(), m6=addMonths(new Date(now+6*D),-6).getTime();
+ const seed=[
+  O("ليلى مصطفى","01005550109","sharp15","cod","done",m6),
+  O("عمرو حسن","01005550108","skf12","cod","done",m3),
+  O("نهى خالد","01005550107","cart3","cod","done",now-20*D),
+  O("أحمد جمال","01005550106","aquasoft","cod","done",now-12*D),
+  O("سارة إبراهيم","01005550105","skf12","cod","done",now-6*D),
+  B("حسام علي","01005550112","كاميرا مراقبة","","تركيب","done",now-4*D),
+  O("محمد فتحي","01005550104","sharp15","ip","done",now-3*D),
+  O("هدى محمود","01005550103","cart3","cod","ok",now-26*H),
+  B("دينا يوسف","01005550111","فلتر مياه","","تغيير شمع","new",now-22*H),
+  O("كريم عادل","01005550102","skf12","ip","new",now-5*H),
+  B("طارق سعيد","01005550110","تكييف","كاريير","عطل","new",now-3*H),
+  O("منى السيد","01005550101","c6","cod","new",now-2*H)];
+ store.set("orders",orders().filter(o=>!o.demo).concat(seed).sort((a,b)=>a.at-b.at));
+ store.set("seeded",1);
+}
+seedDemo(); loadProds();
 const V=()=>P.filter(p=>!p.hidden);
+const lp=o=>o.demo?OWNER.phone:o.phone;
+const stk=p=>p.stock==null?"":p.stock===0?'<span class="warn r">خلص</span>':p.stock<=2?`<span class="warn">فاضل <span class="num">${p.stock}</span></span>`:`المخزون <span class="num">${p.stock}</span>`;
 function purchases(){
  const today=new Date();
  const l=[{key:"seed",name:OWNER.name,phone:OWNER.phone,dev:"فلتر مياه 7 مراحل SKF12",at:addMonths(addDays(today,2),-3),filter:true,device:true}];
  orders().forEach((o,i)=>{if(o.type!=="order")return;const p=P.find(x=>x.id===o.pid)||{};
-  l.push({key:"o"+i,name:o.name,phone:o.phone,dev:o.pname||p.name||"منتج",at:new Date(o.at),filter:!!p.filter,device:!!(p.filter||p.ac)})});
+  l.push({key:"o"+i,name:o.name,phone:o.phone,demo:o.demo,dev:o.pname||p.name||"منتج",at:new Date(o.at),filter:!!p.filter,device:!!(p.filter||p.ac)})});
  return l;
 }
 function reminders(){
  const now=Date.now(), l=[];
  purchases().filter(d=>d.device).forEach(d=>{
-  if(d.filter)l.push({key:d.key+"c",name:d.name,phone:d.phone,dev:d.dev,task:"تغيير شمع",due:addMonths(d.at,3),m:false});
-  l.push({key:d.key+"m",name:d.name,phone:d.phone,dev:d.dev,task:"صيانة دورية",due:addMonths(d.at,6),m:true});
+  if(d.filter)l.push({key:d.key+"c",name:d.name,phone:d.phone,demo:d.demo,dev:d.dev,task:"تغيير شمع",due:addMonths(d.at,3),m:false});
+  l.push({key:d.key+"m",name:d.name,phone:d.phone,demo:d.demo,dev:d.dev,task:"صيانة دورية",due:addMonths(d.at,6),m:true});
  });
  l.forEach(r=>r.week=(r.due-now)<7*864e5);
  return l.sort((a,b)=>a.due-b.due);
@@ -665,6 +704,7 @@ function product(id){
    <div class="crumb"><a href="#/">الرئيسية</a><span>‹</span><a href="#/c/${p.cat}">${CATS[p.cat].t}</a></div>
    <h1>${esc(p.name)}</h1>
    <div class="price">${fmt(p.price)}</div>
+   ${p.stock===0?`<p class="stock-l warn r">خلص دلوقتي. كلمنا واتساب نعرّفك أول ما يرجع.</p>`:p.stock!=null&&p.stock<=3?`<p class="stock-l warn">فاضل <span class="num">${p.stock}</span> بس</p>`:""}
    <p class="assure">ضمان مسلم جروب على المنتج. الدفع عند الاستلام أو انستاباي.</p>
    <div class="facts">${(p.facts||[]).map(f=>`<div class="f"><span>${f[0]}</span><span class="${/^[\d\s.,×A-Za-z-]+$/.test(f[1])?"num":""}">${f[1]}</span></div>`).join("")}${p.brand?`<div class="f"><span>الماركة</span><span>${esc(p.brand)}</span></div>`:""}</div>
    ${feats}
@@ -673,7 +713,7 @@ function product(id){
    <h2 class="h-m rel-h">ممكن يعجبك</h2>
    <div class="rail">${related.map(card).join("")}</div>
   </main>
-  <div class="buybar"><div class="pp-p"><small>السعر</small><b>${fmt(p.price)}</b></div><button class="btn btn-ink" onclick="openOrder('${p.id}')">اطلب دلوقتي</button></div>
+  <div class="buybar"><div class="pp-p"><small>السعر</small><b>${fmt(p.price)}</b></div><button class="btn btn-ink" ${p.stock===0?"disabled":""} onclick="openOrder('${p.id}')">${p.stock===0?"مش متوفر":"اطلب دلوقتي"}</button></div>
  </div>`;
  const g=$("#gal"), segs=$("#segs");
  if(segs)segSync(g,segs);
@@ -739,7 +779,7 @@ function openOrder(id){
 }
 function submitOrder(id){
  const v=check("#f-n","#f-p"); if(!v)return;
- const pr=P.find(x=>x.id===id);const o={type:"order",pid:id,pname:pr.name,total:pr.price,name:v.name,phone:v.phone,pay:$("#pay .po.on").dataset.v,st:"new",at:Date.now()};
+ const pr=P.find(x=>x.id===id);const o={type:"order",pid:id,pname:pr.name,total:pr.price,cost:pr.cost,name:v.name,phone:v.phone,pay:$("#pay .po.on").dataset.v,st:"new",at:Date.now()};
  const list=store.get("orders",[]);list.push(o);store.set("orders",list);store.set("last",o);
  closeSheet();fwd=true;location.hash="#/done";
 }
@@ -789,7 +829,7 @@ function done(){
 }
 
 /* ---------- admin ---------- */
-let aSub="", cTab="rem", oTab="orders";
+let aSub="", cTab="rem", oTab="orders", sPer="month";
 const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 const stTxt={new:"جديد",ok:"متأكد",done:"اتسلّم"};
 const payTxt=o=>o.pay==="ip"?((o.st||"new")==="new"?"انستاباي، مستني تأكيد التحويل":"انستاباي"):"كاش عند الاستلام";
@@ -798,13 +838,13 @@ const oName=o=>o.pname||(P.find(p=>p.id===o.pid)||{}).name||"منتج";
 function info(t,x){openSheet(sheetHead(t,x))}
 function admin(sub){
  aSub=sub||""; hdr.style.display="none";
- const main=["","products","clients","more"].includes(aSub)?aSub:"more";
+ const main=["","products","sales","clients","more"].includes(aSub)?aSub:"more";
  const nav=(v,l)=>`<a href="#/admin${v?"/"+v:""}" class="${main===v?"on":""}">${l}</a>`;
  app.innerHTML=`<div class="adm">
   <div class="atop"><div class="brand"><span class="mk"><img src="mark.png" alt=""></span><b>لوحة المحل</b></div>
    <div class="pk" id="pk" data-v="${pkg()}" role="group" aria-label="الباقة"><button data-v="8" class="${pkg()===8?"on":""}">الأساسية</button><button data-v="10" class="${pkg()===10?"on":""}">الكاملة</button><i></i></div></div>
   <div id="avw"></div>
-  <nav class="abar">${nav("","النهارده")}${nav("products","المنتجات")}<button class="plus" aria-label="ضيف منتج" onclick="openProd()">${PLUS}</button>${nav("clients","العملاء")}${nav("more","المزيد")}</nav></div>`;
+  <nav class="abar">${nav("","النهارده")}${nav("products","المنتجات")}${nav("sales","المبيعات")}${nav("clients","العملاء")}${nav("more","المزيد")}</nav></div>`;
  $("#pk").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>setPkg(+b.dataset.v)));
  aView();
 }
@@ -814,16 +854,17 @@ function setPkg(v){
 }
 function aView(){
  const el=$("#avw"); if(!el)return;
- const f={"":aToday,products:aProducts,clients:aClients,more:aMore,orders:aOrders}[aSub]||aMore;
+ const f={"":aToday,products:aProducts,sales:aSales,clients:aClients,more:aMore,orders:aOrders}[aSub]||aMore;
  el.innerHTML=`<div class="av">${f()}</div>`;
- const tb=el.querySelector(".tabs"); if(tb)tabsInit(tb,v=>{if(aSub==="clients")cTab=v;else oTab=v;aView()});
+ const tb=el.querySelector(".tabs"); if(tb)tabsInit(tb,v=>{if(aSub==="clients")cTab=v;else if(aSub==="sales")sPer=v;else oTab=v;aView()});
 }
 const remRow=(r,sent)=>{const s=sent[r.key];return `<div class="ar ${s?"sent":""}">
   <div class="ar-top"><span class="nm">${esc(r.name)}</span><span class="tk ${s?"q":r.m?"m":""}">${s?"اتبعتله":r.task}</span></div>
   <span class="meta">${esc(r.dev)}<br>${dstr(r.due)}، <span class="num">${phoneFmt(r.phone)}</span></span>
-  <div class="acts"><a class="wa-btn" href="https://wa.me/2${r.phone}?text=${encodeURIComponent(`أهلاً يا ${r.name.split(" ")[0]}، معاك مسلم جروب. ميعاد ${r.task} ${r.dev} بتاعك يوم ${dstr(r.due)}. يناسبك نيجيلك اليوم ده؟`)}" target="_blank" rel="noopener" onclick="markSent('${r.key}')">${I.wa}<span>${s?"ابعت تاني":"ابعت تذكير"}</span></a><a class="call-btn" href="tel:${r.phone}" aria-label="اتصل">${I.call}</a></div></div>`};
+  <div class="acts"><a class="wa-btn" href="https://wa.me/2${lp(r)}?text=${encodeURIComponent(`أهلاً يا ${r.name.split(" ")[0]}، معاك مسلم جروب. ميعاد ${r.task} ${r.dev} بتاعك يوم ${dstr(r.due)}. يناسبك نيجيلك اليوم ده؟`)}" target="_blank" rel="noopener" onclick="markSent('${r.key}')">${I.wa}<span>${s?"ابعت تاني":"ابعت تذكير"}</span></a><a class="call-btn" href="tel:${lp(r)}" aria-label="اتصل">${I.call}</a></div></div>`};
 const ordRow=(o,i)=>`<button class="ar" onclick="openOrderA(${i})"><div class="ar-top"><span class="nm">${esc(o.name)}</span><span class="tk ${o.st==="done"?"q":o.st==="ok"?"m":""}">${stTxt[o.st||"new"]}</span></div><span class="meta">${esc(oName(o))}، ${fmt(oTotal(o))}<br>${payTxt(o)}</span></button>`;
 const bookRow=(o,i)=>`<button class="ar" onclick="openBookA(${i})"><div class="ar-top"><span class="nm">${esc(o.name)}</span><span class="tk ${o.st==="done"?"q":""}">${o.st==="done"?"اتعامل معاه":esc(o.svc)}</span></div><span class="meta">${esc(o.dev)}${o.brand?" "+esc(o.brand):""}<br>${dstr(new Date(o.at))}</span></button>`;
+const aCard=(l,v,c,x,m)=>`<div class="a-card"><div class="l"><span>${l}</span><button class="ibtn" aria-label="شرح" onclick="info('${l}','${x}')">i</button></div><div class="v ${m?"mny":"num"}">${v}</div>${c?`<div class="c">${c}</div>`:""}</div>`;
 function aToday(){
  const os=orders().map((o,i)=>({o,i})), sent=store.get("sent",{}), full=pkg()===10;
  const nO=os.filter(x=>x.o.type==="order"&&(x.o.st||"new")==="new").reverse();
@@ -834,7 +875,7 @@ function aToday(){
  const tO=os.filter(x=>x.o.type==="order"&&x.o.at>=d0.getTime());
  const tSum=tO.reduce((s,x)=>s+oTotal(x.o),0);
  const parts=[nO.length&&cnt(nO.length,"طلب","طلبات"),nB.length&&cnt(nB.length,"حجز","حجوزات"),rem.length&&cnt(rem.length,"تذكير","تذكيرات")].filter(Boolean).join("، ");
- const card=(l,v,c,x)=>`<div class="a-card"><div class="l"><span>${l}</span><button class="ibtn" aria-label="شرح" onclick="info('${l}','${x}')">i</button></div><div class="v num">${v}</div>${c?`<div class="c">${c}</div>`:""}</div>`;
+ const card=aCard;
  const vis=V().length;
  const sec=(t,rows,link)=>rows?`<section class="a-sec"><div class="a-sec-h"><h2>${t}</h2>${link||""}</div>${rows}</section>`:"";
  return `<h1 class="a-h1">النهارده</h1><p class="a-q">إيه اللي مستنيك؟</p>
@@ -851,49 +892,56 @@ function aToday(){
   ${sec("تذكيرات الأسبوع",rem.map(r=>remRow(r,sent)).join(""),'<a href="#/admin/clients">كل العملاء</a>')}`;
 }
 function aProducts(){
- return `<h1 class="a-h1">المنتجات</h1><p class="a-q">إيه المعروض في المحل؟</p>
-  <div style="margin-top:14px;border-top:1px solid var(--line)">${P.map(p=>`<div class="prow ${p.hidden?"off":""}"><button class="prow-m" onclick="openProd('${p.id}')"><img src="${p.imgs[0]}" alt="" loading="lazy"><span><b>${esc(p.name)}</b><small>${fmt(p.price)}</small></span></button><button class="sw" role="switch" aria-checked="${!p.hidden}" aria-label="معروض في الموقع" onclick="togProd('${p.id}',this)"></button></div>`).join("")}</div>`;
+ return `<div class="a-hd"><div><h1 class="a-h1">المنتجات</h1><p class="a-q">إيه المعروض في المحل؟</p></div><button class="btn btn-line sm" onclick="openProd()">ضيف منتج</button></div>
+  <div style="margin-top:14px;border-top:1px solid var(--line)">${P.map(p=>`<div class="prow ${p.hidden?"off":""}"><button class="prow-m" onclick="openProd('${p.id}')"><img src="${p.imgs[0]}" alt="" loading="lazy"><span><b>${esc(p.name)}</b><small>${fmt(p.price)}${p.stock!=null?"، "+stk(p):""}</small></span></button><button class="sw" role="switch" aria-checked="${!p.hidden}" aria-label="معروض في الموقع" onclick="togProd('${p.id}',this)"></button></div>`).join("")}</div>`;
 }
 function togProd(id,el){const p=P.find(x=>x.id===id);p.hidden=!p.hidden;saveProd(p);el.setAttribute("aria-checked",!p.hidden);el.parentElement.classList.toggle("off",p.hidden);toast(p.hidden?"اتخفى من الموقع":"بقى معروض في الموقع")}
+const pInt=s=>{const v=$(s).value.replace(/\D/g,"");return v===""?NaN:parseInt(v,10)};
 function openProd(id){
- const p=id?P.find(x=>x.id===id):null;
+ const p=id?P.find(x=>x.id===id):null, v=k=>p&&p[k]!=null?p[k]:"";
+ const num=(i,l,k,e)=>`<div class="fld"><label for="${i}">${l}</label><input id="${i}" type="tel" inputmode="numeric" dir="ltr" style="text-align:right" value="${v(k)}"><div class="err">${e}</div></div>`;
  openSheet(`${sheetHead(p?"عدّل المنتج":"ضيف منتج",p?"التعديل بيظهر في الموقع على طول":"هيظهر في الموقع أول ما تحفظ")}
   <div class="fld"><label for="p-n">اسم المنتج</label><input id="p-n" value="${p?esc(p.name):""}"><div class="err">اكتب اسم المنتج.</div></div>
-  <div class="fld"><label for="p-p">السعر بالجنيه</label><input id="p-p" type="tel" inputmode="numeric" dir="ltr" style="text-align:right" value="${p?p.price:""}"><div class="err">اكتب السعر أرقام بس.</div></div>
+  <div class="two">${num("p-p","سعر البيع","price","اكتب السعر.")}${num("p-k","التكلفة عليك","cost","اكتب التكلفة.")}</div>
+  <div class="pft" id="p-f"></div>
+  ${num("p-s","المخزون، كام قطعة عندك","stock","اكتب عدد القطع.")}
   ${p?"":`<div class="fld"><div class="lb">القسم</div><div class="opts" id="p-c"><button class="opt on" data-v="filters">فلاتر</button><button class="opt" data-v="ac">تكييفات</button><button class="opt" data-v="cams">كاميرات</button></div></div>
   <div class="fld" id="p-if"><div class="lb">صورة المنتج</div><label class="upl on"><div class="box" style="margin-top:0"><input type="file" accept="image/*" id="p-i"><b style="color:var(--ink)" id="p-il">اختار صورة</b><div>الأفضل تكون على خلفية بيضا</div></div></label><div class="err">اختار صورة للمنتج.</div></div>`}
   <button class="btn btn-ink" onclick="saveProdForm(${p?`'${p.id}'`:""})">احفظ</button>`);
+ const upd=()=>{const a=pInt("#p-p"),b=pInt("#p-k");$("#p-f").innerHTML=(a>0&&!isNaN(b))?`الربح في القطعة ${fmt(a-b)}`:""};
+ ["#p-p","#p-k"].forEach(s=>$(s).addEventListener("input",upd));upd();
  if(!p){optGroup($("#p-c"));$("#p-i").addEventListener("change",e=>{if(e.target.files[0])$("#p-il").textContent=e.target.files[0].name})}
 }
 function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const m=720,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.85))};im.src=r.result};r.readAsDataURL(file)})}
 async function saveProdForm(id){
- const n=$("#p-n"),pr=$("#p-p"),name=n.value.trim(),price=parseInt(pr.value.replace(/\D/g,""),10);
- n.parentElement.classList.toggle("bad",!name); pr.parentElement.classList.toggle("bad",!price);
- if(!name||!price)return;
- if(id){const p=P.find(x=>x.id===id);p.name=name;p.price=price;saveProd(p);closeSheet();aView();toast("اتحفظ");return}
+ const n=$("#p-n"),name=n.value.trim(),price=pInt("#p-p"),cost=pInt("#p-k"),stock=pInt("#p-s");
+ const bad=(s,c)=>$(s).parentElement.classList.toggle("bad",c);
+ bad("#p-n",!name);bad("#p-p",!(price>0));bad("#p-k",isNaN(cost));bad("#p-s",isNaN(stock));
+ if(!name||!(price>0)||isNaN(cost)||isNaN(stock))return;
+ if(id){const p=P.find(x=>x.id===id);Object.assign(p,{name,price,cost,stock});saveProd(p);closeSheet();aView();toast("اتحفظ");return}
  const f=$("#p-i").files[0]; $("#p-if").classList.toggle("bad",!f); if(!f)return;
  let img; try{img=await shrink(f)}catch(e){$("#p-if").classList.add("bad");return}
  const cat=$("#p-c .opt.on").dataset.v;
- const p={id:"c"+Date.now(),custom:true,cat,brand:"",name,price,imgs:[img],feats:[],facts:[],filter:cat==="filters",ac:cat==="ac"};
+ const p={id:"c"+Date.now(),custom:true,cat,brand:"",name,price,cost,stock,imgs:[img],feats:[],facts:[],filter:cat==="filters",ac:cat==="ac"};
  P.push(p);saveProd(p);closeSheet();
  if(aSub==="products")aView();else{fwd=true;location.hash="#/admin/products"}
  toast("المنتج اتضاف وبقى في الموقع");
 }
-function setSt(i,st,msg){const l=orders();l[i].st=st;store.set("orders",l);closeSheet();aView();toast(msg)}
+function setSt(i,st,msg){const l=orders();l[i].st=st;store.set("orders",l);if(st==="ok"&&l[i].type==="order"){const p=P.find(x=>x.id===l[i].pid);if(p&&p.stock>0){p.stock--;saveProd(p)}}closeSheet();aView();toast(msg)}
 function openOrderA(i){
  const o=orders()[i], st=o.st||"new";
  const act=st==="new"?`<button class="btn btn-ink" onclick="setSt(${i},'ok','الطلب اتأكد')">${o.pay==="ip"?"التحويل وصل، أكّد الطلب":"أكّد الطلب"}</button>`:st==="ok"?`<button class="btn btn-ink" onclick="setSt(${i},'done','اتسجّل إنه اتسلّم')">اتسلّم للعميل</button>`:"";
  openSheet(`${sheetHead("طلب "+esc(o.name),dstr(new Date(o.at)))}
   <div class="ordsum" style="margin-top:0"><div class="f"><span>المنتج</span><span>${esc(oName(o))}</span></div><div class="f"><span>الإجمالي</span><span>${fmt(oTotal(o))}</span></div><div class="f"><span>الدفع</span><span>${payTxt(o)}</span></div><div class="f"><span>الموبايل</span><span class="num">${phoneFmt(o.phone)}</span></div><div class="f"><span>الحالة</span><span>${stTxt[st]}</span></div></div>
   ${act}
-  <div class="acts" style="display:flex;gap:10px;margin-top:10px"><a class="wa-btn" href="https://wa.me/2${o.phone}" target="_blank" rel="noopener">${I.wa}<span>واتساب</span></a><a class="call-btn" href="tel:${o.phone}" aria-label="اتصل">${I.call}</a></div>`);
+  <div class="acts" style="display:flex;gap:10px;margin-top:10px"><a class="wa-btn" href="https://wa.me/2${lp(o)}" target="_blank" rel="noopener">${I.wa}<span>واتساب</span></a><a class="call-btn" href="tel:${lp(o)}" aria-label="اتصل">${I.call}</a></div>`);
 }
 function openBookA(i){
  const o=orders()[i], st=o.st||"new";
  openSheet(`${sheetHead("حجز "+esc(o.name),dstr(new Date(o.at)))}
   <div class="ordsum" style="margin-top:0"><div class="f"><span>الجهاز</span><span>${esc(o.dev)}${o.brand?" "+esc(o.brand):""}</span></div><div class="f"><span>المطلوب</span><span>${esc(o.svc)}</span></div><div class="f"><span>الموبايل</span><span class="num">${phoneFmt(o.phone)}</span></div></div>
   ${st==="new"?`<button class="btn btn-ink" onclick="setSt(${i},'done','الحجز اتقفل')">كلمته وحددنا ميعاد</button>`:""}
-  <div class="acts" style="display:flex;gap:10px;margin-top:10px"><a class="wa-btn" href="https://wa.me/2${o.phone}" target="_blank" rel="noopener">${I.wa}<span>واتساب</span></a><a class="call-btn" href="tel:${o.phone}" aria-label="اتصل">${I.call}</a></div>`);
+  <div class="acts" style="display:flex;gap:10px;margin-top:10px"><a class="wa-btn" href="https://wa.me/2${lp(o)}" target="_blank" rel="noopener">${I.wa}<span>واتساب</span></a><a class="call-btn" href="tel:${lp(o)}" aria-label="اتصل">${I.call}</a></div>`);
 }
 function aOrders(){
  const os=orders().map((o,i)=>({o,i})).reverse();
@@ -902,6 +950,27 @@ function aOrders(){
  return `<h1 class="a-h1">الطلبات والحجوزات</h1><p class="a-q">كل اللي جه من الموقع</p>
   <div class="tabs">${tab("orders","الطلبات")}${tab("book","الحجوزات")}<i class="ink"></i></div>
   ${l.length?l.map(x=>oTab==="orders"?ordRow(x.o,x.i):bookRow(x.o,x.i)).join(""):`<div class="empty">${oTab==="orders"?"مفيش طلبات لسه.":"مفيش حجوزات لسه."}<br><a href="#/">افتح الموقع واعمل واحد تجربة</a></div>`}`;
+}
+function aSales(){
+ const now=new Date(), from=sPer==="week"?now.getTime()-7*864e5:sPer==="month"?new Date(now.getFullYear(),now.getMonth(),1).getTime():0;
+ const l=orders().filter(o=>o.type==="order"&&(o.st==="ok"||o.st==="done")&&o.at>=from);
+ const cst=o=>o.cost!=null?o.cost:(P.find(p=>p.id===o.pid)||{}).cost;
+ const known=l.filter(o=>cst(o)!=null), sales=l.reduce((s,o)=>s+oTotal(o),0), cost=known.reduce((s,o)=>s+cst(o),0), profit=known.reduce((s,o)=>s+oTotal(o)-cst(o),0), miss=l.length-known.length;
+ const by={}; l.forEach(o=>{const b=by[o.pid]||(by[o.pid]={name:oName(o),q:0,s:0,p:0});b.q++;b.s+=oTotal(o);if(cst(o)!=null)b.p+=oTotal(o)-cst(o)});
+ const rows=Object.values(by).sort((a,b)=>b.p-a.p).map(b=>`<div class="ar"><div class="ar-top"><span class="nm">${esc(b.name)}</span><span class="tk m">${fmt(b.p)}</span></div><span class="meta">اتباع ${cnt(b.q,"قطعة","قطع")} بـ ${fmt(b.s)}</span></div>`).join("");
+ const low=P.filter(p=>!p.hidden&&p.stock!=null&&p.stock<=2).sort((a,b)=>a.stock-b.stock).map(p=>`<button class="ar" onclick="openProd('${p.id}')"><div class="ar-top"><span class="nm">${esc(p.name)}</span><span class="tk">${stk(p)}</span></div></button>`).join("");
+ const tab=(v,x)=>`<button class="tab ${v===sPer?"on":""}" data-v="${v}">${x}</button>`;
+ const sec=(h,r)=>r?`<section class="a-sec"><div class="a-sec-h"><h2>${h}</h2></div>${r}</section>`:"";
+ return `<h1 class="a-h1">المبيعات</h1><p class="a-q">المحل كسب كام؟</p>
+  <div class="tabs">${tab("week","آخر 7 أيام")}${tab("month","الشهر ده")}${tab("all","الكل")}<i class="ink"></i></div>
+  ${l.length?`<div class="a-hero"><span class="n s">${fmt(profit)}</span><p class="a-src">ربح من ${cnt(l.length,"طلب","طلبات")} بمبيعات ${fmt(sales)}${miss?`، منهم ${cnt(miss,"طلب","طلبات")} من غير تكلفة مش محسوبين`:""}</p></div>
+  <div class="a-cards">
+   ${aCard("المبيعات",fmt(sales),"","مجموع أسعار الطلبات المتأكدة والمتسلّمة في الفترة دي.",1)}
+   ${aCard("التكلفة",fmt(cost),"","مجموع تكلفة نفس الطلبات عليك، من خانة التكلفة في كل منتج.",1)}
+   ${aCard("الطلبات",l.length,"","الطلبات المتأكدة والمتسلّمة بس. الجديدة مش محسوبة لحد ما تتأكد.")}
+  </div>
+  ${sec("الربح من كل منتج",rows)}`:`<div class="empty">مفيش مبيعات متأكدة في الفترة دي.</div>`}
+  ${sec("قرّب يخلص",low)}`;
 }
 function wResults(phone){
  const wm=store.get("wm",0), l=purchases().filter(d=>d.phone===phone);
@@ -928,11 +997,11 @@ function aClients(){
 }
 function openCompare(){
  openSheet(`${sheetHead("الفرق بين الباقتين","بدّل بينهم من فوق وشوف اللوحة بتتغير")}
-  <div class="cmp"><h3>الأساسية</h3><ul><li>المتجر واستقبال الطلبات</li><li>حجز الصيانة من الموقع</li><li>إضافة وتعديل المنتجات والأسعار</li><li>متابعة الطلبات والحجوزات</li></ul>
+  <div class="cmp"><h3>الأساسية</h3><ul><li>المتجر واستقبال الطلبات</li><li>حجز الصيانة من الموقع</li><li>إضافة وتعديل المنتجات والأسعار</li><li>المخزون والتكلفة لكل منتج</li><li>المبيعات والأرباح</li><li>متابعة الطلبات والحجوزات</li></ul>
   <h3>الكاملة</h3><ul class="plus-l"><li style="color:var(--ink2);font-weight:400">كل اللي في الأساسية، ومعاه:</li><li>سجل الأجهزة لكل عميل</li><li>تذكيرات الشمع والصيانة بالواتساب</li><li>صفحة «اعرف ضمانك» للعميل</li><li>«اعرف الفلتر المناسب» في 3 أسئلة</li><li>صفحات المناطق عشان بحث جوجل</li></ul></div>`);
 }
-function openReset(){openSheet(`${sheetHead("بيانات التجربة","الطلبات والحجوزات والمنتجات اللي اتضافت وإنت بتجرب")}<button class="btn btn-line" onclick="doReset()">امسح بيانات التجربة</button>`)}
-function doReset(){["orders","last","sent","prods","pov","wm"].forEach(k=>{try{localStorage.removeItem("mg_"+k)}catch(e){}});location.hash="#/admin";location.reload()}
+function openReset(){openSheet(`${sheetHead("بيانات التجربة","عملا وطلبات وحجوزات متجهزة عشان تشوف اللوحة شغالة")}<button class="btn btn-ink" onclick="doReset(0)">رجّع بيانات التجربة زي الأول</button><button class="btn btn-line" style="margin-top:10px" onclick="doReset(1)">امسح كل حاجة وابدأ فاضي</button>`)}
+function doReset(empty){["orders","last","sent","prods","pov","wm","seeded"].forEach(k=>{try{localStorage.removeItem("mg_"+k)}catch(e){}});if(empty)store.set("seeded",1);location.hash="#/admin";location.reload()}
 function aMore(){
  const row=(t,a)=>`<${a.startsWith("#")?`a href="${a}"`:`button onclick="${a}"`} class="lrow"><span>${t}</span>${I.go}</${a.startsWith("#")?"a":"button"}>`;
  return `<h1 class="a-h1">المزيد</h1><p class="a-q">باقي اللوحة</p>
