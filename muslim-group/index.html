@@ -91,18 +91,22 @@ h1,h2,h3,p{margin:0}
 @keyframes lnup{to{transform:none}}
 .hero .sub{font-size:17px;color:var(--ink2);margin:14px 0 26px;max-width:32ch;opacity:0;animation:fade .8s .55s forwards}
 @keyframes fade{to{opacity:1}}
-.cats{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:0 -22px;overflow:hidden}
-.cats::before{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.2) 36%,rgba(255,255,255,.38) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.85);opacity:0;animation:fade .9s .5s forwards}
-.cats::after{content:"";position:absolute;top:0;bottom:0;left:0;width:42%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.65),rgba(255,255,255,0));transform:translate3d(-170%,0,0) skewX(-14deg);animation:sheen 1.6s 1.5s var(--ez) forwards;pointer-events:none}
+.cats{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:0 -14px;border-radius:34px;overflow:hidden;border:1px solid rgba(255,255,255,.92);
+  background:linear-gradient(118deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 64%,rgba(255,255,255,.3) 100%),linear-gradient(180deg,rgba(255,255,255,.46),rgba(255,255,255,.2));
+  box-shadow:0 34px 50px -34px rgba(22,38,74,.5),inset 0 1px 0 #fff,inset 0 -22px 30px -22px rgba(255,255,255,.7);
+  opacity:0;transform:translate3d(0,34px,0);animation:rise 1s var(--ez) .45s forwards}
+.cats::after{content:"";position:absolute;top:0;bottom:0;left:0;width:42%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.7),rgba(255,255,255,0));transform:translate3d(-170%,0,0) skewX(-14deg);animation:sheen 1.6s 1.6s var(--ez) forwards;pointer-events:none}
 @keyframes sheen{to{transform:translate3d(430%,0,0) skewX(-14deg)}}
-.cat{position:relative;display:flex;flex-direction:column;padding:20px 8px 18px;transition:background-color .25s}
-.cat+.cat{border-inline-start:1px solid rgba(255,255,255,.85)}
-.cat:active{background-color:rgba(255,255,255,.4)}
-.cat .ph{position:relative;aspect-ratio:1/1.12;margin-bottom:24px}
-.cat .ph::before{content:"";position:absolute;inset:-3% -6%;background:radial-gradient(closest-side,#fff 0%,#fff 56%,rgba(255,255,255,0) 100%);opacity:0;animation:fade .9s .6s forwards}
-.cat .ph img{position:absolute;top:8%;left:6%;width:88%;height:84%;object-fit:contain;mix-blend-mode:multiply;-webkit-box-reflect:below 0 linear-gradient(rgba(0,0,0,0) 66%,rgba(0,0,0,.3));transform:scale(.7);opacity:0;animation:pop .9s var(--ez) forwards;animation-delay:calc(var(--i)*120ms + 720ms)}
+.cat{position:relative;display:flex;flex-direction:column;align-items:center;padding:16px 5px 18px;text-align:center}
+.cat+.cat::before{content:"";position:absolute;top:12%;bottom:12%;right:0;width:1px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.95) 30%,rgba(255,255,255,.95) 70%,rgba(255,255,255,0))}
+.disc{width:100%;aspect-ratio:1/1;border-radius:50%;background:#fff;overflow:hidden;display:grid;place-items:center;margin-bottom:40px;
+  -webkit-box-reflect:below 5px linear-gradient(rgba(0,0,0,0) 56%,rgba(0,0,0,.42));
+  transform:scale(.6);opacity:0;animation:pop 1s var(--ez) forwards;animation-delay:calc(var(--i)*130ms + 700ms);transition:scale .3s var(--ez)}
+.cat:active .disc{scale:.94}
+.disc img{width:80%;height:80%;object-fit:contain}
 @keyframes pop{to{transform:none;opacity:1}}
-.cat .lbl{padding:0 8px;opacity:0;animation:fade .8s forwards;animation-delay:calc(var(--i)*120ms + 900ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.cat .lbl{position:relative;opacity:0;animation:fade .8s forwards;animation-delay:calc(var(--i)*130ms + 1000ms)}
 .cat b{font-size:16px;font-weight:700;line-height:1.3;display:block}
 .cat small{font-size:13px;color:var(--ink2);display:block}
 .hero .btn{margin-top:22px;opacity:0;animation:fade .8s 1.05s forwards}
@@ -450,9 +454,9 @@ function home(){
    <h1 class="h-xl"><span class="ln" style="--i:0"><span>إحنا معاك</span></span><span class="ln" style="--i:1"><span>لما المايه تخونك.</span></span></h1>
    <p class="sub">بنبيع ونركّب ونصين أي ماركة. وبعدها إحنا اللي بنكلمك قبل كل ميعاد.</p>
    <div class="cats">
-    <a class="cat" style="--i:0" href="#/c/filters"><div class="ph"><img src="${img("skf12")}" alt=""></div><div class="lbl"><b>فلاتر</b><small>من ${fmt(minP("filters"))}</small></div></a>
-    <a class="cat" style="--i:1" href="#/c/ac"><div class="ph"><img src="${img("sharp15")}" alt=""></div><div class="lbl"><b>تكييفات</b><small>من ${fmt(minP("ac"))}</small></div></a>
-    <a class="cat" style="--i:2" href="#/c/cams"><div class="ph"><img src="${img("c6")}" alt=""></div><div class="lbl"><b>كاميرات مراقبة</b><small>من ${fmt(minP("cams"))}</small></div></a>
+    <a class="cat" style="--i:0" href="#/c/filters"><div class="disc"><img src="${img("skf12")}" alt=""></div><div class="lbl"><b>فلاتر</b><small>من ${fmt(minP("filters"))}</small></div></a>
+    <a class="cat" style="--i:1" href="#/c/ac"><div class="disc"><img src="${img("sharp15")}" alt=""></div><div class="lbl"><b>تكييفات</b><small>من ${fmt(minP("ac"))}</small></div></a>
+    <a class="cat" style="--i:2" href="#/c/cams"><div class="disc"><img src="${img("c6")}" alt=""></div><div class="lbl"><b>كاميرات مراقبة</b><small>من ${fmt(minP("cams"))}</small></div></a>
    </div>
    <button class="btn btn-ink" onclick="openBooking()">احجز صيانة</button>
    <p class="agency">وكيل معتمد <b>أكوا تك</b> و<b>بلوتو</b></p>
