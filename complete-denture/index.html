@@ -4602,6 +4602,7 @@ window.CFG={
    ['المربعات الإنجليزي بتتحفظ زي ما هي','التعريفات اللي في المربعات الرمادية هي نص الدكتور، وتحتها الشرح بالعربي. في الامتحان اكتب النص الإنجليزي.'],
    ['حل أسئلة الدرس','الأسئلة بالإنجليزي زي الامتحان. بعد ما تجاوب دوس «اشرحلي الإجابة». الدرس مش بيتحسب خلصان غير لما تحل كل أسئلته، واللي تغلط فيه بيرجعلك.'],
    ['دفتر الغلط من ☰','أي سؤال تغلط فيه في أي حتة بيتسجل في الدفتر، ومش بيتشال غير لما تحله صح من جوه الدفتر.'],
+   ['راجع من «الملخص»','لو ذاكرت قبل كده وعايز تلمّ المنهج بسرعة، «الملخص» فيه كل درس في كارت واحد: التعريفات والقوايم والأرقام. واسم الدرس بيفتحلك شرحه لو نقطة مش واضحة.'],
    ['اختم بالامتحانات','بعد ما تخلّص الشابترات ادخل «الامتحانات الشاملة» بالمؤقت، وليلة الامتحان افتح «مراجعة ليلة الامتحان».'],
   ],
   midScope:'الامتحان يوم 28/12 على الـ 12 محاضرة كلهم.',
@@ -6807,11 +6808,15 @@ VIZ.flow=function(n,o){
   v.body.innerHTML=`<div class="fl" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;direction:rtl"></div>`;
   v.foot.insertAdjacentHTML('beforeend',`<button class="vbtn pri" data-a="play">${ICON.play} شغّل</button>`);
   const fl=$('.fl',v.body);const R=runner();let cur=0;
-  function draw(){const s=S[cur];fl.innerHTML=s.nodes.map((t,i)=>`${i?`<span class="ar" style="color:var(--s-dim);font-size:20px">←</span>`:''}<div class="nd" style="padding:12px 16px;border-radius:14px;background:var(--s-tint);border:1px solid var(--s-line);color:var(--s-fg);font-family:var(--f-head);font-weight:600;font-size:15px;min-width:110px;text-align:center"><span class="num" style="display:block;font-size:13px;color:var(--s-mus)">${pad2(i+1)}</span>${esc(t)}</div>`).join('');say(v.cap,'دوس «شغّل».',true)}
+  function draw(){const s=S[cur];fl.innerHTML=s.nodes.map((t,i)=>`${i?`<span class="ar" style="color:var(--s-dim);font-size:20px">←</span>`:''}<div class="nd" style="padding:12px 16px;border-radius:14px;background:var(--s-tint);border:1px solid var(--s-line);color:var(--s-fg);font-family:var(--f-head);font-weight:600;font-size:15px;min-width:110px;text-align:center"><span class="num" style="display:block;font-size:13px;color:var(--s-mus)">${pad2(i+1)}</span>${esc(t)}</div>`).join('');say(v.cap,'دوس «شغّل»، وبعد كل خطوة دوس «كمّل».',true)}
   async function play(){const t=R.next();draw();const nds=$$('.nd',fl);
     for(let i=0;i<nds.length;i++){if(!R.alive(t))return;nds.forEach((x,j)=>{x.style.background=j===i?'var(--s-red)':'var(--s-tint)';x.style.color=j===i?'var(--s-onred)':'var(--s-fg)';x.style.borderColor=j===i?'var(--s-red)':'var(--s-line)'});
-      gsap.fromTo(nds[i],{scale:.9},{scale:1,duration:.35,ease:'back.out(2)'});say(v.cap,S[cur].caps[i]||'');await wait(1.1)}}
-  bindChips(v.top,i=>{cur=i;draw()});$('[data-a="play"]',v.foot).addEventListener('click',play);draw();
+      gsap.fromTo(nds[i],{scale:.9},{scale:1,duration:.35,ease:'back.out(2)'});say(v.cap,S[cur].caps[i]||'');if(i<nds.length-1&&!await hold(t))return}}
+  const pb=$('[data-a="play"]',v.foot);const keep=pb.innerHTML;let holdRes=null;
+  /* stop after each stage until the student presses «كمّل» */
+  const hold=t=>new Promise(res=>{pb.innerHTML=`كمّل ${ICON.arrowL}`;holdRes=ok=>{holdRes=null;pb.innerHTML=keep;res(!!ok&&R.alive(t))}});
+  bindChips(v.top,i=>{cur=i;R.next();if(holdRes)holdRes(false);draw()});pb.addEventListener('click',()=>{if(holdRes){holdRes(true);return}play()});draw();
+  if(typeof cleanup!=='undefined')cleanup.push(()=>{if(holdRes)holdRes(false)});
 };
 
 /* ===================== 3D core for the Complete Denture course =====================
@@ -6943,7 +6948,7 @@ function shell3d(n,cfg){
   const stage=$('.t3d-stage',v.body),legend=$('.t3d-legend',v.body),load=$('.t3d-load',v.body);
   v.foot.insertAdjacentHTML('beforeend',`<div class="t3d-ctl">${cfg.play?`<button class="vbtn pri" data-a="play">${ICON.play} ${cfg.playLabel||'شغّل الحركة'}</button>`:''}${cfg.chips&&cfg.chips.length>1?`<button class="vbtn" data-a="next">اللي بعده ${ICON.arrowL}</button>`:''}<span class="sp"></span><button class="vbtn ic" data-a="rl" title="لف">${IC3.left}</button><button class="vbtn ic" data-a="rr" title="لف">${IC3.right}</button><button class="vbtn ic" data-a="up" title="من فوق">${IC3.up}</button><button class="vbtn ic" data-a="dn" title="من تحت">${IC3.down}</button><button class="vbtn ic" data-a="in" title="قرّب">${IC3.plus}</button><button class="vbtn ic" data-a="out" title="بعّد">${IC3.minus}</button></div>`);
   if(!T3||!T3.hasGL()){load.innerHTML='<div style="padding:20px;text-align:center">الجهاز ده مش بيدعم WebGL فالرسم الـ 3D مش هيظهر. جرّب Chrome أو Safari حديث.</div>';return null}
-  const slots={};let tok={dead:false},loadingN=0,verdict='',capTxt='';
+  const slots={};let tok={dead:false},loadingN=0,verdict='',capTxt='',holdRes=null;
   const ctx={n,v,stage,legend,cfg,homeView:cfg.view,state:0,
     get tok(){return tok},
     say(h){capTxt=h;say(v.cap,(verdict?verdict+' ':'')+h)},
@@ -6958,9 +6963,13 @@ function shell3d(n,cfg){
     lab(obj,pos,en,ar,cls,o){o=Object.assign({},o||{});if(ctx.narrow())o.side='right';const it=ctx.vw.label(Array.isArray(pos)?new TH.Vector3(...pos):pos,L2(en,ar),cls||'',o||{});it.obj=obj;return it},
     clearLabels(){ctx.vw.clearLabels()},
     wait(ms){const t0=tok;return new Promise(r=>setTimeout(()=>r(!t0.dead),RM?0:ms))},
+    /* stop here until the student presses «كمّل»: gives time to read the caption of this step */
+    hold(){const t0=tok;const b=$('[data-a="play"]',v.foot);if(!b||t0.dead)return Promise.resolve(!t0.dead);
+      return new Promise(res=>{const keep=b.innerHTML;b.disabled=false;b.innerHTML=`كمّل ${ICON.arrowL}`;b.classList.add('hold');
+        holdRes=ok=>{holdRes=null;b.classList.remove('hold');b.innerHTML=keep;b.disabled=true;res(!!ok&&!t0.dead)}})},
     tween(ms,fn){const t0=tok;if(RM)ms=1;return new Promise(res=>{const s0=performance.now();ctx.vw.anim(()=>{if(t0.dead){res(false);return false}const t=Math.min(1,(performance.now()-s0)/ms);fn(t);if(t>=1){res(true);return false}})})},
     loop(fn){const t0=tok;return ctx.vw.anim((dt,now)=>{if(t0.dead)return false;return fn(dt,now)})},
-    newTok(){tok.dead=true;tok={dead:false};if(ctx.vw)ctx.vw.stopAnims();return tok},
+    newTok(){tok.dead=true;if(holdRes)holdRes(false);tok={dead:false};if(ctx.vw)ctx.vw.stopAnims();return tok},
     view(vw,ms=900){ctx.vw.setView(vw,ms)},
     redraw(){ctx.vw.request()},
     narrow(){return stage.clientWidth<560},
@@ -6970,7 +6979,7 @@ function shell3d(n,cfg){
   ctx.select=async(i)=>{$$('.chip',v.top).forEach((c,k)=>c.classList.toggle('on',k===i));const t=ctx.newTok();ctx.state=i;verdict='';
     try{await cfg.states[i](ctx,t)}catch(e){console.error(e);ctx.say('حصلت مشكلة في الرسم: '+esc(e.message))}};
   $$('.t3d-ctl button',v.foot).forEach(b=>b.addEventListener('click',async()=>{const a=b.dataset.a,vw=ctx.vw;if(!vw)return;
-    if(a==='play'){const t=ctx.newTok();b.disabled=true;try{await cfg.play(ctx,t)}catch(e){console.error(e)}b.disabled=false}
+    if(a==='play'){if(holdRes){holdRes(true);return}const t=ctx.newTok();b.disabled=true;try{await cfg.play(ctx,t)}catch(e){console.error(e)}if(!holdRes)b.disabled=false}
     else if(a==='next')ctx.select((ctx.state+1)%cfg.chips.length);
     else if(a==='rl')vw.setView({az:vw.view.az-0.6},450);else if(a==='rr')vw.setView({az:vw.view.az+0.6},450);
     else if(a==='up')vw.tilt(0.3);else if(a==='dn')vw.tilt(-0.3);else if(a==='in')vw.zoom(0.82);else if(a==='out')vw.zoom(1.2)}));
@@ -6978,7 +6987,7 @@ function shell3d(n,cfg){
   const start=async()=>{if(started)return;started=true;ctx.vw=new T3.Viewer(stage,{view:cfg.view,minDist:cfg.minDist||8,maxDist:cfg.maxDist||110});ctx.vw.scene.environmentIntensity=cfg.env??.55;ctx.vw.key.intensity=cfg.key??1.25;
     ctx.busy(true);await new Promise(r=>setTimeout(r,30));try{await (cfg.init&&cfg.init(ctx))}catch(e){console.error(e)}ctx.busy(false);ctx.select(cfg.start||0)};
   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();start()}},{rootMargin:'300px 0px'});io.observe(n);
-  ctx.dispose=()=>{tok.dead=true;io.disconnect();if(ctx.vw)ctx.vw.dispose()};
+  ctx.dispose=()=>{tok.dead=true;if(holdRes)holdRes(false);io.disconnect();if(ctx.vw)ctx.vw.dispose()};
   if(typeof cleanup!=='undefined')cleanup.push(ctx.dispose);
   say(v.cap,'↔ اسحب على الموديل يمين وشمال عشان تلفه، والأزرار اللي تحت بتشوفه من فوق أو تقرّب.',true);
   return ctx;
@@ -7379,9 +7388,9 @@ VIZ.forces3=function(n,o){
    init(ctx){const jaw=MDB.build({step:.75});den=lowerDenture({step:.8});R=root(jaw,den);ctx.set('jaw',R)},
    states:[c=>setup(c,0),c=>setup(c,1),c=>setup(c,2)],
    play:async ctx=>{setup(ctx,mode);const s=Math.sin;
-     if(mode===0){await ctx.tween(700,u=>{den.position.y=-.9*easeIO(u)});ctx.badge('✓ وقف: الـ stress-bearing areas شالت الحمل','ok');await ctx.wait(900);await ctx.tween(500,u=>{den.position.y=-.9*(1-u)})}
-     else if(mode===1){await ctx.tween(600,u=>{den.position.y=1.6*easeIO(u)});for(let k=0;k<3;k++)await ctx.tween(240,u=>{den.position.y=1.6+.25*s(u*Math.PI)});ctx.badge('✓ مطلعش: الـ retention ماسكاه','ok');await ctx.wait(700);await ctx.tween(500,u=>{den.position.y=1.6*(1-u)})}
-     else{await ctx.tween(600,u=>{den.position.x=2*easeIO(u);den.rotation.y=.05*easeIO(u)});for(let k=0;k<3;k++)await ctx.tween(240,u=>{den.position.x=2+.3*s(u*Math.PI)});ctx.badge('✓ رجع مكانه: الطقم stable','ok');await ctx.wait(700);await ctx.tween(500,u=>{den.position.x=2*(1-u);den.rotation.y=.05*(1-u)})}}});
+     if(mode===0){await ctx.tween(700,u=>{den.position.y=-.9*easeIO(u)});ctx.badge('✓ وقف: الـ stress-bearing areas شالت الحمل','ok');if(!await ctx.hold())return;await ctx.tween(500,u=>{den.position.y=-.9*(1-u)})}
+     else if(mode===1){await ctx.tween(600,u=>{den.position.y=1.6*easeIO(u)});for(let k=0;k<3;k++)await ctx.tween(240,u=>{den.position.y=1.6+.25*s(u*Math.PI)});ctx.badge('✓ مطلعش: الـ retention ماسكاه','ok');if(!await ctx.hold())return;await ctx.tween(500,u=>{den.position.y=1.6*(1-u)})}
+     else{await ctx.tween(600,u=>{den.position.x=2*easeIO(u);den.rotation.y=.05*easeIO(u)});for(let k=0;k<3;k++)await ctx.tween(240,u=>{den.position.x=2+.3*s(u*Math.PI)});ctx.badge('✓ رجع مكانه: الطقم stable','ok');if(!await ctx.hold())return;await ctx.tween(500,u=>{den.position.x=2*(1-u);den.rotation.y=.05*(1-u)})}}});
 };
 
 /* ---------- complete denture surfaces ---------- */
@@ -7407,7 +7416,7 @@ VIZ.resorb=function(n,o){
   const setT=t=>{cur=t;const p=jaw.geometry.attributes.position;const a=p.array;const k=t<=.5?t*2:(t-.5)*2;const P=t<=.5?A:B,Q=t<=.5?B:Cc;for(let i=1;i<a.length;i+=3)a[i]=P[i]+(Q[i]-P[i])*k;p.needsUpdate=true;jaw.geometry.computeVertexNormals()};
   const txt=['بعد الخلع على طول: الـ ridge **عالي وعريض**، يعني **denture-bearing area** كبيرة، والطقم بيلاقي support و retention و stability كويسين.','أسرع فقد في الارتفاع والعرض بيحصل في **أول 6–12 شهر** بعد الخلع.','الـ resorption **مبتقفش** (continuous process): الـ ridge بقى واطي، فالـ bearing area والـ **stability** والـ **retention** قلّوا، وشكل الوش اتغيّر، وعمل طقم جديد بقى أصعب.'];
   const crest=()=>{const P=[];for(let k=-20;k<=20;k++){const q=atPL(MDB.C,MDB.C.mid+k/20*MDB.sPad*.98);P.push([q.x,MDB.Hc(Math.abs(k)/20,{resorb:0})+.35,q.z])}return P};
-  const go=async(ctx,t)=>{ctx.vw.clearLabels();ctx.drop('ref');ctx.cam(view,600);ctx.legend(t<.2?['mucosa']:['mucosa','ref','lost'],'منظر: الفك السفلي من قدام وجنب');
+  const go=async(ctx,t)=>{ctx.vw.clearLabels();ctx.drop('ref');const ix=t<.2?0:t<.7?1:2;$$('.chip',ctx.v.top).forEach((c,k)=>c.classList.toggle('on',k===ix));ctx.cam(view,600);ctx.legend(t<.2?['mucosa']:['mucosa','ref','lost'],'منظر: الفك السفلي من قدام وجنب');
     const y0=MDB.Hc(0,{resorb:0})+.35,y1=MDB.Hc(0,{resorb:t*.95})+.5;
     if(t>=.2){const g=new TH.Group();g.add(dashed(crest(),C_BLUE,.3,1.8,1.3,{onTop:true}));g.add(dim([0,y1,21],[0,y0,21],C_RED,.3,1.5));ctx.set('ref',root(g));
       ctx.lab(R,V3(-17,MDB.Hc(.55,{resorb:0})+.35,6),'Original crest level','مكان الـ ridge قبل كده','blue',{side:'right'});
@@ -7417,7 +7426,7 @@ VIZ.resorb=function(n,o){
   return shell3d(n,{start:o.start||0,title:o.title||'الـ ridge بيحصله إيه بعد الخلع',view,chips:['بعد الخلع','بعد 6–12 شهر','بعد سنين'],
    init(ctx){const g0=MDB.build({step:.8});jaw=g0;A=Float32Array.from(g0.geometry.attributes.position.array);B=Float32Array.from(MDB.build({step:.8,resorb:.5}).geometry.attributes.position.array);Cc=Float32Array.from(MDB.build({step:.8,resorb:.95}).geometry.attributes.position.array);R=root(jaw);ctx.set('jaw',R)},
    states:[c=>go(c,0),c=>go(c,.5),c=>go(c,1)],
-   play:async ctx=>{await go(ctx,0);await ctx.wait(500);await go(ctx,.5);await ctx.wait(900);await go(ctx,1);ctx.badge('الـ resorption مستمرة طول العمر','bad')}});
+   play:async ctx=>{await go(ctx,0);if(!await ctx.hold())return;await go(ctx,.5);if(!await ctx.hold())return;await go(ctx,1);ctx.badge('الـ resorption مستمرة طول العمر','bad')}});
 };
 
 /* ---------- home-page hero: a complete denture turning slowly ---------- */
@@ -7502,9 +7511,9 @@ VIZ.tmjopen=function(n,o){
       ctx.legend(['path','bone','disc'],VW_SAG);ctx.say('**Translation**: بعد الـ 20–25 mm الـ **condyle والـ disc بيتحركوا مع بعض كـ one unit** لقدام ولتحت على الـ articular eminence، يعني الحركة في الـ **upper compartment** (الخط الأحمر هو مسار الـ condyle).')},
     async ctx=>{base(ctx);await T.to(OPEN,900);ctx.legend(['bone','disc'],VW_SAG);ctx.say('الفتح الكامل = **rotation + translation**. الـ habitual opening بيبدأ من الـ **intercuspal position** لحد الـ **maximum opening**. والـ condyle في الجزء الأول بيلف حوالي **10–13°**.')},
    ],
-   play:async ctx=>{const s=ctx.state;if(s===1){await T.to({},300);await T.to(ROT,1500);ctx.badge('Rotation بس: الـ condyle لسه في الـ fossa','ok');await ctx.wait(900);await T.to({},900)}
-     else if(s===2){await T.to(ROT,400);await T.to(OPEN,1700);ctx.badge('Translation: الـ condyle نزل على الـ eminence','ok');await ctx.wait(900);await T.to(ROT,900)}
-     else{await T.to({},500);await T.to(ROT,1300);ctx.badge('1 · Rotation (lower compartment)','');await ctx.wait(500);await T.to(OPEN,1600);ctx.badge('2 · Translation (upper compartment)','');await ctx.wait(800);await T.to({},1400);ctx.badge('','')}}});
+   play:async ctx=>{const s=ctx.state;if(s===1){await T.to({},300);await T.to(ROT,1500);ctx.badge('Rotation بس: الـ condyle لسه في الـ fossa','ok');if(!await ctx.hold())return;await T.to({},900)}
+     else if(s===2){await T.to(ROT,400);await T.to(OPEN,1700);ctx.badge('Translation: الـ condyle نزل على الـ eminence','ok');if(!await ctx.hold())return;await T.to(ROT,900)}
+     else{await T.to({},500);await T.to(ROT,1300);ctx.badge('1 · Rotation (lower compartment)','');if(!await ctx.hold())return;await T.to(OPEN,1600);ctx.badge('2 · Translation (upper compartment)','');if(!await ctx.hold())return;await T.to({},1400);ctx.badge('','')}}});
 };
 
 /* ---------- protrusion, Christensen's phenomenon, condylar path angle ---------- */
@@ -7527,8 +7536,8 @@ VIZ.tmjprot=function(n,o){
       ctx.legend(['path','ref','bone','disc'],'منظر: مقرّب على المفصل من الجنب');ctx.say('الزاوية بين مسار الـ condyle والـ horizontal plane اسمها **horizontal condylar path angle**: من **20° لـ 60°** والمتوسط **33°**. بتختلف من شخص لشخص، **وحتى في نفس الشخص بين اليمين والشمال**.')},
     async ctx=>{base(ctx);await T.toC({pr:PM,pl:PM},600);ctx.legend(['bone','disc','teeth'],VW_SAG);ctx.say('الـ **retrusive movement** عكس الـ protrusion: **لفوق ولورا على نفس الميل**. بيبدأ من الـ **maximum protrusion** لحد الـ **intercuspal position**، وبعدين شوية صغيرين لورا لحد الـ **maximum retrusion (centric relation)**.')},
    ],
-   play:async ctx=>{const s=ctx.state;if(s===3){await T.toC({pr:PM,pl:PM},400);await T.toC({pr:1,pl:1},1500);ctx.badge('Intercuspal position','');await ctx.wait(600);await T.toC({},700);ctx.badge('Maximum retrusion = centric relation','ok')}
-     else{ctx.drop('fx2');await T.toC({},400);await T.toC({pr:PM,pl:PM},1900);if(s===1)ctx.badge('الفراغ ورا = Christensen’s phenomenon','bad');else ctx.badge('الـ condyles نزلت لقدام ولتحت','ok');await ctx.wait(1100);if(s!==1&&s!==2)await T.toC({},1100)}}});
+   play:async ctx=>{const s=ctx.state;if(s===3){await T.toC({pr:PM,pl:PM},400);await T.toC({pr:1,pl:1},1500);ctx.badge('Intercuspal position','');if(!await ctx.hold())return;await T.toC({},700);ctx.badge('Maximum retrusion = centric relation','ok')}
+     else{ctx.drop('fx2');await T.toC({},400);await T.toC({pr:PM,pl:PM},1900);if(s===1)ctx.badge('الفراغ ورا = Christensen’s phenomenon','bad');else ctx.badge('الـ condyles نزلت لقدام ولتحت','ok');if(s!==1&&s!==2){if(!await ctx.hold())return;await T.toC({},1100)}}}});
 };
 
 /* ---------- lateral movement, Bennett movement and angle ---------- */
@@ -7551,7 +7560,7 @@ VIZ.tmjlat=function(n,o){
       ctx.lab(T.R,V3(60,10,0),'Bennett movement','lateral bodily shift','red',{side:'left'});ctx.lab(T.R,V3(50,10,0),'Rest position','مكانه الأصلي','blue',{side:'right'});
       ctx.legend(['force','ref','bone'],'منظر: من فوق، مقرّب على الـ working (rotating) condyle');ctx.say('الـ **Bennett movement** (اسمها دلوقتي **lateral translation**): الفك كله بيتزحزح **bodily** ناحية الجنب وهو بيتحرك lateral، وبنسجّلها عند الـ **rotating condyle في الـ working side**. الـ working condyle ممكن يتحرك: لبره **laterotrusion**، لفوق **laterosurtrusion**، أو لورا **lateroretrusion**.')},
    ],
-   play:async ctx=>{const s=ctx.state;await T.toC({},400);await T.toC({pl:PL,B,iss:s===3?1.2:0},1900);ctx.badge(s===3?'الـ working condyle اتزحزح لبره':'الفك راح ناحية الشمال: left lateral','ok');await ctx.wait(1000);if(s<2)await T.toC({},1100)}});
+   play:async ctx=>{const s=ctx.state;await T.toC({},400);await T.toC({pl:PL,B,iss:s===3?1.2:0},1900);ctx.badge(s===3?'الـ working condyle اتزحزح لبره':'الفك راح ناحية الشمال: left lateral','ok');if(s<2){if(!await ctx.hold())return;await T.toC({},1100)}}});
 };
 
 /* ---------- Posselt's envelope of motion ---------- */
@@ -7575,9 +7584,9 @@ VIZ.posselt=function(n,o){
    ],
    play:async ctx=>{const s=ctx.state;trace=[];ctx.drop('trace');ctx.vw.clearLabels();
      if(s===0){const c=C0(),mi=MI(),mp=MP();T.go(c);trace.push(MAND.inc(c));P(ctx,c,'CR','centric relation','right','blue');
-       await seg(ctx,t=>mix(c,HO,t),900);ctx.say('**1 · Posterior opening border (الجزء الأول)**: rotation بس حوالين الـ **terminal hinge axis** والـ condyles في الـ centric relation.');await ctx.wait(700);
-       await seg(ctx,t=>mix(HO,MO,t),1100);P(ctx,MO,'MOP','maximum opening','right');ctx.say('**الجزء التاني**: الـ condyles بدأت translation لحد الـ **maximum opening point (MOP)**.');await ctx.wait(700);
-       await seg(ctx,t=>mix(MO,mp,t),1300);P(ctx,mp,'MP','maximum protrusion','left');ctx.say('**2 · Anterior opening border**: بنقفل والفك في أقصى protrusion لحد الـ **maximum protrusion point (MP)**.');await ctx.wait(700);
+       await seg(ctx,t=>mix(c,HO,t),900);ctx.say('**1 · Posterior opening border (الجزء الأول)**: rotation بس حوالين الـ **terminal hinge axis** والـ condyles في الـ centric relation.');if(!await ctx.hold())return;
+       await seg(ctx,t=>mix(HO,MO,t),1100);P(ctx,MO,'MOP','maximum opening','right');ctx.say('**الجزء التاني**: الـ condyles بدأت translation لحد الـ **maximum opening point (MOP)**.');if(!await ctx.hold())return;
+       await seg(ctx,t=>mix(MO,mp,t),1300);P(ctx,mp,'MP','maximum protrusion','left');ctx.say('**2 · Anterior opening border**: بنقفل والفك في أقصى protrusion لحد الـ **maximum protrusion point (MP)**.');if(!await ctx.hold())return;
        await seg(ctx,t=>MAND.contact({pr:lerp(PMX,1,t),pl:lerp(PMX,1,t)}),1300);P(ctx,mi,'MI','maximum intercuspation','left','ok');await seg(ctx,t=>MAND.contact({pr:1-t,pl:1-t}),400,8);
        ctx.say('**3 · Superior contact border**: السنان لامسة طول الطريق: من الـ **MP** للـ **edge-to-edge (E-T-E)** للـ **maximum intercuspation (MI)** وبعدين لورا شوية للـ **CR**. الحد ده **السنان هي اللي بتحدده**، وباقي الحدود **الـ TMJ** هو اللي بيحددها.');ctx.badge('الشكل اتقفل: دي الـ border movements','ok')}
      else if(s===1){const c=C0(),mp=MP(),lr=LR(),ll=LL();T.go(c);trace.push(MAND.inc(c));P(ctx,c,'CR','','right','blue');
@@ -7623,17 +7632,20 @@ function shell2d(n,cfg){
   v.body.innerHTML=cfg.html||`<svg class="v2d" viewBox="0 0 ${cfg.w||360} ${cfg.h||250}" role="img"></svg>`;
   const svg=$('svg',v.body)||v.body.firstElementChild;
   if(cfg.play)v.foot.insertAdjacentHTML('beforeend',`<button class="vbtn pri" data-a="play">${ICON.play} ${cfg.playLabel||'شغّل الحركة'}</button>`);
-  let tok={dead:false},verdict='',capTxt='',state=0;
+  let tok={dead:false},verdict='',capTxt='',state=0,holdRes=null;
   const ctx={svg,body:v.body,get state(){return state},get tok(){return tok},
     say(h){capTxt=h;say(v.cap,(verdict?verdict+' ':'')+h)},
     badge(t,kind){verdict=t?`<span class="pill ${kind==='ok'?'ok':kind==='bad'?'r':'m'}">${esc(t)}</span>`:'';say(v.cap,(verdict?verdict+' ':'')+capTxt,true)},
     draw(h){svg.innerHTML=h},q:s=>svg.querySelector(s),qa:s=>[...svg.querySelectorAll(s)],
     tween(ms,fn){const t0=tok;if(RM)ms=1;return new Promise(res=>{const s0=performance.now();const step=()=>{if(t0.dead){res(false);return}const t=Math.min(1,(performance.now()-s0)/ms);fn(t);if(t>=1)res(true);else requestAnimationFrame(step)};requestAnimationFrame(step)})},
-    wait(ms){const t0=tok;return new Promise(r=>setTimeout(()=>r(!t0.dead),RM?0:ms))}};
-  ctx.select=i=>{state=i;tok.dead=true;tok={dead:false};verdict='';$$('.chip',v.top).forEach((c,k)=>c.classList.toggle('on',k===i));try{cfg.states[i](ctx)}catch(e){console.error(e)}};
+    wait(ms){const t0=tok;return new Promise(r=>setTimeout(()=>r(!t0.dead),RM?0:ms))},
+    hold(){const t0=tok;const b=$('[data-a="play"]',v.foot);if(!b||t0.dead)return Promise.resolve(!t0.dead);
+      return new Promise(res=>{const keep=b.innerHTML;b.disabled=false;b.innerHTML=`كمّل ${ICON.arrowL}`;b.classList.add('hold');
+        holdRes=ok=>{holdRes=null;b.classList.remove('hold');b.innerHTML=keep;b.disabled=true;res(!!ok&&!t0.dead)}})}};
+  ctx.select=i=>{state=i;tok.dead=true;if(holdRes)holdRes(false);tok={dead:false};verdict='';$$('.chip',v.top).forEach((c,k)=>c.classList.toggle('on',k===i));try{cfg.states[i](ctx)}catch(e){console.error(e)}};
   if(cfg.chips)bindChips(v.top,i=>ctx.select(i));
-  const pb=$('[data-a="play"]',v.foot);if(pb)pb.addEventListener('click',async()=>{tok.dead=true;tok={dead:false};verdict='';pb.disabled=true;try{await cfg.play(ctx)}catch(e){console.error(e)}pb.disabled=false});
-  if(typeof cleanup!=='undefined')cleanup.push(()=>{tok.dead=true});
+  const pb=$('[data-a="play"]',v.foot);if(pb)pb.addEventListener('click',async()=>{if(holdRes){holdRes(true);return}tok.dead=true;tok={dead:false};verdict='';pb.disabled=true;try{await cfg.play(ctx)}catch(e){console.error(e)}if(!holdRes)pb.disabled=false});
+  if(typeof cleanup!=='undefined')cleanup.push(()=>{tok.dead=true;if(holdRes)holdRes(false)});
   ctx.select(cfg.start||0);return ctx}
 const K2={muc:'#e58f97',mucD:'#c9606c',bone:'#e3d2ad',den:'#d2586a',tooth:'#f4efe3',sal:'#7cc4f0',red:'#d8261c',green:'#2e8b57',blue:'#1f6fd6',amb:'#d99a12',musc:'#b5302c'};
 const S2={
@@ -7649,10 +7661,10 @@ VIZ.cdsteps=function(n,o){
   const html=`<div class="cds" style="display:flex;flex-direction:column;gap:5px;direction:ltr"><div style="display:flex;justify-content:space-between;padding:0 2px 4px"><span class="lab" style="color:var(--s-ok)">CLINICAL · العيادة</span><span class="lab" style="color:var(--s-mus)">LABORATORY · المعمل</span></div>${ST.map((s,i)=>`<div class="cs" data-i="${i}" data-t="${s[0]}" style="width:74%;${s[0]==='c'?'margin-right:auto':'margin-left:auto'};min-width:0;padding:6px 10px;border-radius:11px;background:var(--s-tint);border:1px solid var(--s-line);transition:background .25s,opacity .25s;display:flex;gap:8px;align-items:baseline"><span style="font-family:var(--f-num);font-size:13px;color:${s[0]==='c'?'var(--s-ok)':'var(--s-mus)'}">${pad2(i+1)}</span><span style="font-family:var(--f-en);font-weight:600;font-size:13px;line-height:1.35;color:var(--s-fg);overflow-wrap:anywhere;min-width:0">${s[1]}</span></div>`).join('')}</div>`;
   const hi=(ctx,pred,on=-1)=>$$('.cs',ctx.body).forEach((e,i)=>{const p=pred(ST[i],i);e.style.opacity=p?1:.28;const a=i===on;e.style.background=a?'var(--s-red)':'var(--s-tint)';const sp=e.querySelectorAll('span');sp[1].style.color=a?'var(--s-onred)':'var(--s-fg)';sp[0].style.color=a?'var(--s-onred)':(ST[i][0]==='c'?'var(--s-ok)':'var(--s-mus)')});
   return shell2d(n,{start:o.start||0,k:'14 STEPS',title:o.title||'خطوات عمل الطقم: عيادة ومعمل',chips:['الكل','Clinical','Laboratory'],html,
-   states:[c=>{hi(c,()=>1);c.say('الخطوات بتتنقل بين **العيادة** و**المعمل**. القاعدة: الدكتور بياخد حاجة من المريض، والمعمل يصبّها ويبني عليها اللي بعدها. دوس «شغّل الحركة» وامشي معاها.')},
+   states:[c=>{hi(c,()=>1);c.say('الخطوات بتتنقل بين **العيادة** و**المعمل**. القاعدة: الدكتور بياخد حاجة من المريض، والمعمل يصبّها ويبني عليها اللي بعدها. دوس «شغّل الحركة»، وبعد كل خطوة دوس «كمّل».')},
      c=>{hi(c,s=>s[0]==='c');c.say('الـ **clinical steps** بس: **Diagnosis** ← **Primary impression** ← **Final (secondary) impression** ← **Jaw relation record** ← **Teeth selection and facebow** ← **Try-in** ← **Insertion and follow-up**.')},
      c=>{hi(c,s=>s[0]==='l');c.say('الـ **laboratory (preclinical) steps** بس: **Casting primary impression** ← **Special tray** ← **Casting final impression** ← **Record blocks** ← **Mounting** ← **Setting of teeth** ← **Processing**. خد بالك: الـ special tray والـ record block **مش clinical**.')}],
-   play:async c=>{for(let i=0;i<ST.length;i++){if(c.tok.dead)return;hi(c,()=>1,i);const e=$$('.cs',c.body)[i];if(i>4&&e.scrollIntoView&&!RM){}c.say(`**${pad2(i+1)} · ${ST[i][1]}** (${ST[i][0]==='c'?'clinical':'laboratory'})${ST[i][2]?': '+ST[i][2]:''}`);await c.wait(1150)}hi(c,()=>1);c.badge('14 خطوة','ok')}});
+   play:async c=>{for(let i=0;i<ST.length;i++){if(c.tok.dead)return;hi(c,()=>1,i);const e=$$('.cs',c.body)[i];if(i>4&&e.scrollIntoView&&!RM){}c.say(`**${pad2(i+1)} · ${ST[i][1]}** (${ST[i][0]==='c'?'clinical':'laboratory'})${ST[i][2]?': '+ST[i][2]:''}`);await c.wait(350);if(i<ST.length-1&&!await c.hold())return}await c.wait(900);hi(c,()=>1);c.badge('14 خطوة','ok')}});
 };
 
 /* ---------- Ch 3: snowshoe principle ---------- */
@@ -7684,7 +7696,7 @@ VIZ.film=function(n,o){
      c=>{draw(c,G[1],0,1);c.say('**Cohesion** = تجاذب بين **similar molecules** (نفس النوع): الخطوط الخضرا بين **جزيئات اللعاب وبعضها**. اللعاب المثالي: **moderate flow, thin serous**. اللعاب التخين اللزج الكتير بيشيل الطقم.')},
      c=>{draw(c,G[2],0,2);c.say('**Interfacial surface tension** = مقاومة الانفصال اللي بتعملها **طبقة سائل رفيعة بين سطحين متطابقين** (well-adapted). هي بتجمع تأثير الـ **adhesion + cohesion**. دوس «شغّل الحركة» وحاول تشيل الطقم.')},
      c=>{draw(c,G[3],0,2);c.say('هنا الطبقة **تخينة** (لعاب thick/ropy أو طقم مش لازق): المسافة كبيرة فالـ film مش ماسك. دوس «شغّل الحركة».')}],
-   play:async c=>{const s=c.state;if(s<2){c.select(s);return}const g=G[s];if(s===2){await c.tween(700,u=>draw(c,g,5*easeIO(u),2));for(let k=0;k<3;k++)await c.tween(220,u=>draw(c,g,5+1.5*Math.sin(u*Math.PI),2));c.badge('✓ الـ film الرفيع ماسك الطقم','ok');await c.wait(600);await c.tween(400,u=>draw(c,g,5*(1-u),2))}
+   play:async c=>{const s=c.state;if(s<2){c.select(s);return}const g=G[s];if(s===2){await c.tween(700,u=>draw(c,g,5*easeIO(u),2));for(let k=0;k<3;k++)await c.tween(220,u=>draw(c,g,5+1.5*Math.sin(u*Math.PI),2));c.badge('✓ الـ film الرفيع ماسك الطقم','ok');if(!await c.hold())return;await c.tween(400,u=>draw(c,g,5*(1-u),2))}
      else{await c.tween(1100,u=>draw(c,g,30*easeIO(u),2));c.badge('✗ اتشال بسهولة: retention ضعيفة','bad')}}});
 };
 
@@ -7891,7 +7903,7 @@ VIZ.tip3d=function(n,o){
      const tip=a=>{den.rotation.z=a;const c=Math.cos(a),s=Math.sin(a);den.position.x=piv[0]-(piv[0]*c-piv[1]*s);den.position.y=piv[1]-(piv[0]*s+piv[1]*c)};
      if(mode===0){for(let k=0;k<3;k++)await ctx.tween(260,u=>tip(A*Math.sin(u*Math.PI)));ctx.badge('✓ ثابت: الـ lever arm قصير','ok')}
      else{await ctx.tween(900,u=>tip(A*easeIO(u)));ctx.badge(mode===1?'✗ اتقلب: الـ plane العالي زوّد الـ leverage':'✗ اتقلب: السنان بره الـ ridge','bad');
-       if(mode===2)ctx.say('الطقم لفّ حوالين الـ crest والناحية التانية **اترفعت**. الحل: السنان الخلفية تتحط **على الـ crest أو lingual ليه بشوية** وفي الـ **neutral zone**، ونستخدم سنان **narrow buccolingually** (قاعدة المثلث عريضة على الـ ridge وقمته ضيقة عند السنة).');await ctx.wait(1200);await ctx.tween(600,u=>tip(A*(1-u)))}}});
+       if(mode===2)ctx.say('الطقم لفّ حوالين الـ crest والناحية التانية **اترفعت**. الحل: السنان الخلفية تتحط **على الـ crest أو lingual ليه بشوية** وفي الـ **neutral zone**، ونستخدم سنان **narrow buccolingually** (قاعدة المثلث عريضة على الـ ridge وقمته ضيقة عند السنة).');if(!await ctx.hold())return;await ctx.tween(600,u=>tip(A*(1-u)))}}});
 };
 
 /* ---------- Ch 7: articulators ---------- */
@@ -8073,6 +8085,411 @@ VIZ.reliefmap=function(n,o){
       ctx.legend(['foil','stone'],'منظر: الـ master cast وعليه ورق القصدير قبل الـ packing');ctx.say('**Relief على الـ master cast بالـ tin foil** (أكتر طريقة بتتدرّس): **1)** نحدد الـ hard area على الـ cast ونقص الـ foil على قدّها. **2)** نـ **burnish** طبقة أو أكتر ونثبّتها بـ **cement**، وعدد الطبقات هو اللي بيحدد الـ **depth**. **3)** بعد الـ processing الـ foil بيسيب **shallow relief space** في الـ fitting surface.')},
    ]});
 };
+
+/* ===================== الملخص: the whole course condensed, lesson by lesson =====================
+   Content comes only from the lessons (which come only from the lecture slides). Shape:
+   SUMMARY[chapterId] = [[lessonId, [blocks]], ...] where a block is sP([...points, '$ example line']) or sT(head, rows).
+   The view is added without touching the kit: Views.home is wrapped (the router sends unknown routes there). */
+const sP=a=>['pts',a];
+const sT=(head,rows)=>['table',{head,rows}];
+window.SUMMARY={
+ 1:[
+  ['1-1',[sP([
+   ['الـ **sequelae of tooth loss** ستة:',['Alveolar bone resorption','Loss of function: mastication + speech','Migration of remaining teeth','Occlusal disturbances','Periodontal problems','Esthetic & facial changes']],
+   'الـ resorption بتحصل في الارتفاع والعرض. أسرع حاجة في **أول 6 لـ 12 شهر**، وبعدها أبطأ بس **continuous process** (مبتقفش).',
+   '**Residual ridge**: اللي فاضل من الـ alveolar process **ومعاه الـ soft tissue covering** بعد الخلع ولمّ الجرح.',
+   ['الـ progressive resorption بتعمل:',['Reduced denture-bearing area','Reduced stability','Reduced retention','Changes in facial appearance','Difficult future dentures']],
+   'في الكلام أكتر حاجة بتتأثر الـ **labiodental sounds** زي /f/ و /v/. والسنة المقابلة للفراغ بتعمل **supra-eruption**.',
+   ['شكل الوش:',['Loss of lip and cheek support','Facial profile collapse','Wrinkles','Reduced lower facial height']],
+   '**Completely edentulous**: فقد كل السنان في **arch واحد أو الاتنين**. **Partially edentulous**: فقد بعضها.'])]],
+  ['1-2',[sP([
+   ['اختيارات التعويض 4:',['Implant-supported','FPD: tooth supported','RPD: tooth + tissue','CD: tissue supported']],
+   '**Complete denture**: removable appliance بيعوّض **all the natural teeth and associated structures** في فك أو الاتنين. والهدف: restore oral function while **preserving the remaining tissues**.']),
+   sT(['السطح','بيتحدد بـ','وظيفته'],[
+    ['**Fitting** (impression · **intaglio**)','Final impression','Support · retention · comfort'],
+    ['**Polished** (**cameo**)','Wax contouring','بيلمس lips · cheeks · tongue. من الـ border لحد الـ occlusal edges'],
+    ['**Occlusal**','رصّ السنان','Mastication + سند الـ vertical dimension of occlusion']]),
+   sP([['شكل الـ polished surface المثالي:',['Maxillary buccal flange: concave','Mandibular lingual flange: straight or slightly concave','Mandibular labial flange: narrow and slightly concave']]])]],
+  ['1-3',[sP([
+   ['الأهداف 4 بالترتيب:',['1 Tissue preservation','2 Restoration of function','3 Restoration of esthetics','4 Patient satisfaction']],
+   ['Function:',['Mastication','Speech','Swallowing']],
+   ['Esthetics 3 أجزاء، والـ **occlusal vertical dimension** تبع الـ supporting structures:',['Teeth: size, shape, shade, position','Supporting structures: lip support, facial contour, OVD','Denture base']],
+   ['الرضا بيتأثر بـ:',['Comfort','Retention','Stability','Mastication','Speech','Esthetics']],
+   'طقم ممتاز تقنيًا ممكن يفشل لو المريض مش قادر يستخدمه أو مش قابله.'])]],
+ ],
+ 2:[
+  ['2-1',[sP([
+   '**Support**: مقاومة الحركة **ناحية الأنسجة**. **Retention**: مقاومة الحركة **الرأسية بعيد عنها**. **Stability**: مقاومة الحركة **الأفقية والدورانية** وقت الـ function.',
+   '$ Support ↓ toward tissue\nRetention ↑ vertical, away\nStability ↔ horizontal + rotational',
+   'الـ **primary** stress-bearing area بتاخد الجزء الأكبر من الـ vertical load. الـ **secondary** بتساعد وبتقاوم الـ **lateral forces**. الـ **non-stress-bearing** بنعملها relief.',
+   ['صفات الـ primary 6:',['Dense cortical bone','Thick, firm, immobile mucosa','Forces at right angle','Broad area','Resists resorption','No neurovascular structures beneath']]]),
+   sT(['','Maxilla','Mandible'],[
+    ['**Primary**','Hard palate','Buccal shelf'],
+    ['**Secondary**','Residual ridge · rugae','Residual ridge'],
+    ['**Relief**','Incisive papilla · median palatine raphe · torus palatinus','Mental foramen · torus mandibularis · genial tubercles']]),
+   sP([['محاضرة 3 بتزوّد على الـ relief:',['Maxilla: fibrous tuberosity, sharp spiny process','Mandible: knife-edge ridge, sharp mylohyoid ridge']]])]],
+  ['2-2',[sP([
+   '**Rugae**: secondary + stability، وليها علاقة بالطعم والكلام (حرف S).',
+   '**Tuberosity**: لازم تتغطى عشان الـ posterior support and stability، وبتقاوم الـ horizontal and anterior displacement. الكبيرة قوي جراحة.',
+   '**Hard palate**: الـ primary. والـ vault أشكاله: U shaped · V shaped · Flat.',
+   '**Fovea palatinae**: two pits ورا الـ junction بين الـ hard والـ soft palate، وهما ducts of minor salivary glands. الطقم بيعدّيها **2 mm**.',
+   '**Incisive papilla**: relief عشان الـ nasopalatine nerves and vessels (الضغط بيعمل **burning sensation**). وهي guide: الـ labial surface بتاع الـ centrals **8 لـ 10 mm** قدام نصها، والخط عند الـ distal aspect بتاعها بيدل على الـ canines.',
+   '**Mid palatine raphe**: من غير relief بيحصل **rocking** وبعده **midline fracture**.',
+   '**Torus palatinus**: الصغير relief والكبير surgically removed.'])]],
+  ['2-3',[sP([
+   '**Residual ridge**: secondary، والـ crest بيتعامل كـ relief لو knife edge.',
+   '**Buccal shelf**: primary لسببين: **horizontal** (perpendicular to the vertical forces) و **compact bone**. مكانه بين الـ crest والـ external oblique ridge في الـ molar area.',
+   '**External oblique ridge**: الطقم cover but **not extend beyond**، عشان الـ masseter متشيلوش.',
+   ['**Retromolar pad** (pear shaped) بنغطيه عشان:',['Extension + stability','Resists posterior displacement','Soft tissue seal: retention','Cushion: less bone resorption']],
+   '**Mylohyoid (internal oblique) ridge**: included + relieved. ولو thin and sharp يتعمله surgical recontouring.',
+   '**Mental foramen**: buccal بين جذور الـ premolars. مع الـ severe resorption بيبقى على الـ crest، والضغط بيعمل **numbness of the lower lip**.',
+   '**Torus mandibularis**: على الـ **inner surface** في الـ premolar region. الصغير relief والكبير surgery.',
+   '**Genial tubercles**: الـ genioglossus فوق والـ geniohyoid تحت. بيحتاجوا relief في الـ extreme resorption.'])]],
+ ],
+ 3:[
+  ['3-1',[sP([
+   'الخطوات 14: **7 clinical** و **7 laboratory** بالتبادل. اللي بين القوسين laboratory:',
+   '$ Diagnosis → primary impression → [primary cast → special tray] → final impression → [master cast → record blocks] → jaw relation → teeth selection & facebow → [mounting → setting teeth] → try-in → [flasking & processing → finishing → lab remount] → insertion & follow-up']),
+   sT(['','Primary (preliminary)','Final (secondary)'],[
+    ['Purpose','Dimensions of the arch','Details of the denture-bearing area'],
+    ['Tray','Stock tray','Special (custom) tray'],
+    ['Material','Impression compound · alginate','Zinc oxide eugenol · elastomers'],
+    ['Poured in','Plaster','Dental stone'],
+    ['Cast','Study (primary) cast','Master cast']]),
+   sP([
+    'الـ **impression** هي **negative** reproduction، والـ **cast** هو **positive** reproduction.',
+    ['الـ impression بتسجّل 3 مناطق:',['Denture bearing area','Stabilizing area','Border seal area']],
+    ['وظايف الـ tray:',['Carrying the material','Maintaining it during setting','Supporting it during removal and casting']]])]],
+  ['3-2',[sP([
+   'الـ tray = **body + handle**، والـ body = floor + flanges. الـ upper فيه palatal portion، والـ lower فيه lingual flanges.',
+   ['المطلوب في أي tray:',['Rigid','Cleansable and sterilizable (stock)','Covers the whole area','Prevents distortion','Does not react with the material','Does not harm the patient']],
+   '**Stock tray**: ready-made من stainless steel أو plastic، للـ primary impression. الـ half (sectional) tray للـ dentate بس، والـ non-perforated محتاج adhesive أو compound.',
+   '$ Edentulous: round floor · short flanges · L shaped handle\nDentate: flat floor · long flanges · straight handle',
+   ['تعديل الـ stock tray:',['Bending','Trimming the flanges','Adding tracing material']],
+   ['مميزات الـ **custom tray**:',['Accurate fit, correct borders','Even space','Less material: less dimensional change','Comfortable']],
+   'خاماته: shellac (brittle وقديم) أو acrylic resin، وغالبًا **self-curing**. الـ heat cured لازق قوي فممكن يعمل multiple pressure areas.'])]],
+  ['3-3',[sT(['','Muco-static','Muco-compressive','Selective pressure'],[
+    ['Tissues','At rest · open mouth','Under biting force · closed mouth','Pressure on primary areas only'],
+    ['Tray','Perforated + spacer + stoppers','No spacer + occlusion blocks','Selectively relieved'],
+    ['Material','Plaster (low viscosity)','ZOE (viscous)','According to the technique'],
+    ['المميزات','Stable at rest · suits flabby ridge','Stable in function · wide load distribution','Stable at rest and function'],
+    ['العيوب','Not stable in function','Not stable at rest · more bone resorption','—']]),
+   sP([
+    'الـ spacer في الـ mucostatic:',
+    '$ 1 mm wax · line 3 mm from the sulcus depth · 4 stoppers',
+    'الـ spacer في الـ selective pressure:',
+    '$ Primary: no relief (maximum pressure)\nSecondary: 0.5 mm relief\nRelief areas: 1 mm relief (no pressure)',
+    '**Digital impression**: intraoral scanner من غير contact، وبعده CAD/CAM، والطقم بـ 3D printing أو milling. عيبه الـ high cost.'])]],
+  ['3-4',[sP([
+   'نجاح الطقم جاي من التلاتة مع بعض:',
+   '$ Retention + Stability + Support = Success',
+   ['النجاح بيبان في:',['Psychological comfort','Physiologic comfort','Longevity']],
+   ['جودة الـ support بتعتمد على 3:',['Anatomical & histological: the tissues','Prosthetic: the denture base','Recording: the impression']],
+   ['الـ ideal support:',['Compact bone','Large, square, parallel-sided ridge','No undercuts, no sharp edges','Keratinized, firmly attached mucosa','Slightly compressible, even thickness']],
+   ['الـ denture base المطلوب فيها 5:',['Maximum extension (snowshoe)','Intimate contact','Border seal','Selective loading','Preserve remaining structures']],
+   '$ Snowshoe: maximum coverage → wider force distribution → lower load per unit area → less displacement and trauma'])]],
+ ],
+ 4:[
+  ['4-1',[sP([
+   '**Retention**: resistance to **vertical** displacement away from the supporting tissues. بتقاوم gravity و adhesiveness of food و jaw-opening forces.',
+   ['العوامل 5 مجاميع:',['Physical','Mechanical','Anatomical','Surgical','Psychological']],
+   '**Adhesion**: attraction between **unlike** molecules (اللعاب مع الـ base ومع الـ mucosa). **Cohesion**: between **similar** molecules (اللعاب مع اللعاب).',
+   '**Interfacial surface tension**: مقاومة الانفصال من thin film of liquid بين سطحين well-adapted. **Viscosity**: resistance of a fluid to flow.',
+   ['الـ adhesion والـ cohesion بيعتمدوا على:',['Thin saliva film','Intimate contact','Surface area']],
+   '**Atmospheric pressure**: air is expelled من تحت الطقم، فالضغط بره بيبقى أكبر ويحصل **suction**، بشرط **effective peripheral seal**.',
+   'العلوي أمسك: larger supporting area + effective peripheral seal. السفلي: smaller area + interference from the tongue.',
+   ['عشان كده السفلي بيعتمد على:',['Accurate extension','Proper border contour','Neuromuscular coordination','Effective denture design']],
+   'الـ ideal saliva: moderate flow of thin serous viscosity.'])]],
+  ['4-2',[sP([
+   ['الـ mechanical factors 5:',['Shape of the polished surface','Denture foundation area','Undercuts','Denture extensions (peripheral seal)','Teeth in the neutral zone']],
+   'الـ polished surface بيتشكّل في الـ wax contouring. والطقم السفلي ميعطّلش الـ **modiolus**: muscular junction at the corner of the mouth.',
+   'الـ undercut المناسب بيدي mechanical resistance، والـ excessive بيصعّب الـ insertion and removal وبيعمل trauma.',
+   '$ Under-extended: no peripheral seal\nProperly extended: seal + muscle interaction\nOverextended: muscle displacement + tissue injury',
+   '**Neutral zone**: potential space بين الـ lips والـ cheeks من ناحية واللسان من الناحية التانية، القوى فيه **balanced**. مهم خصوصًا للـ mandibular denture.'])]],
+  ['4-3',[sT(['Factor','Favorable'],[
+    ['Ridge','High, well-developed, rounded crest'],
+    ['Palatal vault','U-shaped'],
+    ['Soft palate','Class I: gentle curvature'],
+    ['Arch form','Square'],
+    ['Tongue','Broad, thick · convexity above the occlusal plane'],
+    ['Saliva','Adequate'],
+    ['Mucosa','Firm, resilient, uniform thickness']]),
+   sP([
+    'الـ V-shaped vault: الـ vertical displacement may break the peripheral seal. الـ flat vault: poor resistance to lateral displacement.',
+    'الـ soft palate Class III (abrupt curvature) أصعب في الـ retention. والـ arch relationship Class II و Class III بيدّوا retention و stability أضعف.',
+    'الـ interarch distance: الصغير نسبيًا بيساعد الـ seal، والصغير قوي بيبوّظ رصّ السنان.',
+    ['الـ surgical aids:',['Ridge augmentation','Vestibuloplasty','Implants']],
+    ['الـ psychological factors:',['Intelligence','Expectation','Apprehension','Gagging','Acquired muscle control','Saliva']]])]],
+ ],
+ 5:[
+  ['5-1',[sP([
+   'الطقم الـ stable لازم يبقى **retentive first**. الـ retention بتعتمد أساسًا على الـ physical factors، والـ **stability على الـ mechanical factors**.',
+   ['العلاقات الأربعة:',['Base ↔ mucosa: lever balance','Opposing occlusal surfaces: occlusal balance','Polished surface ↔ muscles: neuromuscular control','Anatomical causes']],
+   'الـ maximum coverage: الـ **tuberosity** ضد الـ anterior movement في العلوي، والـ **retromolar area** ضد الـ posterior movement في السفلي.',
+   'الـ intimate contact: accurate final impression، و intaglio من غير nodules ولا gaps.',
+   'الـ occlusal plane: قريب من الـ ridge و **bisects the interridge space**. كل ما يعلى الـ leverage تزيد والـ stability تقل. ولازم يبقى تحت convexity اللسان.',
+   '$ Maxillary, anterior: 1–2 mm below the relaxed upper lip, parallel to the interpupillary line\nMaxillary, posterior: parallel to the ala–tragus (Camper\'s) line\nMandibular, posterior: middle to upper two-thirds of the retromolar pad',
+   'السنان الخلفية: في الـ neutral zone، مش بره الـ ridge، و **narrow buccolingually**.'])]],
+  ['5-2',[sP([
+   '**Balanced occlusion**: simultaneous contact في الـ centric والـ excursive movements.',
+   '$ at least 3 points of contact: 1 anterior + 2 posterior',
+   'الـ flanges بتتشكّل في الـ waxing up: concave (الـ buccinator والـ orbicularis) · convex at margins · flat lingual (الـ mylohyoid).',
+   ['والنتيجة:',['Positive seating forces','Less food collection','Tongue stabilizes the denture']],
+   ['الـ ridge الأحسن:',['Large, broad','Square or ovoid arch form','Parallel ridges','Square cross section']],
+   ['بيقللوا الـ stability:',['Increased interridge distance','Decreased OVD','Flabby mucosa','Class II and III: teeth outside the ridge','Improper relief: rocking']],
+   'الـ vault: الـ U بيزوّد (surface area + perpendicular force)، والـ V بيقلل (splitting)، والـ flat مع flat ridge بيقلل.',
+   'الـ excessive thick ropy saliva بيشيل الطقم بـ hydraulic pressure.'])]],
+ ],
+ 6:[
+  ['6-1',[sP([
+   ['الـ TMJ 5 مكونات:',['Articular fossa & eminence','Condylar head','Articular disc','Temporomandibular ligament','Synovial membrane']],
+   'الـ **disc** بيقسم المفصل دورين، والـ synovial fluid وظيفته lubricant + nutrient.',
+   '$ Upper compartment: disc ↔ fossa → translation\nLower compartment: condyle ↔ disc → rotation',
+   'الـ muscles of mastication أربعة:',
+   '$ MASSETER\nOrigin: zygomatic arch\nInsertion: angle + lateral surface of the mandible\nAction: powerful elevation + protrusion',
+   '$ TEMPORALIS\nOrigin: floor of the temporal fossa\nInsertion: coronoid process\nAction: elevation + retraction',
+   '$ MEDIAL PTERYGOID\nOrigin: medial surface of the lateral pterygoid plate + tuberosity of the maxilla\nInsertion: medial surface of the ramus\nAction: elevation + protrusion',
+   '$ LATERAL PTERYGOID\nOrigin: great wing of the sphenoid + lateral surface of the lateral pterygoid plate\nInsertion: joint capsule, articular disc, condylar neck\nAction: protraction; allows depression'])]],
+  ['6-2',[sP([
+   '**Rotation**: في الـ lower compartment، في أول **20 لـ 25 mm** من الفتح حوالين الـ terminal hinge axis.',
+   '**Translation**: في الـ upper compartment، الـ condyle والـ disc as one unit لقدام ولتحت على الـ eminence.']),
+   sT(['Axis','Movement','Plane'],[
+    ['Horizontal (transverse)','Hinge: opening and closing','Sagittal'],
+    ['Vertical','Lateral excursion','Horizontal'],
+    ['Sagittal (anteroposterior)','Condyle moves downward on the eminence','Frontal']]),
+   sP(['**Terminal hinge axis**: الـ horizontal axis اللي الفك بيلف حواليه والـ condyles في **most superior position** في الـ fossae.'])]],
+  ['6-3',[sP([
+   'الـ opening: pure rotation في أول 20 لـ 25 mm، والـ condyle بيلف من 10° لـ 13°.',
+   'الـ protrusive: translation forward and downward على الـ **horizontal condylar path**.',
+   '$ Horizontal condylar path angle: average 33° (range 20°–60°)',
+   '**Christensen\'s phenomenon**: separation of the posterior teeth during protrusion.',
+   '$ Working condyle: rotates (laterotrusive)\nBalancing condyle: orbits downward, forward and medially (non-working · mediotrusive)',
+   '**Bennett movement**: bodily lateral shift of the mandible، واسمه دلوقتي lateral translation.',
+   '$ Immediate side shift: 1–4 mm, before forward movement\nPrecurrent: first 2–3 mm\nProgressive: after that',
+   '**Bennett angle**: بين الـ sagittal plane ومسار الـ advancing condyle في الـ horizontal plane.',
+   '$ Bennett angle: 7.5–12.8°\nHanau: L = H/8 + 12 → H = 33 → L ≈ 16°'])]],
+  ['6-4',[sP([
+   '**Posselt\'s envelope of motion** (1952): شكل 3D من الـ border movements في 3 planes. الـ **superior surface بتحدده السنان** وباقي الحدود الـ TMJ. وأي حركة جواه intra-border.',
+   '$ Sagittal: posterior opening · anterior opening · superior contact · functional\nHorizontal: rhomboid → CR, MI, MP, RL, LL\nFrontal: shield → MI, MO, RL, LL, CL',
+   ['عوامل الحركة 5:',['TMJ anatomy','TMJ ligaments','Masticatory muscles','Neuromuscular regulation','Maxillomandibular contact']],
+   'الـ ligaments (أهمهم sphenomandibular و stylomandibular) بتحدد الـ borders، واللي بننقله على الـ articulator هو الـ border movements.',
+   '$ Masseter: closing, elevation\nTemporalis: retrusion\nMedial pterygoid: one side → medial shift · both → protrusion\nLateral pterygoid: inferior head → lateral + protrusive · superior head → closure\nDigastric (anterior belly), mylohyoid: opening'])]],
+ ],
+ 7:[
+  ['7-1',[sP([
+   '**Articulator**: mechanical instrument بيمثّل الـ TMJs والفكين، بنركّب عليه الـ casts عشان يقلّد **some or all** mandibular movements.',
+   'وظيفته الأساسية: act as the patient in the absence of the patient.',
+   ['الاستخدامات 5:',['Diagnose','Plan','Fabricate','Correct and modify','Teach']],
+   ['المميزات 4:',['Lingual view of the occlusion','Patient cooperation is not a factor','Remounting: less chair side time','No saliva, tongue or cheeks']]])]],
+  ['7-2',[sT(['Type','Records','Movements'],[
+    ['**Simple hinge** (Gariot)','Centric record','Opening and closing only'],
+    ['**Mean value** (Gysi)','Centric · face-bow optional','+ protrusion at a fixed angle · no lateral'],
+    ['**Semi-adjustable** (Hanau H · Dentatus)','Face-bow + centric + protrusive','+ protrusion and lateral · lateral by formula'],
+    ['**Fully adjustable** (Hanau Kinescope)','+ right and left lateral records','All movements']]),
+   sP([
+    'أرقام الـ mean value articulator:',
+    '$ Condylar guidance: 30° (fixed)\nIncisal guidance: 15° (fixed)\nIntercondylar distance: 4 inches (10 cm)',
+    '**Bonwill\'s triangle**: equilateral، ضلعه 4 inches (10 cm)، ورؤوسه الـ 2 condyles و contact point of the mandibular central incisors. بنستخدمه لما مفيش face-bow، ومعاه anterior pointer على الـ incisal pin.'])]],
+  ['7-3',[sP([
+   'الـ **semi-adjustable**: الـ horizontal condylar path بيتظبط بالـ protrusive record، والـ lateral بيتحسب بمعادلة Hanau فممكن يختلف عن الحقيقي.',
+   '$ L = H/8 + 12',
+   'الـ **fully adjustable**: الـ right lateral record بيظبط الـ **left** lateral condylar path والعكس. عيبه multiple records وأخطاء أكتر.',
+   'في الـ complete denture الـ semi-adjustable كفاية. في الـ full oral rehabilitation بـ fixed restorations الـ fully adjustable ممكن يبقى mandatory.',
+   '$ Arcon: condyle on the LOWER member (anatomic) · e.g. Denar\nNon-arcon: condyle on the UPPER member · e.g. Dentatus'])]],
+ ],
+ 8:[
+  ['8-1',[sP([
+   'الـ **occlusion block** (record block · bite block) متكوّن من جزئين:',
+   '$ Occlusion block = trial denture base + occlusion rim',
+   ['استخدامات الـ base:',['Carries the occlusion rims','Carries the teeth at try-in','Checks the final impression']],
+   ['المطلوب:',['Rigid','Accurate fit','Stable','Smooth tissue surface','Easy removal','Rounded borders','Dimensionally stable']],
+   '$ Thickness: 1 mm over the crest · 2 mm in the hard palate',
+   ['الـ temporary:',['Base plate wax','Shellac','Cold cure acrylic: most commonly used','Light cured resin']],
+   ['الـ permanent:',['Heat cured acrylic','Cast gold','Cr-Ni','Cr-Co']],
+   'الـ wax بيحصله warpage وبيلين at body temperature. الـ shellac brittle و insufficient rigidity.',
+   'الـ metal base أقوى وأدق و good thermal conductivity، وعيوبه cost و difficult relining. الـ heat cured بيحصله warpage من الـ second processing، والحل نثبّت السنان بـ autopolymerizing resin.'])]],
+  ['8-2',[sP([
+   '**Occlusion rims**: occluding surfaces على الـ denture bases عشان نسجّل الـ maxillomandibular relation ونرصّ السنان.',
+   '$ Wax (pink modeling wax): most commonly used\nModeling compound: graphic tracing (needle house)\nPlaster and pumice: functional generating path',
+   ['الاستخدامات 4:',['Recording the jaw relation','Selection of the teeth','Lip and cheek support','Setting up the teeth']],
+   'في اختيار السنان: الـ high and low lip lines للطول، والـ canine lines لعرض الست سنان الأمامية.']),
+   sT(['Measurement','Maxillary rim','Mandibular rim'],[
+    ['Anterior height','20–22 mm','16–18 mm'],
+    ['Anterior width','6–8 mm','6–8 mm'],
+    ['Posterior height','16–18 mm','2/3 of the retromolar pad'],
+    ['Posterior width','8–10 mm','8–10 mm']]),
+   sP([['أهم المطلوب في الـ rim:',['Centralized over the crest','Sides at 90 degrees to the occlusal surface','1–2 mm horizontal overjet','Labial surface ~10 mm anterior to the incisive papilla','Ends at the tuberosity / retromolar pad']]])]],
+ ],
+ 9:[
+  ['9-1',[sP([
+   ['المطلوب في السنان الصناعية 10:',['Esthetics','Mastication','Occlusal stability','Resistance to wear','Strength','Biocompatibility','Bonding to the base','Easy adjustment','Color stability','Ease of polishing']]]),
+   sT(['Property','Acrylic','Porcelain'],[
+    ['Union with base','**Chemical**','**Mechanical**: pins (anterior) · holes (posterior)'],
+    ['Wear','Wears easily','Resistant · preserves the vertical dimension'],
+    ['Adjustment','Easy','Difficult'],
+    ['Nature','Resilient · no clicking · less traumatic','Brittle · clicking · more traumatic'],
+    ['Specific gravity','Low','High'],
+    ['Direct heat','Affected','Not affected'],
+    ['Uses','Small interarch distance · flat and flabby ridges','Large interarch distance · well-developed ridges']]),
+   sP(['الـ **IPN** (interpenetration polymer network) teeth: acrylic معدّل بخواص أحسن.'])]],
+  ['9-2',[sP([
+   'عرض السنان الأمامية:',
+   '$ Six anteriors ≈ 1/3 of the bizygomatic width\nOne central = 1/16 of the bizygomatic width\nCanine lines: corners of the mouth\nPhiltrum = width of the two centrals\nAla line → middle of the canine',
+   'الطول: حافة الـ rim **2 mm below the lip at rest**، ونرسم الـ high lip line والمريض بيبتسم، والمسافة بينهم = طول السنان.',
+   ['السنان بتبان أكتر مع:',['Short upper lip','High lip mobility','Increased vertical height']],
+   '$ Arch → incisor: V shaped → narrower at the neck · square → parallel sides · round → ovoid\nFace (2 lines, 2.5 cm in front of the tragus): parallel → square · converge to chin → tapered · diverge → ovoid\nSex: female → ovoid or tapered · male → square',
+   ['الـ shade بيتحدد بـ:',['Age','Color of eyes and hair','Complexion','Patient approval']],
+   '$ Hue: the degree of yellow\nChroma: saturation\nValue: brightness',
+   'الـ upper centrals أفتح سنان والـ canines أغمق. والـ neck أغمق والـ incisal edge more translucent.'])]],
+  ['9-3',[sP([
+   'الخلفية بنختارها على: shade · size · number · form. والـ buccolingual width **less than natural** عشان القوى على الـ ridge تقل.',
+   '$ Anatomic: cusp angle 20–45°, average 33°\nModified anatomic: less cusp angles\nNon-anatomic: cuspless, flat',
+   ['إمتى non-anatomic:',['Cross-bite','TMJ disturbances','Nervous / neuromuscular disorders','Advanced ridge resorption','Flabby ridges']],
+   'عيوب الـ non-anatomic: less masticatory efficiency و less esthetics.'])]],
+ ],
+ 10:[
+  ['10-1',[sP([
+   'على الـ upper rim متعلّم: midline · high lip line · canine lines.',
+   'الـ **incisive papilla** هي الدليل الثابت: الـ labial surface بتاع الـ centrals **8 لـ 10 mm** قدام نصها. الـ crest دليل بس لو الخلع قريب.',
+   'الـ lower posteriors: over, or slightly lingual to the crest. والدليل خط من center of the retromolar pad لمنطقة الـ canine.']),
+   sT(['Upper tooth','Long axis','Incisal edge'],[
+    ['Central','Perpendicular to the plane','Touches the plane'],
+    ['Lateral','Inclined slightly distally','Raised about 1 mm'],
+    ['Canine','Perpendicular or slightly distal','Touches the plane']]),
+   sP([
+    'الـ upper incisors بتغطي الـ lower 1 mm vertically.',
+    '$ Overjet: 2 mm (horizontal)\nOverbite: 0–1 mm (vertical)',
+    'الـ lower incisors **never touch** الـ upper في الـ centric occlusion، والـ incisal guide angle as low as possible.'])]],
+  ['10-2',[sP([
+   'علاقة الـ upper posteriors بالـ occlusal plane:',
+   '$ 1st premolar: both cusps touch\n2nd premolar: palatal cusp 0.5 mm away\n1st molar: mesiolingual touches · distobuccal 0.5 mm · distolingual 0.5–0.75 mm\n2nd molar: all cusps raised',
+   '**Compensating curve**: intentional artificial curvature عشان نوصل للـ balanced occlusion.',
+   '$ Spee: anteroposterior, from the tip of the lower canine\nWilson: mediolateral, concave lower · convex upper\nMonson: 3D sphere · diameter 8 in (20.3 cm) · radius 4 in (10.2 cm) · centre near the glabella',
+   'في الـ centric occlusion: الـ buccal cusps بتاعة الـ lower في الـ central fossae بتاعة الـ upper، والـ lingual cusps بتاعة الـ upper في الـ central fossae بتاعة الـ lower.',
+   'ترتيب الرصّ: الـ upper الأول بيصغّر الـ lower 1st premolar. والـ lower الأول بيسيب diastema بين الـ upper canine والـ 1st premolar.',
+   ['الـ bilateral balanced articulation: contact في 4 أوضاع:',['Centric','Protrusive','Working','Balancing']]])]],
+ ],
+ 11:[
+  ['11-1',[sP([
+   'الـ **posterior palatal seal area** في البق: soft tissue at or beyond the junction of the hard and soft palates. والـ **post dam** في الطقم: الجزء من الـ intaglio surface عند الحافة الخلفية.',
+   ['وظايفه 6:',['Retention: completes the peripheral seal','Less gagging','Food exclusion','Compensates polymerisation shrinkage','Strength','Comfort']],
+   '$ Laterally: hamular notches (+ 3–4 mm anterolaterally)\nAnteriorly: anterior vibrating line (AVL)\nPosteriorly: posterior vibrating line (PVL) = limit of the denture\nOutline: Cupid\'s bow',
+   'الـ fovea palatinae مش reliable guide. والعمق بيتبع الـ compressibility: الـ glandular zones الأعمق، والـ midline shallow and narrow.',
+   'الـ **AVL**: junction الـ hard والـ soft palate، not straight، بنلاقيه بالـ Valsalva أو "ah" قوية. الـ **PVL**: junction الـ aponeurosis والـ muscular soft palate، بنلاقيه بـ "ah" قصيرة عادية.']),
+   sT(['House class','Seal width','Design'],[
+    ['**Class I** (~10°)','> 5 mm','Butterfly, 3–4 mm · best retention'],
+    ['**Class II** (~45°)','1–5 mm','Narrow, 2–3 mm'],
+    ['**Class III** (~70°)','< 1 mm','Single bead on the PVL · poor retention']])]],
+  ['11-2',[sP([
+   'الأبعاد على الـ master cast:',
+   '$ Midline: 2–3 mm wide · 0.5 mm deep\nGlandular zone: 4–6 mm wide · 1–1.5 mm deep\nHamular notch: ~1 mm deep\nProfile: zero at the AVL → deepest at the PVL\nCarve = half the burnisher displacement',
+   'الـ **conventional**: نعلّم الـ notches بالـ T-burnisher، وبعدها الـ PVL، وبعدها الـ AVL، ونحفر الـ master cast. ميزته retentive record bases، وعيبه not physiological وخطر الـ over-compression.',
+   'الـ **fluid wax**: على impression من ZOE أو plaster (مش elastomers)، وبناخد من 4 لـ 6 دقايق والراس مايلة 30° لقدام. ميزته physiological، وعيبه time-consuming.',
+   'الـ **arbitrary scraping**: least accurate.'])]],
+  ['11-3',[sT(['Error','Sign','Correction'],[
+    ['Underextension (most common)','Denture drops','Add seal: fluid wax · compound · resin'],
+    ['Overextension','Ulcer · painful swallowing · gagging','Trim to the "ah" line and polish'],
+    ['Under-post-damming','Air bubbles under the border','Re-scrape the cast · fluid wax'],
+    ['Over-post-damming','Blanching · pushed down and back','Reduce with a carbide bur']]),
+   sP([
+    'أسباب الـ gagging عند الـ post dam:',
+    '$ Gagging on insertion: border too long\nGagging on swallowing / speech: border too thick\nGagging with a loose denture: poor retention',
+    'الطقم العلوي واقع: نشدّه back and down. لو اتشال بسهولة نضيف شمع على الـ post dam، نبرّده، ونسيبه 6 دقايق تحت occlusal pressure. لو لسه واقع نصلّح الـ flanges القصيرة.'])]],
+ ],
+ 12:[
+  ['12-1',[sP([
+   '**Relief**: reduction or elimination of undesirable pressure from a specific region under a denture base. بيشيل الضغط **مش الـ support**.']),
+   sT(['','Hard (bony) areas','Sensitive areas'],[
+    ['Maxilla','Median palatine raphe · torus palatinus · sharp spiny bony processes','Incisive papilla · fovea area'],
+    ['Mandible','Knife-edge ridge · torus mandibularis · genial tubercles · sharp mylohyoid ridge','Mental foramen (resorbed ridge)']]),
+   sP([
+    'الـ hard areas من غير relief بتعمل **rocking** وبعده midline fracture. الـ sensitive areas بتعمل **pain**.',
+    'الـ torus palatinus موجود في حوالي 1 من كل 5. الـ incisive papilla بتعمل burning و paraesthesia of the anterior palate. الـ mental foramen بيعمل pain أو numbness of the lower lip.',
+    'الـ mylohyoid ridge مبيدّيش support فممكن ياخد relief أكتر. ومع العضلة القوية: relieve but **do not shorten** the flange.',
+    'الـ genial tubercles: الـ relief لوحده غالبًا بيفشل، فبنفكر في surgery أو soft liner.'])]],
+  ['12-2',[sP([
+   'الـ relief ليه 3 مراحل:',
+   '$ Impression: selective-pressure tray (0.5 mm secondary · 1 mm relief areas)\nMaster cast: tin foil · most common\nFinished denture: pressure-indicating paste (PIP)',
+   'في الـ PIP: grind the marked spots only، والـ recall after 2–3 days.',
+   '$ Small → RELIEVE the base\nLarge / interfering → SURGERY\nSurgery not possible → SOFT LINER',
+   '$ Too little: pain · burning · numbness · rocking · midline fracture\nToo much: papillary hyperplasia · loose denture · weaker adhesion',
+   '$ Burning in the anterior palate → incisive foramen\nLower-lip numbness → mental foramen\nRocking, midline crack → raphe or torus\nDistobuccal pain on opening → tuber flange too wide (coronoid)\nRed papillary palate → excessive relief'])]],
+ ],
+};
+
+(function(){
+  const css=document.createElement('style');
+  css.textContent=`
+  html body .sm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:14px;align-items:start}
+  html body .sm-box{padding:6px 20px 20px;min-width:0;display:flex;flex-direction:column;gap:14px}
+  html body .sm-l{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:8px 0;text-decoration:none;border-bottom:1px solid var(--hair-2);color:var(--ink)}
+  html body .sm-l b{font-family:var(--f-num);font-weight:600;font-size:22px;color:var(--red);direction:ltr}
+  html body .sm-l span{font-family:var(--f-head);font-weight:700;font-size:18px;line-height:1.4;overflow-wrap:anywhere;min-width:0}
+  html body .sm-l svg{width:18px;height:18px;color:var(--ink-3)}
+  html body .sm-box .tbl-wrap{margin:0}
+  html body .sm-box table.t{font-size:13.5px}
+  html body .sm-box table.t th,html body .sm-box table.t td{padding:8px 10px}
+  html body .sm-box table.t th{white-space:normal}
+  @media (max-width:640px){html body .sm-box{padding:6px 14px 16px}html body .sm-box table.t{font-size:12.5px}html body .sm-box table.t th,html body .sm-box table.t td{padding:7px 7px}}
+  html body .sm-box .rv-pts li{font-size:15px;line-height:1.75}
+  html body .sm-box .rv-pts li>div{min-width:0}
+  html body .sm-box .rv-pts li pre.nx{margin:8px 0 0;font-size:13px;line-height:1.7}
+  html body .sm-chips{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;margin-top:8px}
+  html body .sm-chips span{font-family:var(--f-en);font-size:13.5px;line-height:1.45;padding:5px 10px;border-radius:10px;border:1px solid var(--hair);background:var(--hair-2);color:var(--ink);overflow-wrap:anywhere;min-width:0}
+  html body .hcard.sumcard .ic{background:var(--red-soft);color:var(--red)}
+  @media (min-width:901px){html body .hcard.sumcard{grid-column:span 2}}
+  @media (max-width:900px){html body .hcard.sumcard{order:1}}
+  @media print{.sm-l svg{display:none}}`;
+  document.head.appendChild(css);
+
+  const isSum=()=>(location.hash||'').slice(1)==='summary';
+  /* a point is a sentence, a '$ ' LTR line attached to the point above, or [label,[english items]] shown as an LTR row of chips */
+  function smPoints(arr,start){const ol=el(`<ol class="rv-pts" style="counter-reset:p ${start||0}"></ol>`);let last=null;
+    arr.forEach(p=>{if(typeof p==='string'&&p.startsWith('$ ')&&last){last.firstElementChild.insertAdjacentHTML('beforeend',`<pre class="nx">${esc(p.slice(2))}</pre>`)}
+      else if(Array.isArray(p)){last=el(`<li><div>${fmt(p[0])}<span class="sm-chips">${p[1].map(x=>`<span>${esc(x)}</span>`).join('')}</span></div></li>`);ol.appendChild(last)}
+      else{last=el(`<li><div>${fmt(p)}</div></li>`);ol.appendChild(last)}});return ol}
+
+  Views.summary=function(){
+    setCrumbs([['الرئيسية','#home'],['الملخص']]);
+    const chs=COURSE.chapters,S=window.SUMMARY;
+    view.innerHTML=pageHead(`SUMMARY · ${chs.length} CHAPTERS`,'الملخص','المنهج كله متلخّص درس درس: التعريفات والقوايم والأرقام اللي بتتسأل. اسم أي درس بيفتحلك شرحه الكامل.',pad2(chs.length))+
+      `<nav class="subnav" aria-label="الشابترات"><div class="in" id="smn"></div></nav><div id="smb"></div>`;
+    const nav=$('#smn'),B=$('#smb');
+    nav.innerHTML=chs.map(c=>`<a href="#ch-${c.id}" data-s="sm-${c.id}"><b>${pad2(c.id)}</b>${c.ar}</a>`).join('');
+    $$('a',nav).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById(a.dataset.s);if(t)scrollTo_(t)}));
+    chs.forEach(c=>{
+      const sec=el(`<section class="rv" id="sm-${c.id}"><div class="rv-h"><span class="n">${pad2(c.id)}</span><div><span class="en">${esc(c.en)}</span><h2>${c.ar}</h2></div><a class="btn sm ghost" href="#ch-${c.id}">افتح الشرح</a></div><div class="sm-grid"></div></section>`);
+      const G=$('.sm-grid',sec);
+      (S[c.id]||[]).forEach(([lid,blocks])=>{const l=LBY[lid];if(!l)return;
+        const box=el(`<div class="card sm-box"><a class="sm-l" href="#l-${l.id}"><b>${c.id}.${l.idx+1}</b><span>${l.ar}</span>${ICON.arrowL}</a></div>`);
+        let n=0;blocks.forEach(b=>{if(b[0]==='pts'){const ol=smPoints(b[1],n);n+=$$('li',ol).length;box.appendChild(ol)}else if(Blocks[b[0]])box.appendChild(Blocks[b[0]](...b.slice(1)))});
+        G.appendChild(box)});
+      B.appendChild(sec)});
+    B.appendChild(el(`<div class="rv-end card"><div><h3>خلّصت الملخص؟</h3><p>اختبر نفسك بأهم 20 سؤال في المنهج، واللي تغلط فيه هيرجعلك تاني ويتسجل في دفتر الغلط.</p></div><a class="btn" href="#review-run">ابدأ الاختبار ${ICON.arrowL}</a></div>`));
+    let cur='';const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=e.target.id;$$('a',nav).forEach(a=>a.classList.toggle('on',a.dataset.s===cur));const a=$(`a[data-s="${cur}"]`,nav);if(a)a.scrollIntoView({block:'nearest',inline:'center'})}})},{rootMargin:'-30% 0px -60% 0px'});
+    $$('.rv',B).forEach(s=>io.observe(s));cleanup.push(()=>io.disconnect());
+  };
+
+  /* the router sends any route it does not know to Views.home, so #summary is caught here */
+  const home0=Views.home;
+  Views.home=function(){
+    if(isSum())return Views.summary();
+    home0.apply(this,arguments);
+    const hub=$('.hub'),rv=hub&&$('.hcard.rvcard',hub);if(!rv||$('.sumcard',hub))return;
+    const n=COURSE.chapters.length;
+    rv.after(el(`<a class="hcard card sumcard" href="#summary"><span class="no">00 · SUMMARY</span><span class="ic">${ICON.layers}</span><h3>الملخص</h3><p>المنهج كله متلخّص درس درس، للي ذاكر وعايز يراجع بسرعة.</p><div class="meta"><span class="pill m">${n} شابترات</span><span class="pill">${LESSONS.length} درس</span></div></a>`));
+    /* number the cards in the order they are shown (the phone layout reorders them) */
+    $$('.hcard',hub).map((c,i)=>[+getComputedStyle(c).order||0,i,c]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).forEach((t,i)=>{const x=$('.no',t[2]);if(x)x.textContent=x.textContent.replace(/^\d+/,pad2(i+1))});
+  };
+
+  /* drawer index: a link to the summary next to the night-before review */
+  const drawer0=renderDrawer;
+  renderDrawer=function(){
+    drawer0.apply(this,arguments);
+    const a=$('#drBody .nav-tree a[href="#review"]');if(!a||$('#drBody a[href="#summary"]'))return;
+    a.insertAdjacentHTML('afterend',`<a href="#summary" class="${isSum()?'on':''}"><span class="n">${ICON.layers.replace('<svg','<svg width="17" height="17"')}</span>الملخص</a>`);
+  };
+})();
 
 COURSE.chapters.forEach(c=>c.weight=(window.WEIGHTS||{})[c.id]||0);
 route();
