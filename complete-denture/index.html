@@ -7935,12 +7935,12 @@ VIZ.arcon3d=function(n,o){
   return shell3d(n,{start:o.start||0,title:o.title||'Arcon و Non-arcon',view,maxDist:200,minDist:12,chips:['Arcon','Non-arcon'],states:[st(true),st(false)]});
 };
 VIZ.bonwill=function(n,o){
-  let T;const view={az:.3,el:.8,dist:72,tx:0,ty:-5.6,tz:8};const I=MAND.INC;
-  return shell3d(n,{start:o.start||0,title:o.title||'Bonwill’s triangle',view,tall:true,maxDist:170,minDist:14,narrowZoom:1.06,shiftK:.07,
+  let T;const view={az:0,el:1.02,dist:55,tx:0,ty:-2.5,tz:5.9};const I=MAND.INC;
+  return shell3d(n,{start:o.start||0,title:o.title||'Bonwill’s triangle',view,tall:true,maxDist:170,minDist:14,narrowZoom:1.42,shiftK:.1,
    init(ctx){T=MAND.build({roofMat:mat('boneT')});T.roofs.forEach(r=>r.visible=false);T.discs.forEach(d=>d.visible=false);T.fixed.visible=false;const R=root(T.fixed,T.M);ctx.set('jaw',R);T.R=R},
-   states:[ctx=>{const g=new TH.Group();const pts=[[50,0,0],[-50,0,0],I,[50,0,0]];for(let i=0;i<3;i++)g.add(tube([pts[i],pts[i+1]],C_AMB,.9,{onTop:true,straight:true}));for(const p of pts.slice(0,3))g.add(dot(p,C_RED,2));ctx.set('fx',root(g));
+   states:[ctx=>{ctx.cam(view,0);const g=new TH.Group();const pts=[[50,0,0],[-50,0,0],I,[50,0,0]];for(let i=0;i<3;i++)g.add(tube([pts[i],pts[i+1]],C_AMB,.9,{onTop:true,straight:true}));for(const p of pts.slice(0,3))g.add(dot(p,C_RED,2));ctx.set('fx',root(g));
      ctx.lab(T.R,V3(0,0,0),'10 cm (4 inches)','بين الـ 2 condyles','mus',{side:'left'});ctx.lab(T.R,V3(25,-19,38),'10 cm','','mus',{side:'right'});ctx.lab(T.R,V3(...I),'Contact point of lower centrals','رأس المثلث','red',{side:'right'});ctx.lab(T.R,V3(50,0,0),'Condyle','','',{side:'right'});
-     ctx.legend(['tri','bone','teeth'],'منظر: الـ mandible من فوق وقدام');ctx.say('**Bonwill’s triangle**: مثلث **equilateral** (متساوي الأضلاع) ضلعه حوالي **4 inches (10 cm)**، رؤوسه هي **الـ 2 condyles** و**contact point of the mandibular central incisors**. بنستخدمه نركّب الـ casts على الـ articulator اللي **مش بيقبل face-bow**، ومعاه **anterior pointer** على الـ incisal pin بيحدد الـ labial tip بتاع الـ occlusion rim.')}]});
+     ctx.legend(['tri','bone','teeth'],'منظر: الـ mandible من فوق (السنان الأمامية ناحيتك)');ctx.say('**Bonwill’s triangle**: مثلث **equilateral** (متساوي الأضلاع) ضلعه حوالي **4 inches (10 cm)**، رؤوسه هي **الـ 2 condyles** و**contact point of the mandibular central incisors**. بنستخدمه نركّب الـ casts على الـ articulator اللي **مش بيقبل face-bow**، ومعاه **anterior pointer** على الـ incisal pin بيحدد الـ labial tip بتاع الـ occlusion rim.')}]});
 };
 
 /* ---------- Ch 8: occlusion rims with their measurements ---------- */
