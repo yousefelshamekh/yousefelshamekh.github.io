@@ -12,6 +12,76 @@
 <meta name="apple-mobile-web-app-title" content="ECONOMY">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F3EFE7">
+<style id="lawsheet">
+.hub .hcard.lwcard .ic{background:var(--red-soft);color:var(--red)}
+@media (min-width:901px){.hcard.lwcard{grid-column:span 2}.hub .hcard.wide{grid-column:1/-1}}
+@media (max-width:900px){.hcard.lwcard{order:1;grid-column:1/-1}}
+.lqs{--q-ink:var(--ink);--q-ink2:var(--ink-2);--q-ink3:var(--ink-3);--q-line:var(--hair);--q-bg:var(--stage);--q-acc:var(--red);--q-num:var(--f-num);--q-head:var(--f-sub)}
+/* ---------- القوانين (formula sheet) ---------- */
+.lqs{--q-m:"STIX Two Text","STIX Two Math","Cambria Math","Times New Roman","Liberation Serif",serif}
+.lqc{margin-top:18px;padding:18px 20px 4px;min-width:0}
+.lqc header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center;padding-bottom:12px}
+.lqc header .n{grid-row:1/3;font-family:var(--q-num);font-weight:600;font-size:46px;line-height:.9;color:var(--q-acc);direction:ltr;min-width:26px;text-align:center}
+.lqc header h2{font-family:var(--q-head);font-size:20px;font-weight:700;line-height:1.35;margin:0;min-width:0;overflow-wrap:anywhere;color:var(--q-ink)}
+.lqc header .en{font-family:var(--q-num);font-size:12.5px;letter-spacing:.08em;color:var(--q-ink3);direction:ltr;text-align:right;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
+.lq{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:14px 0;border-top:1px solid var(--q-line);min-width:0}
+.lq h3{font-family:var(--q-head);font-size:16px;font-weight:700;line-height:1.4;margin:0;color:var(--q-ink)}
+.lq p{font-size:14.5px;line-height:1.65;margin:0;color:var(--q-ink2);max-width:none}
+.lq p b{font-weight:700;color:var(--q-ink)}
+.lqx{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 28px;direction:ltr;background:var(--q-bg);border-radius:14px;padding:10px 12px;min-width:0;color:var(--q-ink)}
+.lqf{font-family:var(--q-m);line-height:1.45;text-align:center;min-width:0;max-width:100%;text-wrap:balance}
+.lqf i,.lqm i{font-style:italic}
+.lqf sub,.lqf sup,.lqm sub,.lqm sup{font-size:.68em;line-height:0}
+.lqb{white-space:nowrap}
+.lqr{display:inline-block;vertical-align:middle;text-align:center;margin:0 .12em;white-space:nowrap}
+.lqr>span{display:block;padding:.06em .28em;line-height:1.28}
+.lqr>span+span{border-top:1.2px solid currentColor}
+.lqq{display:inline-flex;vertical-align:middle;align-items:stretch;white-space:nowrap}
+.lqq>svg{width:.55em;flex:none;overflow:visible}
+.lqq>svg path{fill:none;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.lqq>span{border-top:1.2px solid currentColor;padding:0 .12em;margin-top:.04em}
+.lqm{font-family:var(--q-m);direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.lq p .lqm{color:var(--q-ink);font-size:1.06em;line-height:1.3}
+.lqd{display:flex;flex-wrap:wrap;gap:3px 18px;font-size:13.5px;line-height:1.6;color:var(--q-ink2);min-width:0}
+.lqd>span{white-space:nowrap}
+.lqd .lqm{color:var(--q-acc);font-size:1.16em;line-height:1.2;margin-inline-end:3px}
+.lqk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 28px;padding-bottom:10px}
+.lqk>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--q-line);font-size:13.5px;color:var(--q-ink2);min-width:0}
+.lqk .lqm{color:var(--q-ink);font-size:16px;white-space:normal}
+@media (min-width:760px){
+  .lqc{padding:20px 26px 6px}
+  .lq{grid-template-columns:minmax(0,1.12fr) minmax(0,1.2fr) minmax(0,.8fr);grid-template-rows:auto 1fr;gap:2px 22px;align-items:start}
+  .lq h3{grid-area:1/1}.lq p{grid-area:2/1}
+  .lqx{grid-area:1/2/3/3;align-self:center}
+  .lqd{grid-area:1/3/3/4;align-self:center}.lqd>span{white-space:normal}
+}
+@media screen{.lqf{font-size:var(--fs,19px)}.lqf.one{white-space:nowrap}}
+@page lawsheet{size:A4;margin:9mm 9mm 8mm}
+@media print{
+  body:has(.lqs){page:lawsheet}
+  .lqs{--q-ink:#111;--q-ink2:#222;--q-ink3:#666;--q-line:#cfc9be;--q-bg:none;--q-acc:#b3261b;columns:2;column-gap:7mm;column-rule:.2mm solid #cfc9be}
+  .lqc{margin:0 0 1.6mm;padding:0;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;overflow:visible;box-decoration-break:clone}
+  .lqc header{display:flex;align-items:baseline;gap:2mm;padding:0 0 .5mm;border-bottom:.45mm solid var(--q-ink);break-after:avoid;break-inside:avoid}
+  .lqc header .n{font-size:14pt;line-height:1;min-width:0}
+  .lqc header h2{font-size:11pt;line-height:1.3}
+  .lqc header .en{display:none}
+  .lq{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 3mm;padding:.7mm 0 .8mm;break-inside:avoid}
+  .lq:first-of-type{border-top:0}
+  .lq h3{font-size:10pt;line-height:1.3;flex:0 1 auto}
+  .lqx{flex:1 1 auto;justify-content:flex-end;padding:0;gap:0 4.5mm;border-radius:0;background:none}
+  [dir=rtl] .lqx{justify-content:flex-start}
+  .lqf{font-size:11.5pt;line-height:1.2;text-align:left}
+  .lqr>span{line-height:1.1;padding:0 .25em}
+  .lq::after{content:"";order:1;flex:1 0 100%;height:0}
+  .lq p{order:2;font-size:10pt;line-height:1.32;flex:0 1 auto}
+  .lqd{order:2;font-size:10pt;line-height:1.3;gap:0 3.2mm;flex:0 1 auto;margin-inline-end:auto}
+  .lqd .lqm{font-size:1.08em}
+  .lqk{display:flex;flex-wrap:wrap;gap:0 5mm;padding:0}
+  .lqk>div{padding:.3mm 0;font-size:10pt;border-top:0;gap:1.5mm}
+  .lqk .lqm{font-size:11pt}
+}
+@media print{.page-h{display:block;padding:0 0 1mm!important;margin:0 0 1.5mm!important;border-width:.5mm!important}.page-h p,.page-h .bignum{display:none!important}.page-h h1{font-size:15pt!important;line-height:1.2;margin:0;color:#111!important}.page-h .k{float:left;font-size:10pt}.wrap,.main{padding:0!important;margin:0!important;max-width:none!important}body::before,body::after{display:none!important}}
+</style>
 </head>
 <body>
 <title>ECONOMY</title>
@@ -735,6 +805,112 @@ h3,h4,.intro .sub,.viz-top .ttl,.note b.t,table.t th,.lesson-nav a b,.next-up b,
 </aside>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+window.LAWSHEET=[
+{c:1,laws:[
+['الفايدة',['Interest = Amount owed − P'],'الزيادة اللي بترجّعها فوق المبلغ اللي استلفته.',{'Amount owed':'المبلغ المستحق','P':'المبلغ دلوقتي'}],
+['معدل الفايدة',['i = {Interest|P} × 100%'],'الفايدة كنسبة من الأصل في فترة واحدة. ولو انت المستثمر اسمها `ROR`.',{'i':'معدل الفايدة','ROR':'معدل العائد'}],
+['العائد على الاستثمار الكلي',['ROR = {Profit|Fixed + Working capital} × 100%'],'الربح على **كل** الفلوس اللي اتحطت، مش على الـ fixed بس.',{'Profit':'الربح السنوي','Fixed':'أصول ثابتة','Working capital':'فلوس التشغيل'}],
+]},
+{c:2,laws:[
+['Simple interest',['I = P n i','F = P(1 + n i)'],'الفايدة على الأصل بس، فبتبقى **ثابتة** كل سنة.',{'I':'الفايدة الكلية','n':'عدد الفترات','F':'المبلغ المستقبلي'}],
+['المدة في الـ simple',['n = {F/P − 1|i}'],'لسؤال «how long». ولو الفلوس هتتضاعف: `n = 1/i`.',{}],
+['Compound interest',['F = P(1 + i)^n'],'فايدة على الفايدة. وبعد **سنة واحدة** بتساوي الـ simple بالظبط.',{}],
+['فايدة سنة معينة',['I_t = (P + ΣI_j) i'],'في الـ compound: فايدة السنة = كل اللي اتراكم قبلها في i.',{'I_t':'فايدة السنة','ΣI_j':'الفوايد السابقة'}],
+]},
+{c:3,laws:[
+['انقل مبلغ لقدام',['F = P(F/P, i, n)','(F/P, i, n) = (1 + i)^n'],'SPCAF. مبلغ واحد دلوقتي وعايز قيمته بعد n سنة.',{'(X/Y, i, n)':'هات X من Y'}],
+['ارجع بمبلغ لورا',['P = F(P/F, i, n)','(P/F, i, n) = {1|(1 + i)^n}'],'SPPWF. مبلغ في المستقبل وعايز قيمته دلوقتي. وكلمة «ago» يعني القانون ده.',{}],
+['المدة',['n = {ln(F/P)|ln(1 + i)}'],'لسؤال «how long» في الـ compound.',{}],
+['معدل النمو',['i = (F/P)^{1/n} − 1'],'لسؤال «growth rate».',{}],
+['Compounded semi-annually',['i → i/2','n → 2n'],'الفايدة بتتحسب كل 6 شهور: نص الـ rate وضعف عدد السنين.',{}],
+]},
+{c:4,laws:[
+['P من دفعات متساوية',['P = A(P/A, i, n)','(P/A, i, n) = {(1 + i)^n − 1|i(1 + i)^n}'],'الـ P بتقع **قبل أول دفعة بسنة**.',{'A':'دفعة متساوية'}],
+['Capital recovery',['A = P(A/P, i, n)','(A/P, i, n) = {i(1 + i)^n|(1 + i)^n − 1}'],'القسط السنوي اللي يسدد مبلغ P.',{}],
+['F من دفعات متساوية',['F = A(F/A, i, n)','(F/A, i, n) = {(1 + i)^n − 1|i}'],'الـ F بتقع **عند آخر دفعة** بالظبط.',{}],
+['Sinking fund',['A = F(A/F, i, n)','(A/F, i, n) = {i|(1 + i)^n − 1}'],'القسط السنوي اللي يجمّعلك مبلغ F.',{}],
+['دفعات بادية متأخر',['P = A(P/A, i, n)(P/F, i, m − 1)'],'الـ P/A بيوديك لسنة قبل أول دفعة، والـ P/F بيرجّعك لـ 0.',{'m':'سنة البداية'}],
+['دفعات خلصت بدري',['F = A(F/A, i, n)(F/P, i, k)'],'اجمع لحد آخر دفعة، وبعدين سيب الفلوس تكبر k سنين كمان.',{'k':'سنين زيادة'}],
+]},
+{c:5,laws:[
+['Present worth',['PW = −P − AOC(P/A, i, n) + S(P/F, i, n)'],'رجّع كل حاجة للزمن 0 بإشارتها: المصاريف سالب والـ salvage موجب.',{'PW':'القيمة الحالية','AOC':'مصاريف سنوية','S':'قيمة البيع'}],
+['قاعدة القرار',['PW ≥ 0 → justified','Best = largest PW'],'الأولى لبديل واحد. ولو كذا بديل خد **الأكبر بالإشارة**: `−6` أحسن من `−7`.',{}],
+['أعمار مختلفة',['PW = −P − AOC(P/A, i, LCM) + (S − P)(P/F, i, n) + … + S(P/F, i, LCM)'],'قارن على الـ LCM. عند كل تجديد بتاخد S وتدفع P جديد.',{'LCM':'المضاعف المشترك'}],
+['سعر الـ bond',['Price = c V(P/A, y, n) + V(P/F, y, n)'],'أقصى سعر تدفعه. اخصم بالـ **yield** مش بالـ coupon.',{'c':'coupon rate','V':'face value','y':'الـ yield'}],
+]},
+{c:6,laws:[
+['Future worth',['FW = PW(F/P, i, n)'],'نفس الـ PW بس في آخر المدة، وبيختار **نفس البديل** دايمًا.',{'FW':'القيمة المستقبلية'}],
+['Capitalized cost',['CC = {A|i}','A = CC × i'],'قيمة دفعة بتتكرر **للأبد**، لأن P/A بيبقى `1/i` لما `n → ∞`.',{'CC':'تكلفة للأبد'}],
+['استثمار + صيانة للأبد',['CC = P + {A|i}'],'المبلغ اللي بيتدفع مرة واحدة دلوقتي بيتضاف زي ما هو.',{}],
+['مبلغ بيتكرر كل كام سنة',['A = X(A/F, i, k)','CC = {A|i}'],'حوّل المبلغ لقسط سنوي الأول، وبعدين اقسم على i.',{'X':'المبلغ المتكرر','k':'سنين الدورة'}],
+['دفعات للأبد بادية متأخر',['CC = {A|i}(P/F, i, m − 1)'],'الـ A/i بتقع قبل أول دفعة بسنة، زي الـ P/A.',{}],
+['بديل عمره محدود بيتكرر للأبد',['CC = {AW|i}','AW = −P(A/P, i, n) − AOC + S(A/F, i, n)'],'هات الـ AW لدورة واحدة واقسم على i. والـ salvage بالـ **A/F**.',{'AW':'القيمة السنوية'}],
+]},
+{c:7,laws:[
+['Capital recovery',['CR = −P(A/P, i, n) + S(A/F, i, n)'],'نصيب كل سنة من الاستثمار بعد ما نشيل الـ salvage.',{'CR':'قسط الاستثمار'}],
+['Annual worth',['AW = CR − AOC'],'دورة واحدة كفاية، **مش محتاج LCM**. و`AW ≥ 0` يبقى justified.',{}],
+['التحويل من وإلى الـ AW',['AW = PW(A/P, i, n)','FW = AW(F/A, i, n)'],'لو معاك الـ PW جاهز، أو محتاج الـ FW من الـ AW.',{}],
+]},
+{c:8,laws:[
+['معادلة الـ ROR',['0 = PW(i*)','0 = AW(i*)'],'الـ i* هي الفايدة اللي بتخلي الـ PW صفر. ولو `i* ≥ MARR` اقبل المشروع.',{'i*':'الـ ROR المطلوب','MARR':'أقل عائد'}],
+['Interpolation',['i* = i_1 + {PW_1|PW_1 − PW_2}(i_2 − i_1)'],'جرّب i تطلّع PW موجب و i تطلّعه سالب، والحل بينهم.',{'i_1, PW_1':'التجربة الموجبة','i_2, PW_2':'التجربة السالبة'}],
+]},
+{c:9,laws:[
+['Conventional B/C',['B/C = {B − D|C}'],'كله PW أو كله AW. لو `≥ 1` يبقى justified، والـ M&O جوه الـ C.',{'B':'منافع الناس','D':'أضرار الناس','C':'تكاليف الحكومة'}],
+['Modified B/C',['B/C = {B − D − M&O|Initial investment}'],'الـ M&O بيتطرح فوق، والمقام استثمار بس. والقرار هو هو.',{'M&O':'تشغيل وصيانة','Initial investment':'استثمار البداية'}],
+['الفرق بدل القسمة',['(B − D) − C ≥ 0'],'نفس القرار: لو الفرق موجب المشروع justified.',{}],
+]},
+{c:10,laws:[
+['الإيراد والتكلفة',['R = r Q','TC = FC + v Q'],'الـ FC ثابتة مهما أنتجت، والـ v بتتضرب في الكمية.',{'R':'الإيراد','r':'سعر الوحدة','Q':'الكمية','TC':'تكلفة كلية','FC':'تكلفة ثابتة','v':'تكلفة الوحدة'}],
+['Breakeven',['Q_{BE} = {FC|r − v}'],'كمية التعادل: فوقها ربح وتحتها خسارة.',{'Q_{BE}':'كمية التعادل'}],
+['الربح',['Profit = (r − v)Q − FC'],'وحّد الوحدات الأول: المليون يتكتب بأصفاره.',{}],
+['Breakeven بين بديلين',['AW_1(x) = AW_2(x)'],'ساويهم وهات x. **فوقها** خد الـ variable cost الأقل، وتحتها الأعلى.',{'x':'المتغير المشترك','AW_1, AW_2':'البديلين'}],
+['Payback من غير فايدة',['n_p = {P|NCF}'],'لما `i = 0` والـ NCF ثابت كل سنة.',{'n_p':'مدة الاسترداد','NCF':'صافي سنوي'}],
+['Payback بفايدة',['0 = −P + NCF(P/A, i, n_p)','0 = −P + ΣNCF_t(P/F, i, t)'],'الأولى لو الـ NCF ثابت، والتانية لو بيتغير كل سنة.',{'NCF_t':'صافي السنة','t':'رقم السنة'}],
+]},
+];
+/* ===================== القوانين: every formula of the course on one short sheet =====================
+   window.LAWSHEET = [{c:chapterId, laws:[[name, [formulas], idea, {symbol:meaning}]]}, …, {k,e,list:[[formula,label]]}]
+   Formula markup: x_1 x_{ab} subscript · x^2 x^{ab} superscript · {a|b} fraction · "…" upright text · √{…} root (¦ prints a bar inside {})
+   A symbol is defined once, where it first appears; it is defined again only when its meaning changes. */
+(function(){
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const ROOT='<svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.5 12 3 10.4 6 19 9.8.8"/></svg>';
+  let up=false; /* "…" keeps units and chemical names upright */
+  const run=s=>{const e=esc(s.replace(/¦/g,'|'));return up?e:e.replace(/(^|[^A-Za-z&])([A-Za-zα-ωμ]|d[a-zRΦ]|j[A-Z]|AB)(?![A-Za-z;])/g,'$1<i>$2</i>')};
+  function parse(s,p,stop){
+    let out='',buf='';const flush=()=>{out+=run(buf);buf=''};
+    const arg=()=>{if(s[p]==='{'){const r=parse(s,p+1,'}');p=r.p+1;return r.h}const c=s[p++];return run(c)};
+    while(p<s.length&&!stop.includes(s[p])){
+      const c=s[p];
+      if(c==='"'){flush();up=!up;p++}
+      else if(c==='_'||c==='^'){p++;const prev=buf;buf='';out+=run(prev);const t=c==='_'?'sub':'sup';out+=`<${t}>${arg()}</${t}>`}
+      else if(c==='√'){p++;flush();out+=`<span class="lqq">${ROOT}<span>${arg()}</span></span>`}
+      else if(c==='{'){flush();const n=parse(s,p+1,'|');const d=parse(s,n.p+1,'}');p=d.p+1;out+=`<span class="lqr"><span>${n.h}</span><span>${d.h}</span></span>`}
+      else{buf+=c;p++}
+    }
+    flush();return{h:out,p};
+  }
+  const M=s=>parse(s,0,'').h.replace(/\((<i>.<\/i>\/<i>.<\/i>,[^()]*)\)/g,'<span class="lqb">($1)</span>').replace(/\((<i>.<\/i> [−+] <i>.<\/i>)\)/g,'<span class="lqb">($1)</span>');
+  const say=s=>s.split(/(`[^`]+`[.،:]?)/).map(x=>x[0]==='`'?`<span class="lqb"><span class="lqm">${M(x.slice(1,x.lastIndexOf('`')))}</span>${x.slice(x.lastIndexOf('`')+1)}</span>`:esc(x).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')).join('');
+  const D=window.LAWSHEET;
+  window.LAWS_N=D.reduce((s,g)=>s+(g.laws?g.laws.length:0),0);
+  window.LAWS_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 6.5V4.5H6.5l6 7.5-6 7.5h11v-2"/></svg>';
+  const law=l=>`<div class="lq"><h3>${say(l[0])}</h3><div class="lqx">${l[1].map(f=>`<span class="lqf">${M(f)}</span>`).join('')}</div><p>${say(l[2])}</p>${Object.keys(l[3]).length?`<div class="lqd">${Object.entries(l[3]).map(([k,v])=>`<span><span class="lqm">${M(k)}</span> ${esc(v)}</span>`).join('')}</div>`:''}</div>`;
+  /* chap(id) -> {ar,en} */
+  window.lawSheetHTML=chap=>`<div class="lqs">${D.map(g=>g.laws?
+    `<section class="card lqc" id="lq-${g.c}"><header><span class="n">${g.c}</span><h2>${esc(chap(g.c).ar)}</h2><span class="en">${esc(chap(g.c).en)}</span></header>${g.laws.map(law).join('')}</section>`:
+    `<section class="card lqc" id="lq-k"><header><span class="n">π</span><h2>${esc(g.k)}</h2><span class="en">${esc(g.e)}</span></header><div class="lqk">${g.list.map(r=>`<div><span class="lqm">${M(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div></section>`).join('')}</div>`;
+  /* keep each formula on one line: shrink a wide one a little, and let it wrap only when it still doesn't fit */
+  window.lawSheetFit=root=>{const F=[...root.querySelectorAll('.lqf')];
+    const fit=()=>{F.forEach(f=>{f.style.removeProperty('--fs');f.classList.add('one')});
+      const R=F.map(f=>{const s=getComputedStyle(f.parentNode);return (f.parentNode.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight))/f.scrollWidth});
+      F.forEach((f,i)=>{if(R[i]>=1)return;const z=Math.floor(19*R[i]*10)/10-.2;if(z>=14.5)f.style.setProperty('--fs',z+'px');else{f.classList.remove('one');f.style.setProperty('--fs','17px')}})};
+    fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);return()=>removeEventListener('resize',fit)};
+  window.lawSheetNav=chap=>D.map(g=>g.laws?[`lq-${g.c}`,g.c,chap(g.c).ar]:['lq-k','π',g.k]);
+})();
+</script>
 <script>
 window.COURSE=window.COURSE||{chapters:[]};
 /* Engineering Economy (UNV112) — course config */
@@ -1562,7 +1738,7 @@ function renderDrawer(){
     mistakeList(B,'open',true);
   }else{
     const h=(location.hash||'#home').slice(1);
-    let s=`<div class="nav-tree"><a href="#home" class="${h==='home'?'on':''}"><span class="n">${ICON.compass.replace('<svg','<svg width="18" height="18"')}</span>الرئيسية</a><a href="#how" class="${h==='how'?'on':''}"><span class="n">?</span>إزاي هنشتغل</a><a href="#review" class="${h==='review'?'on':''}"><span class="n">${ICON.moon.replace('<svg','<svg width="17" height="17"')}</span>مراجعة ليلة الامتحان</a>`;
+    let s=`<div class="nav-tree"><a href="#home" class="${h==='home'?'on':''}"><span class="n">${ICON.compass.replace('<svg','<svg width="18" height="18"')}</span>الرئيسية</a><a href="#how" class="${h==='how'?'on':''}"><span class="n">?</span>إزاي هنشتغل</a><a href="#review" class="${h==='review'?'on':''}"><span class="n">${ICON.moon.replace('<svg','<svg width="17" height="17"')}</span>مراجعة ليلة الامتحان</a><a href="#laws" class="${h==='laws'?'on':''}"><span class="n">${window.LAWS_ICON.replace('<svg','<svg width="17" height="17"')}</span>القوانين</a>`;
     [1,2].forEach(part=>{
       s+=`<h5>PART 0${part} · ${part===1?'لحد الميد':'لحد الفاينل'}</h5>`;
       COURSE.chapters.filter(c=>c.part===part).forEach(c=>{const p=chapterProgress(c);const on=h==='ch-'+c.id||h==='full-'+c.id||h.startsWith('l-'+c.id+'-')||h==='quiz-'+c.id;
@@ -1598,6 +1774,7 @@ function route(){
   else if(h==='how')Views.how();
   else if(h==='review')Views.review();
   else if(h==='review-run')Views.rrun();
+  else if(h==='laws')Views.laws();
   else if(h==='learn')Views.learn();
   else if(h==='mids')Views.exams(1);
   else if(h==='finals')Views.exams(2);
@@ -1655,10 +1832,11 @@ Views.home=function(){
       <div class="chap-strip" style="position:relative;z-index:6">${strip}</div></a>
     <a class="hcard card" href="#how"><span class="no">02 · START</span><span class="ic">${ICON.compass}</span><h3>إزاي هنشتغل</h3><p>الطريقة في دقيقة: الشرح، والأسئلة، ودفتر الغلط، والامتحانات.</p><div class="meta"><span class="pill">اقراها الأول</span></div></a>
     <a class="hcard card rvcard" href="#review"><span class="no">03 · LAST NIGHT</span><span class="ic">${ICON.moon}</span><h3>مراجعة ليلة الامتحان</h3><p>المنهج كله في صفحة واحدة: أهم النقط، وشيت القوانين، والفخاخ، وأكتر الأسئلة اللي اتكررت.</p><div class="meta"><span class="pill m">${COURSE.chapters.length} شابترات</span>${rvSeen()?`<span class="pill ok">راجعت ${rvSeen()} من ${COURSE.chapters.length}</span>`:'<span class="pill">ملخص + اختبار سريع</span>'}</div></a>
-    <a class="hcard card" href="#mids"><span class="no">04 · MIDTERM</span><span class="ic">${ICON.timer}</span><h3>امتحانات الميد التجريبية</h3><p>من أسئلة الميد اللي فاتت بصيغتها، على الشابترات من 1 لـ 6.</p><div class="meta">${exPills(midE)}</div></a>
-    <a class="hcard card" href="#finals"><span class="no">05 · FINAL</span><span class="ic">${ICON.trophy}</span><h3>امتحانات الفاينل التجريبية</h3><p>المادة كلها، 15 سؤال MCQ في ساعتين زي الامتحان بالظبط.</p><div class="meta">${exPills(finE)}</div></a>
-    <a class="hcard card papers" href="#papers"><span class="no">06 · ARCHIVE</span><span class="ic">${ICON.paper}</span><h3>الامتحانات الأصلية</h3><p>كل ورقة زي ما هي وبنفس الترقيم، وتجاوب وتشوف الشرح على طول.</p><div class="meta"><span class="pill m">${PAPERS.length} ورق</span><span class="pill">${CFG.papersRange}</span></div></a>
-    <a class="hcard card wide ${open?'alert':''}" href="#mistakes"><span class="big-count">${open}</span><div class="wt"><span class="no">07 · MISTAKES</span><h3>أسئلتي الغلط</h3><p>${open?`مستنيين تحلهم تاني${topCh.length?'، وأكتر شابتر فيه غلط: '+chOf(+topCh[0][0]).ar:''}. تقدر تفتحهم كمان من زرار ☰ في أي صفحة.`:'كل سؤال تغلط فيه في أي حتة بيتسجل هنا لحد ما تحله صح. وتقدر تفتحه من زرار ☰ في أي صفحة.'}</p><div class="meta">${topCh.map(([c,k])=>`<span class="pill r">شابتر ${c} · ${k}</span>`).join('')||'<span class="pill">فاضي لحد دلوقتي</span>'}</div></div><span class="ic">${ICON.x}</span></a>
+    <a class="hcard card lwcard" href="#laws"><span class="no">04 · FORMULAS</span><span class="ic">${window.LAWS_ICON}</span><h3>القوانين</h3><p>كل قوانين المنهج في شيت واحد مختصر: كل قانون بفكرته ومعنى رموزه. راجعه قبل ما تبدأ تحل.</p><div class="meta"><span class="pill m">${window.LAWS_N} قانون</span><span class="pill">مراجعة قبل الحل</span></div></a>
+    <a class="hcard card" href="#mids"><span class="no">05 · MIDTERM</span><span class="ic">${ICON.timer}</span><h3>امتحانات الميد التجريبية</h3><p>من أسئلة الميد اللي فاتت بصيغتها، على الشابترات من 1 لـ 6.</p><div class="meta">${exPills(midE)}</div></a>
+    <a class="hcard card" href="#finals"><span class="no">06 · FINAL</span><span class="ic">${ICON.trophy}</span><h3>امتحانات الفاينل التجريبية</h3><p>المادة كلها، 15 سؤال MCQ في ساعتين زي الامتحان بالظبط.</p><div class="meta">${exPills(finE)}</div></a>
+    <a class="hcard card papers" href="#papers"><span class="no">07 · ARCHIVE</span><span class="ic">${ICON.paper}</span><h3>الامتحانات الأصلية</h3><p>كل ورقة زي ما هي وبنفس الترقيم، وتجاوب وتشوف الشرح على طول.</p><div class="meta"><span class="pill m">${PAPERS.length} ورق</span><span class="pill">${CFG.papersRange}</span></div></a>
+    <a class="hcard card wide ${open?'alert':''}" href="#mistakes"><span class="big-count">${open}</span><div class="wt"><span class="no">08 · MISTAKES</span><h3>أسئلتي الغلط</h3><p>${open?`مستنيين تحلهم تاني${topCh.length?'، وأكتر شابتر فيه غلط: '+chOf(+topCh[0][0]).ar:''}. تقدر تفتحهم كمان من زرار ☰ في أي صفحة.`:'كل سؤال تغلط فيه في أي حتة بيتسجل هنا لحد ما تحله صح. وتقدر تفتحه من زرار ☰ في أي صفحة.'}</p><div class="meta">${topCh.map(([c,k])=>`<span class="pill r">شابتر ${c} · ${k}</span>`).join('')||'<span class="pill">فاضي لحد دلوقتي</span>'}</div></div><span class="ic">${ICON.x}</span></a>
   </div>`;
   grow('.part-bars .tr i, .chap-strip i');
   (window.HERO||heroFx)($('#herofx'));
@@ -2433,6 +2611,22 @@ VIZ.viewpoint=function(n){
   function draw(k){const p=VP[k];$('.vg',v.body).innerHTML=items.map((t,j)=>{const id=j+1;const cl=p.c.includes(id)?'var(--s-red)':p.b.includes(id)?'var(--s-ok)':'var(--s-mus)';return `<div class="panel vi" style="border-color:${cl};display:flex;gap:8px;align-items:center"><b class="num" style="font-size:18px;color:${cl}">${id}</b><span style="font-size:13.5px">${t}</span></div>`}).join('');
     gsap.from($$('.vi',v.body),{opacity:0,scale:.9,stagger:.04,duration:.3});say(v.cap,p.cap,true)}
   bindChips(v.top,draw);draw(0)};
+
+/* ---------- القوانين: the formula sheet page (data in window.LAWSHEET) ---------- */
+Views.laws=function(){
+  setCrumbs([['الرئيسية','#home'],['القوانين']]);
+  view.innerHTML=pageHead(esc(CFG.brand)+' · FORMULAS','القوانين','كل قوانين المنهج بترتيب الشابترات، ومع كل قانون فكرته ومعنى رموزه. الرمز متعرّف أول مرة يظهر بس، ولو معناه اتغيّر هتلاقيه متعرّف تاني.',window.LAWS_N)+
+    `<div class="rv-bar"><span class="pill m">${window.LAWS_N} قانون</span><span class="tb-sp"></span><button class="btn sm ghost" id="lqPrint">اطبعه</button></div>
+    <nav class="subnav" aria-label="الشابترات"><div class="in" id="lqn">${lawSheetNav(chOf).map(x=>`<a href="#laws" data-s="${x[0]}"><b>${x[1]}</b>${esc(x[2])}</a>`).join('')}</div></nav>`+lawSheetHTML(chOf);
+  $('#lqPrint').addEventListener('click',()=>window.print());
+  cleanup.push(lawSheetFit(view));
+  const nav=$('#lqn');
+  $$('a',nav).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById(a.dataset.s);if(!t)return;
+    const top=(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top'))||64)+nav.parentNode.offsetHeight+10;
+    const y=t.getBoundingClientRect().top+scrollY-top;window.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches||Math.abs(y-scrollY)>2500?'auto':'smooth'})}));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;$$('a',nav).forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id));const a=$(`a[data-s="${e.target.id}"]`,nav);if(a)nav.scrollTo({left:a.offsetLeft-nav.offsetWidth/2+a.offsetWidth/2,behavior:'auto'})}),{rootMargin:'-25% 0px -65% 0px'});
+  $$('.lqc',view).forEach(s=>io.observe(s));cleanup.push(()=>io.disconnect());
+};
 
 COURSE.chapters.forEach(c=>c.weight=(window.WEIGHTS||{})[c.id]||0);
 route();

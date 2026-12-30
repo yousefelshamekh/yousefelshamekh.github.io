@@ -13,6 +13,76 @@
 <meta name="apple-mobile-web-app-title" content="MATERIALS">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F3EFE7">
+<style id="lawsheet">
+.hub .hcard.lwcard .ic{background:var(--red-soft);color:var(--red)}
+@media (min-width:901px){.hcard.lwcard{grid-column:span 2}.hub .hcard.wide{grid-column:1/-1}}
+@media (max-width:900px){.hcard.lwcard{order:1;grid-column:1/-1}}
+.lqs{--q-ink:var(--ink);--q-ink2:var(--ink-2);--q-ink3:var(--ink-3);--q-line:var(--hair);--q-bg:var(--stage);--q-acc:var(--red);--q-num:var(--f-num);--q-head:"Changa","Jost","JostL",system-ui,sans-serif}
+/* ---------- القوانين (formula sheet) ---------- */
+.lqs{--q-m:"STIX Two Text","STIX Two Math","Cambria Math","Times New Roman","Liberation Serif",serif}
+.lqc{margin-top:18px;padding:18px 20px 4px;min-width:0}
+.lqc header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center;padding-bottom:12px}
+.lqc header .n{grid-row:1/3;font-family:var(--q-num);font-weight:600;font-size:46px;line-height:.9;color:var(--q-acc);direction:ltr;min-width:26px;text-align:center}
+.lqc header h2{font-family:var(--q-head);font-size:20px;font-weight:700;line-height:1.35;margin:0;min-width:0;overflow-wrap:anywhere;color:var(--q-ink)}
+.lqc header .en{font-family:var(--q-num);font-size:12.5px;letter-spacing:.08em;color:var(--q-ink3);direction:ltr;text-align:right;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
+.lq{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:14px 0;border-top:1px solid var(--q-line);min-width:0}
+.lq h3{font-family:var(--q-head);font-size:16px;font-weight:700;line-height:1.4;margin:0;color:var(--q-ink)}
+.lq p{font-size:14.5px;line-height:1.65;margin:0;color:var(--q-ink2);max-width:none}
+.lq p b{font-weight:700;color:var(--q-ink)}
+.lqx{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 28px;direction:ltr;background:var(--q-bg);border-radius:14px;padding:10px 12px;min-width:0;color:var(--q-ink)}
+.lqf{font-family:var(--q-m);line-height:1.45;text-align:center;min-width:0;max-width:100%;text-wrap:balance}
+.lqf i,.lqm i{font-style:italic}
+.lqf sub,.lqf sup,.lqm sub,.lqm sup{font-size:.68em;line-height:0}
+.lqb{white-space:nowrap}
+.lqr{display:inline-block;vertical-align:middle;text-align:center;margin:0 .12em;white-space:nowrap}
+.lqr>span{display:block;padding:.06em .28em;line-height:1.28}
+.lqr>span+span{border-top:1.2px solid currentColor}
+.lqq{display:inline-flex;vertical-align:middle;align-items:stretch;white-space:nowrap}
+.lqq>svg{width:.55em;flex:none;overflow:visible}
+.lqq>svg path{fill:none;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.lqq>span{border-top:1.2px solid currentColor;padding:0 .12em;margin-top:.04em}
+.lqm{font-family:var(--q-m);direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.lq p .lqm{color:var(--q-ink);font-size:1.06em;line-height:1.3}
+.lqd{display:flex;flex-wrap:wrap;gap:3px 18px;font-size:13.5px;line-height:1.6;color:var(--q-ink2);min-width:0}
+.lqd>span{white-space:nowrap}
+.lqd .lqm{color:var(--q-acc);font-size:1.16em;line-height:1.2;margin-inline-end:3px}
+.lqk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 28px;padding-bottom:10px}
+.lqk>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--q-line);font-size:13.5px;color:var(--q-ink2);min-width:0}
+.lqk .lqm{color:var(--q-ink);font-size:16px;white-space:normal}
+@media (min-width:760px){
+  .lqc{padding:20px 26px 6px}
+  .lq{grid-template-columns:minmax(0,1.12fr) minmax(0,1.2fr) minmax(0,.8fr);grid-template-rows:auto 1fr;gap:2px 22px;align-items:start}
+  .lq h3{grid-area:1/1}.lq p{grid-area:2/1}
+  .lqx{grid-area:1/2/3/3;align-self:center}
+  .lqd{grid-area:1/3/3/4;align-self:center}.lqd>span{white-space:normal}
+}
+@media screen{.lqf{font-size:var(--fs,19px)}.lqf.one{white-space:nowrap}}
+@page lawsheet{size:A4;margin:9mm 9mm 8mm}
+@media print{
+  body:has(.lqs){page:lawsheet}
+  .lqs{--q-ink:#111;--q-ink2:#222;--q-ink3:#666;--q-line:#cfc9be;--q-bg:none;--q-acc:#b3261b;columns:2;column-gap:7mm;column-rule:.2mm solid #cfc9be}
+  .lqc{margin:0 0 1.6mm;padding:0;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;overflow:visible;box-decoration-break:clone}
+  .lqc header{display:flex;align-items:baseline;gap:2mm;padding:0 0 .5mm;border-bottom:.45mm solid var(--q-ink);break-after:avoid;break-inside:avoid}
+  .lqc header .n{font-size:14pt;line-height:1;min-width:0}
+  .lqc header h2{font-size:11pt;line-height:1.3}
+  .lqc header .en{display:none}
+  .lq{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 3mm;padding:.7mm 0 .8mm;break-inside:avoid}
+  .lq:first-of-type{border-top:0}
+  .lq h3{font-size:10pt;line-height:1.3;flex:0 1 auto}
+  .lqx{flex:1 1 auto;justify-content:flex-end;padding:0;gap:0 4.5mm;border-radius:0;background:none}
+  [dir=rtl] .lqx{justify-content:flex-start}
+  .lqf{font-size:11.5pt;line-height:1.2;text-align:left}
+  .lqr>span{line-height:1.1;padding:0 .25em}
+  .lq::after{content:"";order:1;flex:1 0 100%;height:0}
+  .lq p{order:2;font-size:10pt;line-height:1.32;flex:0 1 auto}
+  .lqd{order:2;font-size:10pt;line-height:1.3;gap:0 3.2mm;flex:0 1 auto;margin-inline-end:auto}
+  .lqd .lqm{font-size:1.08em}
+  .lqk{display:flex;flex-wrap:wrap;gap:0 5mm;padding:0}
+  .lqk>div{padding:.3mm 0;font-size:10pt;border-top:0;gap:1.5mm}
+  .lqk .lqm{font-size:11pt}
+}
+@media print{.page-h{display:block;padding:0 0 1mm!important;margin:0 0 1.5mm!important;border-width:.5mm!important}.page-h p,.page-h .bignum{display:none!important}.page-h h1{font-size:15pt!important;line-height:1.2;margin:0;color:#111!important}.page-h .k{float:left;font-size:10pt}.wrap,.main{padding:0!important;margin:0!important;max-width:none!important}body::before,body::after{display:none!important}}
+</style>
 </head>
 <body>
 <title>MATERIALS</title>
@@ -690,95 +760,6 @@ bdi.rtl,.nx bdi{direction:rtl;unicode-bidi:isolate}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ---------- القوانين (formulas page) ---------- */
-.lwcard .ic{background:var(--red-soft);color:var(--red)}
-@media (min-width:901px){.hcard.lwcard{grid-column:span 2}.hub .hcard.wide{grid-column:1/-1}}
-@media (max-width:900px){.hcard.lwcard{order:1;grid-column:1/-1}}
-.lw-sheet{padding:20px 22px;margin-top:20px}
-.lw-sheet .hd .k,.law-x>.k,.law-exs>.k,.lw-const .k,.lw-ans .k{font-family:var(--f-num);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--red)}
-.lw-sheet .hd .k,.lw-const .k,.lw-ans .k{direction:ltr;text-align:right;display:block}
-.lw-sheet .hd h2{font-size:24px;font-weight:800}
-.lw-sheet .hd p{font-size:14px;color:var(--ink-2);margin-top:2px}
-.lw-sheet .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px;margin-top:6px}
-.lw-sheet .grp{min-width:0;break-inside:avoid}
-.lw-sheet .ch{display:block;font-family:var(--f-num);font-weight:600;font-size:13px;letter-spacing:.12em;color:var(--ink-3);direction:ltr;text-align:right;margin-top:16px;padding-bottom:6px;border-bottom:2px solid var(--ink);overflow-wrap:anywhere}
-.lw-sheet .grp a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--hair);text-decoration:none;min-width:0}
-.lw-sheet .grp a:last-child{border-bottom:0}
-.lw-sheet .grp a b{font-family:var(--f-num);font-weight:600;font-size:17px;color:var(--red);direction:ltr;grid-row:1/3;align-self:center}
-.lw-sheet .grp a code{display:block;font-family:var(--f-code);font-size:14.5px;font-weight:500;direction:ltr;text-align:left;color:var(--ink);white-space:normal;overflow-wrap:anywhere;min-width:0;background:none;border:0;padding:0}
-.lw-sheet .grp a span{font-size:12.5px;color:var(--ink-3);min-width:0;overflow-wrap:anywhere}
-.lw-sec{padding-top:34px}
-.law{margin-top:16px;overflow:hidden}
-.law-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:18px 20px 14px}
-.law-h .n{font-family:var(--f-num);font-weight:600;font-size:46px;line-height:.8;color:var(--red);direction:ltr}
-.law-h .tt{min-width:0}
-.law-h .en{display:block;font-family:var(--f-num);font-size:12.5px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase;direction:ltr;text-align:right;overflow-wrap:anywhere}
-.law-h h3{font-size:clamp(19px,2.2vw,23px);font-weight:800;line-height:1.35;overflow-wrap:anywhere}
-.law-h .lk{text-decoration:none;min-width:0}
-.law-f{background:var(--stage);color:var(--stage-fg);border-block:1px solid var(--stage-hair);padding:22px 16px 18px;text-align:center;direction:ltr;min-width:0}
-.law-f .fk{display:block;font-family:var(--f-num);font-size:12.5px;letter-spacing:.16em;color:var(--s-dim);margin-bottom:6px}
-.law-f .m{font-family:var(--f-code);font-weight:500;font-size:clamp(19px,5.2vw,30px);line-height:1.5;overflow-wrap:anywhere;text-wrap:balance;color:var(--s-fg)}
-.law-f .m.long{font-size:clamp(16px,4.3vw,25px)}
-.law-f .m sub{font-size:.62em}
-.law-f .a{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;margin-top:14px}
-.law-f .a span{font-family:var(--f-code);font-size:13px;padding:4px 10px;border-radius:10px;background:var(--s-tint);border:1px solid var(--s-line);color:var(--s-fg2);max-width:100%;overflow-wrap:anywhere}
-.law-b{padding:16px 20px 20px;display:flex;flex-direction:column;gap:16px;min-width:0}
-.law-sym{display:flex;flex-direction:column}
-.law-sym div{display:grid;grid-template-columns:72px 86px minmax(0,1fr);gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--hair-2);font-size:14.5px}
-.law-sym div:last-child{border-bottom:0}
-.law-sym code,.law-sym i{font-family:var(--f-code);font-style:normal;direction:ltr;text-align:left;font-size:13.5px;min-width:0;overflow-wrap:anywhere;white-space:normal;background:none;border:0;padding:0}
-.law-sym code{font-weight:600;color:var(--ink)}
-.law-sym i{color:var(--ink-3)}
-.law-sym span{min-width:0;color:var(--ink-2);line-height:1.7}
-.law-x,.law-exs{display:flex;flex-direction:column;gap:10px;min-width:0}
-.law-x p{font-size:15.5px;line-height:1.9;max-width:72ch}
-.law-x p b{font-weight:600}
-.law-x .tbl-wrap{margin:2px 0}
-.law-x p code,.lw-why code,.lw-chk code,.law .note p code,.lw-q code{white-space:nowrap}
-.lw-eq{font-family:var(--f-code);font-size:14px;line-height:1.75;direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--s-tint);border:1px solid var(--hair-2);border-radius:10px;padding:8px 12px;color:var(--ink);min-width:0;unicode-bidi:isolate}
-.law .note .lw-eq{margin-top:8px;background:color-mix(in srgb,var(--card) 72%,transparent)}
-.lw-ex{border:1px solid var(--hair);border-radius:16px;background:color-mix(in srgb,var(--paper) 50%,var(--card));min-width:0}
-.lw-ex>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:13px 14px;border-radius:16px}
-.lw-ex>summary::-webkit-details-marker{display:none}
-.lw-ex>summary .k{grid-column:1/-1;font-family:var(--f-num);font-weight:600;font-size:12.5px;letter-spacing:.14em;color:var(--red);direction:ltr;text-align:right}
-.lw-ex>summary b{font-family:var(--f-head);font-weight:700;font-size:16px;line-height:1.5;min-width:0;overflow-wrap:anywhere}
-.lw-ex>summary .chev{width:22px;height:22px;color:var(--ink-3);transition:transform .2s}
-.lw-ex[open]>summary .chev{transform:rotate(180deg)}
-.lw-ex>summary .src{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px;min-width:0}
-.lw-ex>summary .src .pill{font-size:11.5px;padding:3px 9px}
-.lw-ex>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.lw-ex .in{padding:2px 14px 16px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.lw-q{direction:ltr;text-align:left;font-size:15px;line-height:1.75;color:var(--ink);border-left:3px solid var(--ink);padding:2px 0 2px 12px;overflow-wrap:anywhere}
-.lw-q.ar{direction:rtl;text-align:right;border-left:0;border-right:3px solid var(--ink);padding:2px 12px 2px 0}
-.lw-q.ar p{line-height:1.9}
-.lw-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
-.lw-steps li{display:flex;flex-direction:column;gap:8px;min-width:0}
-.lw-steps .sh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
-.lw-steps .sn{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--f-num);font-weight:600;font-size:14.5px;display:grid;place-items:center;direction:ltr}
-.lw-steps .st{font-family:var(--f-head);font-weight:700;font-size:15.5px;line-height:1.5;min-width:0;overflow-wrap:anywhere}
-.lw-why{font-size:14.5px;line-height:1.9;color:var(--ink-2)}
-.lw-why b,.lw-chk b{font-weight:600;color:var(--ink)}
-.lw-why .yk{font-family:var(--f-head);font-weight:700;font-size:13.5px;color:var(--red);margin-inline-end:6px}
-.lw-ans{border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);background:var(--ok-soft);border-radius:14px;padding:10px 14px;min-width:0}
-.lw-ans .k{color:var(--ok)}
-.lw-ans .v{font-family:var(--f-code);font-weight:600;font-size:14.5px;line-height:1.7;direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
-.lw-chk{font-size:14.5px;line-height:1.9;color:var(--ink-2)}
-.lw-chk .yk{font-weight:600;color:var(--ok)}
-.lw-cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
-.lw-const{padding:18px 20px;min-width:0}
-.lw-const h4{font-family:var(--f-head);font-size:18px;font-weight:800;margin-bottom:6px}
-.lw-const div{display:flex;flex-direction:column;gap:2px;padding:9px 0;border-bottom:1px solid var(--hair-2);min-width:0}
-.lw-const div:last-child{border-bottom:0}
-.lw-const code{font-family:var(--f-code);font-weight:500;font-size:13.5px;direction:ltr;text-align:left;white-space:normal;overflow-wrap:anywhere;color:var(--ink);background:none;border:0;padding:0}
-.lw-const span{font-size:13px;color:var(--ink-3)}
-@media (max-width:900px){.lw-cg{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){
-  .lw-sheet{padding:16px}.lw-sheet .g{grid-template-columns:minmax(0,1fr)}
-  .law-h{grid-template-columns:auto minmax(0,1fr);padding:16px 16px 12px}.law-h .n{font-size:38px}.law-h .lk{grid-column:1/-1;justify-self:start}
-  .law-b{padding:14px 12px 16px}.law-f{padding:20px 12px 16px}
-  .law-sym div{grid-template-columns:auto auto minmax(0,1fr);gap:4px 10px}.law-sym span{grid-column:1/-1}
-  .lw-ex .in{padding:2px 8px 14px}.lw-eq{font-size:12.5px;padding:8px 8px}.lw-ans{padding:10px}.lw-ans .v{font-size:13px}
-}
 </style>
 
 <header class="topbar"><div class="in">
@@ -912,6 +893,116 @@ h2,.sec-h h2,.h2 h2{font-weight:700;letter-spacing:0;line-height:1.35}
 .vcv{display:block;width:100%;border-radius:14px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+window.LAWSHEET=[
+{c:2,laws:[
+['مقاومة السلك',['R = {ρ l|a}'],'بتزيد مع الطول وبتقل مع المساحة. والـ ρ خاصية المادة نفسها.',{'R':'المقاومة','ρ':'الـ resistivity','l':'الطول','a':'مساحة المقطع'}],
+['المساحة من القطر',['a = {π d^2|4}'],'لو القطر قل للنص، المساحة بتبقى ربع والمقاومة `× 4`.',{'d':'القطر'}],
+['التوصيل',['σ = {1|ρ}','G = {1|R} = {σ a|l}'],'عكس المقاومة بالظبط.',{'σ':'الـ conductivity','G':'الـ conductance'}],
+['المقاومة من القدرة',['R = {V^2|P}'],'للمبة أو السخان. دي المقاومة **وهو شغال وسخن**.',{'V':'الجهد','P':'القدرة'}],
+['R مع الحرارة من الصفر',['R_t = R_0(1 + α_0 t)'],'لما البداية `0 "°C"` والـ α معطاة عند الصفر.',{'R_t':'المقاومة الجديدة','R_0':'مقاومة الصفر','α_0':'معامل الصفر','t':'درجة الحرارة'}],
+['R مع الحرارة من أي درجة',['R_2 = R_1[1 + α_1(t_2 − t_1)]'],'الـ α لازم تكون عند درجة **البداية** `t_1`.',{'R_1, t_1':'عند البداية','R_2, t_2':'عند النهاية','α_1':'معامل البداية'}],
+['صيغة النسبة',['{R_2|R_1} = {1 + α_0 t_2|1 + α_0 t_1}'],'معاك `α_0` والدرجتين مفيهمش صفر: الـ `R_0` بتتشطب.',{}],
+['الـ resistivity مع الحرارة',['ρ_t = ρ_0(1 + α_0 t)'],'نفس قانون R، لأن أبعاد السلك ثابتة.',{'ρ_t':'الـ resistivity الجديدة','ρ_0':'resistivity الصفر'}],
+['المعامل عند أي درجة',['α_t = {α_0|1 + α_0 t}','{1|α_t} = {1|α_0} + t'],'الـ α **بتقل** مع الحرارة، وأكبر قيمة ليها عند الصفر.',{'α_t':'المعامل الجديد'}],
+['Composite conductor',['α_{12} = {R_1 α_1 + R_2 α_2|R_1 + R_2}'],'مادتين series: متوسط موزون، ولازم يطلع **بين** `α_1` و `α_2`.',{'α_{12}':'معامل المركّب','R_1, α_1':'المادة الأولى','R_2, α_2':'المادة التانية'}],
+]},
+{c:3,laws:[
+['خلايا series',['V = N_s × V_{cell}'],'الـ series بيجمع الجهد، والتيار زي ما هو.',{'N_s':'خلايا الصف','V_{cell}':'جهد الخلية'}],
+['صفوف parallel',['I = N_p × I_{cell}'],'الـ parallel بيجمع التيار. وعدد الصفوف بيتقرّب **لفوق**.',{'I':'التيار','N_p':'عدد الصفوف','I_{cell}':'تيار الخلية'}],
+['قدرة اللوحة والحمل',['P = V I','R_L = {V|I}'],'الـ V والـ I عند نقطة أقصى قدرة على المنحنى.',{'R_L':'مقاومة الحمل'}],
+]},
+{c:4,laws:[
+['مقاومة لوح عازل',['R_v = {ρ_v l|a}'],'التيار المتسرب ماشي في مقطع ثابت.',{'R_v':'المقاومة الحجمية','ρ_v':'resistivity العازل'}],
+['مقاومة عزل الكابل',['R_i = {ρ|2π l} ln({R_2|R_1})'],'التيار ماشي من الموصل لبرا. والكابل الأطول عزله **أقل**.',{'R_i':'مقاومة العزل','R_1':'نق الموصل','R_2':'نق العزل'}],
+['أبعاد الكابل',['R_1 = {d|2}','R_2 = R_1 + t'],'المسألة بتدي **قطر** الموصل، فاقسمه على 2 عشان تجيب نق.',{'t':'سُمك العزل'}],
+['حلقة من العزل (للإثبات)',['dR = {ρ dr|2π r l}'],'كاملها من `R_1` لـ `R_2` يطلعلك قانون الكابل.',{'dR':'مقاومة الحلقة','dr':'سُمك الحلقة','r':'نق الحلقة'}],
+['Dielectric strength',['E_{bd} = {V_{bd}|t}'],'أقل مجال يبوّظ العازل. والهوا `30 "kV/cm"`.',{'E_{bd}':'dielectric strength','V_{bd}':'جهد الانهيار'}],
+['Dielectric constant',['ε_r = {C|C_0}'],'السعة بالعازل على السعة بالهوا. من 2 لـ 9 للجوامد والسوائل.',{'ε_r':'dielectric constant','C':'السعة','C_0':'السعة بالهوا'}],
+['زاوية الفقد',['δ = 90° − φ','tan δ ≈ sin δ = PF'],'في العازل المثالي `φ = 90°` ومفيش فقد.',{'δ':'زاوية الفقد','φ':'زاوية التيار','PF':'power factor'}],
+['Dielectric loss',['P = V^2 · 2π f C · tan δ'],'قدرة بتضيع حرارة. بتزيد مع **مربع الجهد** ومع التردد.',{'f':'التردد'}],
+['سعة المكثف',['C = {Q|V} = {ε_0 ε_r A|d}'],'بتزيد مع المساحة ومع `ε_r`، وبتقل مع المسافة.',{'Q':'الشحنة','ε_0':'ثابت الفراغ','A':'مساحة اللوح','d':'مسافة اللوحين'}],
+['كثافة الشحنة والمجال',['D = {Q|A} = ε_0 ε_r E','E = {V|d}'],'الـ D مالهاش دعوة بالعازل، والـ E هي اللي بتقل بيه.',{'D':'كثافة الشحنة','E':'شدة المجال'}],
+['طاقة المكثف',['W = ½ C V^2 = {Q^2|2C}'],'لسه متوصل بالمصدر: V ثابت. اتفصل: **Q ثابتة**.',{'W':'الطاقة'}],
+['طبقتين عازل',['C = {ε_0 A|d_1/ε_{r1} + d_2/ε_{r2}}'],'كل طبقة بسُمكها على `ε_r` بتاعتها، كأنهم مكثفين series.',{'d_1, ε_{r1}':'الطبقة الأولى','d_2, ε_{r2}':'الطبقة التانية'}],
+['مكثفات parallel و series',['Parallel: C_{eq} = C_1 + C_2','Series: {1|C_{eq}} = {1|C_1} + {1|C_2}'],'عكس المقاومات. في الـ series الشحنة **واحدة** والأصغر جهده أكبر.',{'C_{eq}':'السعة المكافئة','C_1, C_2':'المكثفين'}],
+['مكثف مشحون اتوصل بتاني',['V = {Q_{total}|C_1 + C_2}'],'من غير مصدر: الشحنة محفوظة والجهد بيتساوى.',{'Q_{total}':'الشحنة الكلية'}],
+['Polarization',['D = ε_0 E + P','P = ε_0(ε_r − 1)E'],'الـ P هي الزيادة في كثافة الشحنة بسبب العازل.',{'P':'الـ polarization'}],
+['أنواع الـ polarization',['P = P_e + P_i + P_o'],'الـ electronic في كل المواد، والـ orientation بيقل مع الحرارة.',{'P_e':'electronic','P_i':'ionic','P_o':'orientation'}],
+['Dipole moment',['p = q d'],'اتجاهه من السالب للموجب.',{'p':'dipole moment','q':'شحنة القطب','d':'مسافة الشحنتين'}],
+]},
+{c:5,laws:[
+['شدة المجال',['H = {N I|l}'],'من الملف بس: لفات وتيار وطول. المادة مالهاش دعوة.',{'H':'المجال المغناطيسي','N':'عدد اللفات'}],
+['كثافة الفيض',['B = μ H = μ_0 μ_r H'],'المادة هي اللي بتكبّر B. وفي الفراغ `B_0 = μ_0 H`.',{'B':'كثافة الفيض','μ':'الـ permeability','μ_0':'permeability الفراغ','μ_r':'relative permeability'}],
+['Magnetization',['B = μ_0 H + μ_0 M','M = χ_m H'],'جزء من الفراغ وجزء من المادة. ولو `χ_m` سالبة تبقى diamagnetic.',{'M':'الـ magnetization','χ_m':'الـ susceptibility'}],
+['علاقة `μ_r` بـ `χ_m` (إثبات)',['μ_r = 1 + χ_m'],'ساوي `μ_0 μ_r H` بـ `μ_0(1 + χ_m)H` واشطب.',{}],
+['عزم الإلكترون',['Orbital = m_l μ_B','Spin = ± μ_B'],'مصدرين للعزم: الدوران حوالين النواة وحوالين نفسه.',{'m_l':'الرقم المغناطيسي','μ_B':'Bohr magneton'}],
+['Saturation magnetization',['M_s = n μ_B N'],'كل الذرات في اتجاه المجال: عزم الذرة × عدد الذرات.',{'M_s':'أقصى magnetization','n':'magnetons الذرة','N':'ذرات/m³'}],
+['عدد الذرات',['N = {ρ N_A|A}'],'الناتج بالـ cm³، اضربه في `10^6` عشان يبقى بالـ m³.',{'ρ':'الكثافة','N_A':'عدد Avogadro','A':'الوزن الذري'}],
+['Saturation flux density',['B_s = μ_0 M_s'],'قمة الـ hysteresis loop المسطحة.',{'B_s':'فيض التشبع'}],
+['Hysteresis loop',['H = 0 → B = B_r','B = 0 → H = −H_c','Loss = loop area'],'المساحة هي الفقد في الدورة لكل m³. الرفيعة soft والعريضة hard.',{'B_r':'الـ remanence','H_c':'الـ coercivity'}],
+['Eddy current loss',['P_e = {π^2 f^2 t^2 B_m^2 V|6ρ}'],'قلّله بشرائح **رفيعة** ومادة الـ resistivity بتاعتها عالية.',{'P_e':'فقد eddy','t':'سُمك الشريحة','B_m':'أقصى فيض','V':'حجم القلب','ρ':'الـ resistivity'}],
+]},
+{c:7,laws:[
+['سطح الحبيبة لحجمها',['{Surface|Volume} = {3|r}'],'كل ما الحبيبة تصغر النسبة بتكبر، فتركيز أقل من `10%` بيكفي.',{'r':'نق الحبيبة'}],
+]},
+{c:8,laws:[
+['أرضي نصف كرة',['R = {ρ|2π r}'],'أكبر جزء في المقاومة هو التربة اللي حوالين الإلكترود.',{'ρ':'resistivity التربة','r':'نق الكرة'}],
+['أرضي rod',['R = {ρ|2π L}[ln({4L|a}) − 1]'],'الطول تأثيره كبير، ونصف القطر تأثيره ضعيف لأنه جوه الـ ln.',{'L':'طول الـ rod','a':'نق الـ rod'}],
+['طريقة Wenner',['ρ = 2π S R'],'4 أوتاد على خط واحد: الطرفين للتيار واللي في النص للجهد.',{'S':'مسافة الأوتاد','R':'قراءة الجهاز'}],
+]},
+{c:9,laws:[
+['متوسط الوزن الذري',['A_{avg} = f_1 A_1 + f_2 A_2','f_1 + f_2 = 1'],'متوسط موزون لأوزان النظائر بنسب وجودها.',{'A_{avg}':'الوزن المتوسط','f_1, A_1':'النظير الأول','f_2, A_2':'النظير التاني'}],
+['Atomic packing factor',['APF = {n · (4/3)π R^3|a^3}'],'حجم الذرات جوه الخلية على حجم الخلية.',{'APF':'نسبة الامتلاء','n':'ذرات الخلية','R':'نق الذرة','a':'ضلع المكعب'}],
+['ضلع الخلية',['SC: a = 2R','BCC: a = {4R|√{3}}','FCC: a = 2√{2} R'],'الـ n بالترتيب 1 و 2 و 4، والـ APF 0.52 و 0.68 و 0.74.',{}],
+]},
+{k:'ثوابت وتحويلات',e:'CONSTANTS & UNITS',list:[
+['ε_0 = 8.85 × 10^{−12} "F/m"','للمكثفات'],['μ_0 = 4π × 10^{−7} "H/m"','للمغناطيسية'],['μ_B = 9.27 × 10^{−24} "A·m^2"','Bohr magneton'],['N_A = 6.023 × 10^{23}','Avogadro'],
+['"mm^2 → m^2" : × 10^{−6}','مقطع السلك'],['"cm^2 → m^2" : × 10^{−4}','لوح المكثف'],['"MΩ·cm → Ω·m" : × 10^4','عزل الكابل'],['Cu: 1/α_0 = 234.5','النحاس'],
+['"Si 0.7 V · Ge 0.3 V"','barrier potential'],['V_{cell} ≈ 0.5 "V"','الخلية الشمسية'],
+]},
+];
+/* ===================== القوانين: every formula of the course on one short sheet =====================
+   window.LAWSHEET = [{c:chapterId, laws:[[name, [formulas], idea, {symbol:meaning}]]}, …, {k,e,list:[[formula,label]]}]
+   Formula markup: x_1 x_{ab} subscript · x^2 x^{ab} superscript · {a|b} fraction · "…" upright text · √{…} root (¦ prints a bar inside {})
+   A symbol is defined once, where it first appears; it is defined again only when its meaning changes. */
+(function(){
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const ROOT='<svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.5 12 3 10.4 6 19 9.8.8"/></svg>';
+  let up=false; /* "…" keeps units and chemical names upright */
+  const run=s=>{const e=esc(s.replace(/¦/g,'|'));return up?e:e.replace(/(^|[^A-Za-z&])([A-Za-zα-ωμ]|d[a-zRΦ]|j[A-Z]|AB)(?![A-Za-z;])/g,'$1<i>$2</i>')};
+  function parse(s,p,stop){
+    let out='',buf='';const flush=()=>{out+=run(buf);buf=''};
+    const arg=()=>{if(s[p]==='{'){const r=parse(s,p+1,'}');p=r.p+1;return r.h}const c=s[p++];return run(c)};
+    while(p<s.length&&!stop.includes(s[p])){
+      const c=s[p];
+      if(c==='"'){flush();up=!up;p++}
+      else if(c==='_'||c==='^'){p++;const prev=buf;buf='';out+=run(prev);const t=c==='_'?'sub':'sup';out+=`<${t}>${arg()}</${t}>`}
+      else if(c==='√'){p++;flush();out+=`<span class="lqq">${ROOT}<span>${arg()}</span></span>`}
+      else if(c==='{'){flush();const n=parse(s,p+1,'|');const d=parse(s,n.p+1,'}');p=d.p+1;out+=`<span class="lqr"><span>${n.h}</span><span>${d.h}</span></span>`}
+      else{buf+=c;p++}
+    }
+    flush();return{h:out,p};
+  }
+  const M=s=>parse(s,0,'').h.replace(/\((<i>.<\/i>\/<i>.<\/i>,[^()]*)\)/g,'<span class="lqb">($1)</span>').replace(/\((<i>.<\/i> [−+] <i>.<\/i>)\)/g,'<span class="lqb">($1)</span>');
+  const say=s=>s.split(/(`[^`]+`[.،:]?)/).map(x=>x[0]==='`'?`<span class="lqb"><span class="lqm">${M(x.slice(1,x.lastIndexOf('`')))}</span>${x.slice(x.lastIndexOf('`')+1)}</span>`:esc(x).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')).join('');
+  const D=window.LAWSHEET;
+  window.LAWS_N=D.reduce((s,g)=>s+(g.laws?g.laws.length:0),0);
+  window.LAWS_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 6.5V4.5H6.5l6 7.5-6 7.5h11v-2"/></svg>';
+  const law=l=>`<div class="lq"><h3>${say(l[0])}</h3><div class="lqx">${l[1].map(f=>`<span class="lqf">${M(f)}</span>`).join('')}</div><p>${say(l[2])}</p>${Object.keys(l[3]).length?`<div class="lqd">${Object.entries(l[3]).map(([k,v])=>`<span><span class="lqm">${M(k)}</span> ${esc(v)}</span>`).join('')}</div>`:''}</div>`;
+  /* chap(id) -> {ar,en} */
+  window.lawSheetHTML=chap=>`<div class="lqs">${D.map(g=>g.laws?
+    `<section class="card lqc" id="lq-${g.c}"><header><span class="n">${g.c}</span><h2>${esc(chap(g.c).ar)}</h2><span class="en">${esc(chap(g.c).en)}</span></header>${g.laws.map(law).join('')}</section>`:
+    `<section class="card lqc" id="lq-k"><header><span class="n">π</span><h2>${esc(g.k)}</h2><span class="en">${esc(g.e)}</span></header><div class="lqk">${g.list.map(r=>`<div><span class="lqm">${M(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div></section>`).join('')}</div>`;
+  /* keep each formula on one line: shrink a wide one a little, and let it wrap only when it still doesn't fit */
+  window.lawSheetFit=root=>{const F=[...root.querySelectorAll('.lqf')];
+    const fit=()=>{F.forEach(f=>{f.style.removeProperty('--fs');f.classList.add('one')});
+      const R=F.map(f=>{const s=getComputedStyle(f.parentNode);return (f.parentNode.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight))/f.scrollWidth});
+      F.forEach((f,i)=>{if(R[i]>=1)return;const z=Math.floor(19*R[i]*10)/10-.2;if(z>=14.5)f.style.setProperty('--fs',z+'px');else{f.classList.remove('one');f.style.setProperty('--fs','17px')}})};
+    fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);return()=>removeEventListener('resize',fit)};
+  window.lawSheetNav=chap=>D.map(g=>g.laws?[`lq-${g.c}`,g.c,chap(g.c).ar]:['lq-k','π',g.k]);
+})();
+</script>
 <script>
 window.COURSE=window.COURSE||{chapters:[]};
 /* Electrical Materials (ELE211) · Dr. Osama Oraby · Damietta University */
@@ -2719,7 +2810,7 @@ Views.home=function(){
       <div class="chap-strip" style="position:relative;z-index:6">${strip}</div></a>
     <a class="hcard card" href="#how"><span class="no">02 · START</span><span class="ic">${ICON.compass}</span><h3>إزاي هنشتغل</h3><p>الطريقة في دقيقة: الشرح، والأسئلة، ودفتر الغلط، والامتحانات.</p><div class="meta"><span class="pill">اقراها الأول</span></div></a>
     <a class="hcard card rvcard" href="#review"><span class="no">03 · LAST NIGHT</span><span class="ic">${ICON.moon}</span><h3>مراجعة ليلة الامتحان</h3><p>المنهج كله في صفحة واحدة: أهم النقط، وشيت الأوامر، والفخاخ، وأكتر الأسئلة اللي اتكررت.</p><div class="meta"><span class="pill m">${COURSE.chapters.length} شابترات</span>${rvSeen()?`<span class="pill ok">راجعت ${rvSeen()} من ${COURSE.chapters.length}</span>`:'<span class="pill">ملخص + اختبار سريع</span>'}</div></a>
-    <a class="hcard card lwcard" href="#laws"><span class="no">04 · FORMULAS</span><span class="ic">${window.LAWS_ICON}</span><h3>القوانين</h3><p>كل قوانين المادة في صفحة واحدة: شرح كل قانون، وأصعب مسألة عليه محلولة خطوة خطوة، ومع كل خطوة اتعملت ليه.</p><div class="meta"><span class="pill m">${window.LAWS_N} قانون</span><span class="pill">${window.LAWS_EX} مثال محلول</span></div></a>
+    <a class="hcard card lwcard" href="#laws"><span class="no">04 · FORMULAS</span><span class="ic">${window.LAWS_ICON}</span><h3>القوانين</h3><p>كل قوانين المنهج في شيت واحد مختصر: كل قانون بفكرته ومعنى رموزه. راجعه قبل ما تبدأ تحل.</p><div class="meta"><span class="pill m">${window.LAWS_N} قانون</span><span class="pill">مراجعة قبل الحل</span></div></a>
     <a class="hcard card" href="#mids"><span class="no">05 · MIDTERM</span><span class="ic">${ICON.timer}</span><h3>امتحانات الميد التجريبية</h3><p>من أسئلة الميد اللي فاتت بصيغتها، على الشابترات من 1 لـ 6.</p><div class="meta">${exPills(midE)}</div></a>
     <a class="hcard card" href="#finals"><span class="no">06 · FINAL</span><span class="ic">${ICON.trophy}</span><h3>امتحانات الفاينل التجريبية</h3><p>المادة كلها، ومعاها True/False وأسئلة كتابة كود.</p><div class="meta">${exPills(finE)}</div></a>
     <a class="hcard card papers" href="#papers"><span class="no">07 · ARCHIVE</span><span class="ic">${ICON.paper}</span><h3>الامتحانات الأصلية</h3><p>كل ورقة زي ما هي وبنفس الترقيم، وتجاوب وتشوف الشرح على طول.</p><div class="meta"><span class="pill m">${PAPERS.length} ورق</span><span class="pill">${CFG.papersRange}</span></div></a>
@@ -3965,617 +4056,21 @@ VIZ.flow=function(n,o){
   bindChips(v.top,i=>{cur=i;draw()});$('[data-a="play"]',v.foot).addEventListener('click',play);draw();
 };
 
-/* ===================== القوانين: every formula of the course, with its hardest worked examples =====================
-   Source: the lessons and the written bank already in this file (Dr. Osama Oraby's notes + Dr. Eman's appendix).
-   Examples tagged «تدريب» are practice numbers written for a formula the notes give without a solved problem. */
-window.LAWS=[
-/* ------------------------------------------------ CH 2 ------------------------------------------------ */
-{c:2,ar:'المواد الموصلة',en:'Conducting Materials',laws:[
-{id:'r',L:'2-1',ar:'المقاومة والـ Resistivity',en:'Resistance & resistivity',
- f:'R = ρ l / a',
- also:['G = 1/R = σ a / l','σ = 1/ρ','a = π d² / 4'],
- sym:[['R','Ω','المقاومة'],['ρ','Ω·m','الـ resistivity: خاصية المادة نفسها'],['l','m','طول السلك في اتجاه التيار'],['a','m²','مساحة المقطع'],['σ','S/m','الـ conductivity'],['G','S','الـ conductance']],
- x:['المقاومة بتزيد لما السلك **يطول** وبتقل لما المقطع **يكبر**. والـ ρ هي مقاومة مكعب ضلعه 1 m بين وشين متقابلين.',
-    'لو السؤال مديك **قطر** مش مساحة، عوّض بـ `a = πd²/4`. يعني المقاومة بتتناسب عكسيًا مع **مربع** القطر.',
-    'في أسئلة المقارنة (سلك بدلالة سلك تاني) ما تحاولش تحسب ρ ولا l. اكتب القانون للسلكين واقسم، والمجاهيل هتتشطب.'],
- trap:['فخ القطر والوحدات',['القطر لو اتقسم على 2، المساحة بتتقسم على 4، والمقاومة بتتضرب في 4 مش في 2.','$ mm² → m² : × 10⁻⁶\ncm² → m² : × 10⁻⁴']],
- ex:[
- {t:'سلك الـ manganin بدلالة سلك الفضة',src:[['فاينل 2020','r'],['فاينل 2026','r'],['8 درجات','']],
-  q:'A silver wire has a resistance of 2.5 Ω. What will be the resistance of a manganin wire having a diameter half of the silver wire and length one third? The specific resistance of manganin is 30 times that of silver.',
-  think:['السؤال مديني مقاومة سلك واحد بس (الفضة)، من غير طول ولا قطر ولا ρ. يعني مستحيل أحسب أي حاجة بالأرقام مباشرة.','فالفكرة: أكتب القانون مرتين، مرة للفضة ومرة للمنجنين، وأكتب كل كمية في المنجنين **بدلالة** الفضة. ساعتها المجاهيل هتتلم في كمية واحدة أنا عارفها، وهي Rs.'],
-  steps:[
-   {t:'حوّل الكلام لرموز',w:'Rs = 2.5 Ω\nρm = 30 ρs\nlm = ls / 3\ndm = ds / 2',y:'ببدأ كده عشان أشوف كل كمية في المنجنين مربوطة بإيه في الفضة. كلمة `half` يعني قسمة على 2، و `one third` يعني قسمة على 3، و `30 times` يعني ضرب في 30.'},
-   {t:'اكتب القانون بالقطر',w:'R = ρ l / a\na = π d² / 4',y:'المعطى قطر مش مساحة، فلازم أدخّل المساحة بدلالة القطر عشان أعرف تأثير القطر الحقيقي.'},
-   {t:'مساحة المنجنين بدلالة الفضة',w:'am = π (ds/2)² / 4 = as / 4',y:'القطر بيتربّع، فالنص بيبقى **ربع**. دي الخطوة اللي أغلب الناس بتغلط فيها وتكتب as/2.'},
-   {t:'عوّض في قانون المنجنين',w:'Rm = ρm lm / am\n   = (30 ρs)(ls/3) / (as/4)',y:'بعوّض بكل كمية بدلالة الفضة، ولسه مش بحسب أي رقم.'},
-   {t:'افصل الأرقام عن الرموز',w:'Rm = (30 × 1/3 × 4) × (ρs ls / as)\n   = 40 Rs',y:'القسمة على ربع يعني ضرب في 4. بلمّ الأرقام لوحدها، واللي فاضل `ρs ls / as` هو بالظبط Rs. ده اللي كنت مستنيه يظهر من أول المسألة.'},
-   {t:'عوّض بالرقم الوحيد اللي معاك',w:'Rm = 40 × 2.5 = 100 Ω',y:'دلوقتي بس بدخّل الرقم.'}],
-  ans:'Rm = 100 Ω',chk:'المادة مقاومتها النوعية أعلى 30 مرة والسلك أرفع، فطبيعي المقاومة تطلع أكبر بكتير من 2.5 Ω.'},
- {t:'إثبات طول وقطر اسطوانة النحاس',src:[['أسئلة الملزمة 2.7','m'],['إثبات','']],
-  q:'Prove that the length "l" and diameter "d" of a cylinder of copper are: l = (v r / ρ)^(1/2) and d = (16 ρ v / (π² r))^(1/4), where v is the volume, ρ is the resistivity and r is the resistance between opposite circular faces.',
-  think:['عندي مجهولين (l و d)، يبقى محتاج معادلتين: قانون المقاومة، وحجم الاسطوانة.','كل نتيجة مطلوبة فيها مجهول واحد بس. فكل مرة هشوف الرمز اللي **مش موجود** في النتيجة المطلوبة وأشيله بالتعويض.'],
-  steps:[
-   {t:'المعادلتين',w:'r = ρ l / a      (1)\nv = a l          (2)',y:'جملة between opposite circular faces معناها التيار ماشي بطول الاسطوانة، فالطول l والمقطع هو الدايرة a. والحجم = مساحة القاعدة في الارتفاع.'},
-   {t:'عشان تجيب l: شيل a',w:'a = v / l\nr = ρ l / (v/l) = ρ l² / v',y:'النتيجة المطلوبة للـ l مفيهاش a، فبجيب a من (2) وأعوّض بيها في (1).'},
-   {t:'هات l',w:'l² = v r / ρ\nl = (v r / ρ)^(1/2)',y:'بنقل ρ و v للناحية التانية وباخد الجذر.'},
-   {t:'عشان تجيب d: شيل l',w:'l = v / a\nr = ρ (v/a) / a = ρ v / a²',y:'العكس بالظبط: النتيجة المطلوبة للـ d مفيهاش l، فبشيل l المرة دي.'},
-   {t:'هات المساحة',w:'a² = ρ v / r\na = (ρ v / r)^(1/2)',y:'طلّعت المساحة الأول لأن القطر مستخبي جواها.'},
-   {t:'دخّل القطر وربّع',w:'π d² / 4 = (ρ v / r)^(1/2)\nπ² d⁴ / 16 = ρ v / r',y:'بحط `πd²/4` مكان a، وبربّع الطرفين عشان أتخلص من الجذر. خد بالك إن π والـ 4 بيتربعوا هما كمان.'},
-   {t:'هات d',w:'d⁴ = 16 ρ v / (π² r)\nd = (16 ρ v / (π² r))^(1/4)',y:'الجذر الرابع عشان d كانت مرفوعة لأس 4.'}],
-  ans:'l = (v r / ρ)^(1/2)\nd = (16 ρ v / (π² r))^(1/4)'}
- ]},
-
-{id:'rt',L:'2-3',ar:'تغيّر المقاومة مع الحرارة',en:'Resistance vs temperature',
- f:'R<sub>t</sub> = R<sub>0</sub> (1 + α<sub>0</sub> t)',
- also:['R2 = R1 [1 + α1 (t2 − t1)]','R2 / R1 = (1 + α0 t2) / (1 + α0 t1)','ρt = ρ0 (1 + α0 t)'],
- sym:[['R0','Ω','المقاومة عند 0 °C'],['Rt','Ω','المقاومة عند t °C'],['α0','/°C','المعامل عند 0 °C'],['α1','/°C','المعامل عند درجة البداية t1']],
- x:['مقاومة المعادن بتزيد مع الحرارة بخط مستقيم. والـ α هي نسبة الزيادة في المقاومة لكل درجة.',
-    'أهم قاعدة في الشابتر: **α لازم تكون عند درجة البداية**. وعلى أساسها بتختار الصيغة:',
-    {head:['معاك إيه؟','استخدم'],rows:[['α0 والبداية من 0 °C','`Rt = R0(1 + α0 t)`'],['α عند درجة البداية t1 نفسها','`R2 = R1[1 + α1(t2 − t1)]`'],['α0 بس، والدرجتين مفيهمش صفر','صيغة النسبة (R0 بتتشطب)']]},
-    'الـ ρ بتتغير بنفس القانون، لأن أبعاد السلك ثابتة.'],
- trap:['أشهر غلطة',['ما تكتبش `R2 = R1[1 + α0(t2 − t1)]`. الـ α0 بتشتغل من الصفر بس. لو البداية مش صفر، يا تستخدم α عند البداية، يا صيغة النسبة.']],
- ex:[
- {t:'الـ heating unit: هات درجة الحرارة النهائية',src:[['فاينل 2020','r'],['فاينل 2026','r'],['8 درجات','']],
-  q:'It is required to maintain a loading of 5 kW in a heating unit. At an initial temperature of 15 °C, a voltage of 200 V is necessary for this purpose. When the unit is settled down to a steady temperature, a voltage of 220 V is required to maintain the same loading. Estimate the final temperature of the heating element, if the resistance temperature coefficient of the heating element is 0.0006/°C at 0 °C.',
-  think:['مفيش ولا مقاومة في السؤال، بس فيه قدرة وجهد مرتين. يبقى أول حاجة: أحوّل كل حالة لمقاومة.','بعدها هيبقى معايا مقاومتين عند درجتين، واحدة منهم مجهولة. ده بالظبط شغل قانون الحرارة.','والـ α معطاة عند 0 °C لكن البداية عند 15 °C، فهستخدم صيغة النسبة.'],
-  steps:[
-   {t:'حوّل القدرة لمقاومة',w:'P = V² / R   →   R = V² / P',y:'اخترت الصيغة دي بالذات لأن المعطى V و P ومفيش تيار. وجملة maintain the same loading معناها إن P ثابتة 5000 W في الحالتين.'},
-   {t:'المقاومة في الحالتين',w:'R15 = 200² / 5000 = 8 Ω\nRt  = 220² / 5000 = 9.68 Ω',y:'الجهد زاد عشان يحافظ على نفس القدرة، يعني المقاومة زادت، يعني العنصر سخن. ده بيطمني إن t لازم تطلع أكبر من 15.'},
-   {t:'اكتب القانون للحالتين من الصفر',w:'R15 = R0 (1 + α0 × 15)\nRt  = R0 (1 + α0 × t)',y:'الـ α المعطاة عند 0 °C، فكل معادلة لازم تبدأ من R0. وأنا مش عارف R0، فهقسم المعادلتين عشان تتشطب.'},
-   {t:'اقسم وعوّض',w:'Rt / R15 = (1 + α0 t) / (1 + 15 α0)\n9.68 / 8 = (1 + 0.0006 t) / 1.009',y:'المقام: 0.0006 في 15 بيساوي 0.009، فبقى 1.009.'},
-   {t:'خلّي t لوحدها',w:'1.21 × 1.009 = 1 + 0.0006 t\n1.22089 = 1 + 0.0006 t',y:'ضرب تبادلي عشان المجهول يبقى في طرف لوحده.'},
-   {t:'هات t',w:'t = 0.22089 / 0.0006 ≈ 368 °C',y:'بطرح 1 وبقسم على α0.'}],
-  ans:'t ≈ 368 °C',chk:'طلعت أكبر من 15 °C زي ما توقعنا، ورقم منطقي لعنصر تسخين.'},
- {t:'تيار اللمبة لحظة التشغيل (الفخ)',src:[['ميد 2025','r'],['أسئلة الملزمة 2.10','m']],
-  q:'Determine the current flowing at the instant of switching a 60 W lamp on a 230 V supply. The ambient temperature is 25 °C. The filament temperature is 2000 °C and the resistance temperature coefficient is 0.005/°C at 0 °C.',
-  think:['الفخ كله في جملة at the instant of switching. الـ 60 W دي قدرة اللمبة وهي شغالة، والفتلة ساعتها سخنة عند 2000 °C.','لكن لحظة التشغيل الفتلة لسه باردة عند 25 °C، ومقاومتها أقل بكتير.','فالخطة: أجيب المقاومة السخنة من القدرة، وأنزل بيها لـ 25 °C، وبعدين أحسب التيار.'],
-  steps:[
-   {t:'المقاومة وهي سخنة',w:'R2000 = V² / P = 230² / 60\n      = 881.67 Ω',y:'القدرة المكتوبة على اللمبة بتتحقق في التشغيل العادي، يعني عند 2000 °C. فالمقاومة دي مقاومة الفتلة وهي **سخنة**، مش لحظة التشغيل.'},
-   {t:'صيغة النسبة بين الدرجتين',w:'R25 / R2000\n   = (1 + 25 α0) / (1 + 2000 α0)',y:'الـ α معطاة عند 0 °C والدرجتين مفيهمش صفر، فصيغة النسبة هي الأسرع و R0 بتتشطب لوحدها.'},
-   {t:'احسب الطرف اليمين',w:'R25 / R2000 = 1.125 / 11',y:'0.005 في 25 بيساوي 0.125، و 0.005 في 2000 بيساوي 10.'},
-   {t:'المقاومة وهي باردة',w:'R25 = 881.67 × 1.125 / 11 = 90.17 Ω',y:'المقاومة الباردة طلعت حوالي عُشر السخنة، لأن الفرق في الحرارة كبير جدًا.'},
-   {t:'التيار لحظة التشغيل',w:'I = V / R25 = 230 / 90.17 = 2.55 A',y:'لحظة التشغيل الجهد كله واقع على المقاومة الباردة.'}],
-  ans:'I ≈ 2.55 A',chk:'التيار العادي 60 على 230 يعني 0.26 A، فتيار البداية حوالي 10 أضعافه. لو طلعلك رقم أصغر من 0.26 A تبقى عكست النسبة. والحل المتداول بخط اليد (0.0267 A) غلط.'}
- ]},
-
-{id:'at',L:'2-3',ar:'معامل الحرارة α عند أي درجة',en:'Temperature coefficient at t °C',
- f:'α<sub>t</sub> = α<sub>0</sub> / (1 + α<sub>0</sub> t)',
- also:['1/αt = 1/α0 + t'],
- sym:[['α0','/°C','المعامل عند 0 °C، وهو أكبر قيمة'],['αt','/°C','المعامل عند t °C']],
- x:['الـ α نفسها مش ثابتة: **بتقل** كل ما الحرارة تزيد، وأكبر قيمة ليها عند 0 °C.',
-    'السبب: ميل خط R مع t ثابت، لكن المقاومة اللي بنقسم عليها بتكبر مع الحرارة.',
-    'لو قلبت الطرفين القانون بيبقى جمع بس. النحاس مثلًا: 234.5 عند الصفر، و 254.5 عند 20 °C، و 294.5 عند 60 °C.'],
- ex:[
- {t:'الإثبات',src:[['فاينل 2020','r'],['فاينل 2026','r'],['ميد 2024 · د. إيمان','m'],['6 درجات','']],
-  q:'Prove that αt = α0 / (1 + α0 t) where α0 and αt are the resistance temperature coefficients at 0 °C and t °C respectively, and t is the temperature.',
-  think:['ده إثبات، فلازم أبدأ من **تعريف** α، مش من القانون المطلوب.','التعريف: التغير في المقاومة لكل درجة، مقسوم على المقاومة عند الدرجة دي. والتغير لكل درجة هو ميل خط R مع t. فمحتاج حاجتين: الميل، والمقاومة عند t.'],
-  steps:[
-   {t:'التعريف',w:'αt = (slope of R–t line) / Rt',y:'ببدأ بيه لأن المصحح عايز يشوف إنك عارف α جاية منين. وارسم جنبه الخط المستقيم بتاع R مع t.'},
-   {t:'الميل',w:'slope = (R1 − R0) / (t1 − 0) = R0 α0',y:'لأن `R1 = R0(1 + α0 t1)`. لما تطرح R0 وتقسم على t1 يفضل R0α0. والخط مستقيم، فالميل ده ثابت عند أي نقطة عليه، وده اللي بيربط α0 بـ αt.'},
-   {t:'المقاومة عند t',w:'Rt = R0 (1 + α0 t)',y:'ده المقام اللي التعريف محتاجه.'},
-   {t:'عوّض في التعريف',w:'αt = R0 α0 / [R0 (1 + α0 t)]',y:'حطيت الميل في البسط والمقاومة في المقام.'},
-   {t:'اشطب R0',w:'αt = α0 / (1 + α0 t)',y:'R0 اتشطبت من فوق وتحت. واختم بجملة: α بتقل مع زيادة الحرارة، وأكبر قيمة ليها عند 0 °C.'}],
-  ans:'αt = α0 / (1 + α0 t)'},
- {t:'النحاس عند 60 °C',src:[['فاينل 2020','r'],['فاينل 2026','r'],['8 درجات','']],
-  q:'A specimen of copper has a resistivity ρ and a temperature coefficient of 1.6x10^-6 Ω.cm at 0 °C and 1/254.5 at 20 °C respectively. Find both of them at 60 °C.',
-  think:['كلمة respectively معناها إن الـ ρ معطاة عند 0 °C، والـ α معطاة عند 20 °C. يعني الكميتين عند درجتين مختلفتين، والمطلوب الاتنين عند 60 °C.','الـ ρ عشان تتنقل من الصفر محتاجة α0، وأنا معايا α20 بس.','فالخطة: أرجّع α للصفر، وأطلع بيها لـ 60، وبعدين أحسب ρ60.'],
-  steps:[
-   {t:'المعطيات مع درجاتها',w:'ρ0  = 1.6×10⁻⁶ Ω·cm\nα20 = 1/254.5 /°C',y:'بكتب جنب كل كمية درجتها عشان ما أخلطش بينهم. دي أكتر حتة بتضيّع درجات في المسألة دي.'},
-   {t:'رجّع α للصفر',w:'1/α20 = 1/α0 + 20\n254.5 = 1/α0 + 20\nα0 = 1/234.5 /°C',y:'استخدمت الصيغة المقلوبة لأن α مكتوبة كسر بسطه 1، فالمقلوب رقم جاهز والحساب بيبقى طرح بس. ولو عوّضت في الصيغة العادية هتطلع نفس النتيجة.'},
-   {t:'اطلع بيها لـ 60',w:'1/α60 = 1/α0 + 60 = 234.5 + 60\nα60 = 1/294.5 ≈ 3.4×10⁻³ /°C',y:'نفس الصيغة، بس المرة دي من الصفر لـ 60.'},
-   {t:'الـ resistivity عند 60',w:'ρ60 = ρ0 (1 + α0 × 60)\n    = 1.6×10⁻⁶ (1 + 60/234.5)',y:'بدأت من الصفر لأن ρ المعطاة عند 0 °C، فلازم أستخدم **α0**، مش α20 ولا α60.'},
-   {t:'الناتج',w:'ρ60 = 2.0094×10⁻⁶ ≈ 2×10⁻⁶ Ω·cm',y:'سيب الوحدة Ω·cm زي ما هي، السؤال مطلبش تحويل.'}],
-  ans:'α60 = 1/294.5 /°C\nρ60 ≈ 2×10⁻⁶ Ω·cm',chk:'α60 أصغر من α20، و ρ60 أكبر من ρ0. الاتجاهين صح.'}
- ]},
-
-{id:'a12',L:'2-4',ar:'الـ Composite Conductor',en:'Temperature coefficient of a composite conductor',
- f:'α<sub>12</sub> = (R<sub>1</sub>α<sub>1</sub> + R<sub>2</sub>α<sub>2</sub>) / (R<sub>1</sub> + R<sub>2</sub>)',
- also:['R12 = R1 + R2'],
- sym:[['R1 , R2','Ω','مقاومة كل مادة عند نفس الدرجة'],['α1 , α2','/°C','معامل كل مادة عند نفس الدرجة'],['α12','/°C','معامل الموصل المركّب']],
- x:['موصل معمول من مادتين على **التوالي**: المعامل بتاعه مش α1 ولا α2، وإنما متوسط موزون بالمقاومات.',
-    'يعني الناتج **لازم** يطلع بين α1 و α2، وأقرب لمعامل المقاومة الأكبر. لو طلع برا المدى ده يبقى فيه غلطة.',
-    'كل المقاومات وكل الـ α لازم تكون عند **نفس** درجة الحرارة.'],
- ex:[
- {t:'استنتاج القانون',src:[['فاينل 2025 · د. إيمان','m'],['5 درجات','']],
-  q:'Deduce the relationship that calculate the value of Temperature Coefficient of Composite Conductor?',
-  think:['الفكرة: أسخّن الموصل من t1 لـ t2 وأحسب مقاومته الجديدة بطريقتين.','مرة كجزئين منفصلين كل واحد بمعامله، ومرة كموصل واحد بمعامل α12. والطريقتين لازم يدّوا نفس المقاومة، فأساويهم.'],
-  steps:[
-   {t:'كل جزء لوحده بعد التسخين',w:'R1t = R1 [1 + α1 (t2 − t1)]\nR2t = R2 [1 + α2 (t2 − t1)]',y:'كل مادة بتزيد بمعاملها هي. والـ α هنا عند t1 اللي هي درجة البداية.'},
-   {t:'الموصل كله كقطعة واحدة',w:'R12t = (R1 + R2) [1 + α12 (t2 − t1)]',y:'توالي، فالمقاومة الكلية قبل التسخين R1 + R2. وبعرّف α12 على إنه المعامل اللي يخلّي القانون ده صح.'},
-   {t:'ساوي الطريقتين',w:'R12t = R1t + R2t',y:'هو نفس الموصل، فمقاومته بعد التسخين واحدة مهما حسبتها.'},
-   {t:'فك الأقواس',w:'R1 + R1α1Δt + R2 + R2α2Δt\n   = R1 + R2 + (R1 + R2) α12 Δt',y:'كتبت Δt مكان (t2 − t1) عشان السطر يقصر.'},
-   {t:'اشطب',w:'R1α1 + R2α2 = (R1 + R2) α12',y:'R1 و R2 موجودين في الطرفين فبيروحوا، و Δt مضروبة في كل اللي فاضل فبتتشطب.'},
-   {t:'القانون',w:'α12 = (R1 α1 + R2 α2) / (R1 + R2)',y:'قسمت على (R1 + R2).'}],
-  ans:'α12 = (R1 α1 + R2 α2) / (R1 + R2)'},
- {t:'نسبة المقاومتين عشان تطلع α معينة',src:[['أسئلة الملزمة 2.13','m']],
-  q:'At any given temperature, two materials A and B have resistance temperature coefficients of 0.004/°C and 0.0004/°C respectively. In what proportion resistances made up of A and B joined in series to give a combination having resistance temperature coefficient of 0.001/°C?',
-  think:['المطلوب **نسبة** مش قيم، فمش محتاج أعرف RA ولا RB.','هعوّض في القانون وألمّ RA في ناحية و RB في الناحية التانية، والنسبة هتطلع لوحدها.'],
-  steps:[
-   {t:'القانون',w:'α12 = (RA αA + RB αB) / (RA + RB)',y:'المجهول هنا مش α12، المجهول هو النسبة بين المقاومتين.'},
-   {t:'اتخلص من الكسر',w:'0.001 (RA + RB)\n   = 0.004 RA + 0.0004 RB',y:'ضربت الطرفين في المقام.'},
-   {t:'لمّ كل مجهول في ناحية',w:'0.001 RB − 0.0004 RB\n   = 0.004 RA − 0.001 RA\n0.0006 RB = 0.003 RA',y:'حدود RB شمال وحدود RA يمين.'},
-   {t:'النسبة',w:'RA / RB = 0.0006 / 0.003 = 0.2\nRA : RB = 1 : 5',y:'قسمت الطرفين على RB وعلى 0.003.'}],
-  ans:'RA : RB = 1 : 5',chk:'المعامل المطلوب 0.001 أقرب لمعامل B (0.0004) من معامل A (0.004)، فلازم B هي اللي تبقى المقاومة الأكبر. وده اللي طلع.'}
- ]}
-]},
-
-/* ------------------------------------------------ CH 3 ------------------------------------------------ */
-{c:3,ar:'أشباه الموصلات',en:'Semiconducting Materials',laws:[
-{id:'pv',L:'3-5',ar:'تجميع الخلايا الشمسية',en:'Solar panel: series & parallel',
- f:'V = N<sub>s</sub> × V<sub>cell</sub>',
- also:['I = Np × Icell','P = V × I','RL = V / I'],
- sym:[['Ns','cells','عدد الخلايا في الصف الواحد (series)'],['Np','strings','عدد الصفوف (parallel)'],['RL','Ω','الحمل اللي بياخد أقصى قدرة']],
- x:['الخلية الواحدة بتدي حوالي 0.5 V. التوصيل **series** بيجمع الجهد والتيار زي ما هو. والتوصيل **parallel** بيجمع التيار والجهد زي ما هو.',
-    'فالجهد المطلوب بيحدد عدد خلايا الصف، والتيار المطلوب بيحدد عدد الصفوف. وعدد الصفوف بيتقرّب **لفوق** دايمًا.',
-    'أقصى قدرة عند ركبة منحنى I–V. والحمل المناسب مقاومته = جهد النقطة دي على تيارها.'],
- ex:[
- {t:'صمّم panel جهدها 24 V وقدرتها 300 W',src:[['ميد 2019','r'],['أسئلة الملزمة 3.7','m']],
-  q:'It is required to construct a solar cell panel of 24 V and 300 W from a solar cell of 0.5 V and 2 A. How can you construct it? Show your answer with suitable sketches.',
-  think:['ببدأ بالجهد دايمًا، لأنه بيحدد عدد الخلايا في الصف الواحد.','بعدين القدرة تديني التيار المطلوب، والتيار يديني عدد الصفوف.'],
-  steps:[
-   {t:'عدد خلايا الصف',w:'Ns = V / Vcell = 24 / 0.5 = 48 cells',y:'الجهد بيتجمع في التوالي بس، فعدد خلايا الصف الواحد بيتحدد من الجهد لوحده.'},
-   {t:'التيار المطلوب',w:'I = P / V = 300 / 24 = 12.5 A',y:'السؤال مطلبش تيار، لكن عدد الصفوف بيتحدد من التيار، فلازم أطلعه من القدرة.'},
-   {t:'عدد الصفوف',w:'Np = 12.5 / 2 = 6.25  →  7 strings',y:'مفيش ربع صف، وبنقرّب **لفوق**. لو قرّبت لـ 6 صفوف هتطلع 288 W بس، وده أقل من المطلوب.'},
-   {t:'اتأكد',w:'Total = 48 × 7 = 336 cells\nPanel : 24 V × 14 A = 336 W',y:'بتأكد إن التصميم بيحقق 300 W أو أكتر.'},
-   {t:'الرسمة',w:'7 parallel strings\neach string = 48 cells in series',y:'السؤال طالب sketch وعليه درجة. ارسم 7 صفوف جنب بعض بين طرفين موجب وسالب، وكل صف فيه 48 خلية ورا بعض.'}],
-  ans:'48 cells in series × 7 strings\n= 336 cells'},
- {t:'24 خلية series: أقصى قدرة والحمل',src:[['فاينل 2020','r'],['فاينل 2026','r'],['6 درجات','']],
-  q:'A solar panel consists of 24 series solar cells each of characteristics shown in Fig. 1. What is the maximum output power from the panel at each indicated light intensity? What are the load resistances at each light intensity to achieve maximum power?',
-  think:['أقصى قدرة للخلية عند ركبة المنحنى. وفي Fig. 1 الركبة عند حوالي 0.5 V في كل شدات الإضاءة، لأن الإضاءة بتغيّر **التيار** والجهد تقريبًا ثابت.','فهقرا التيار عند 0.5 V من كل منحنى، وأضرب في جهد الـ panel.'],
-  steps:[
-   {t:'جهد الـ panel',w:'Vpanel = 24 × 0.5 = 12 V',y:'الخلايا series: الجهد بيتجمع، والتيار هو تيار خلية واحدة.'},
-   {t:'اقرا التيار من الرسمة',w:'I ≈ 1.5 , 0.7 , 0.3 , 0.1 A',y:'قراءة من Fig. 1 عند 0.5 V، من أعلى شدة إضاءة لأقلها. القراءة تقريبية، فأي رقم قريب مقبول.'},
-   {t:'أقصى قدرة',w:'P = Vpanel × I\n  = 18 , 8.4 , 3.6 , 1.2 W',y:'ضربت 12 V في كل تيار.'},
-   {t:'الحمل المناسب',w:'RL = Vpanel / I\n   = 8 , 17.1 , 40 , 120 Ω',y:'الحمل لازم يشغّل الـ panel عند نقطة أقصى قدرة بالظبط، فمقاومته = جهد النقطة على تيارها.'}],
-  ans:'P = 18 , 8.4 , 3.6 , 1.2 W\nRL = 8 , 17.1 , 40 , 120 Ω',chk:'كل ما الإضاءة تقل، القدرة تقل والحمل المناسب يكبر. يعني مفيش حمل واحد مناسب لكل الإضاءات.'}
- ]}
-]},
-
-/* ------------------------------------------------ CH 4 ------------------------------------------------ */
-{c:4,ar:'المواد العازلة والـ Dielectrics',en:'Insulating and Dielectric Materials',laws:[
-{id:'ri',L:'4-2',ar:'مقاومة عزل الكابل',en:'Insulation resistance of a cable',
- f:'R<sub>i</sub> = (ρ / 2πl) · ln(R<sub>2</sub> / R<sub>1</sub>)',
- also:['Rv = ρv l / a','dR = ρ dr / (2π r l)','R2 = R1 + t'],
- sym:[['ρ','Ω·m','resistivity مادة العزل'],['l','m','طول الكابل'],['R1','cm','نص قطر الموصل'],['R2','cm','نص القطر الخارجي للعزل'],['t','cm','سُمك العزل']],
- x:['ولا عازل مقاومته لا نهائية، فدايمًا فيه leakage current صغير. في لوح عازل عادي التيار ماشي في مقطع ثابت، فالقانون `Rv = ρv l / a`.',
-    'في الكابل التيار المتسرب ماشي **radial** من الموصل لبرا، والمساحة اللي بيعدي منها بتكبر كل ما يبعد. عشان كده بنكامل، وبيطلع ln.',
-    'لاحظ إن l في **المقام**: الكابل الأطول مقاومة عزله أقل.'],
- trap:['3 فخاخ في مسألة الكابل',['R1 هي **نص** قطر الموصل مش القطر. و R2 = R1 + سُمك العزل.','الـ ln بتاخد نسبة، فسيب R1 و R2 بالـ cm. لكن ρ و l لازم SI.','$ MΩ·cm → Ω·m : × 10⁶ × 10⁻²']],
- ex:[
- {t:'استنتاج القانون',src:[['الملزمة','m'],['استنتاج','']],
-  qa:'استنتج قانون الـ insulation resistance لكابل single core طوله l، ونص قطر الموصل R1، ونص القطر الخارجي للعزل R2.',
-  think:['مينفعش أطبّق `R = ρl/a` مرة واحدة، لأن المساحة اللي التيار بيعدي منها مش ثابتة.','فهقسم العزل لحلقات رفيعة جدًا. كل حلقة مساحتها تقريبًا ثابتة، فأطبّق عليها القانون، وبعدين أجمع الحلقات.'],
-  steps:[
-   {t:'مقاومة حلقة واحدة',w:'dR = ρ dr / (2π r l)',y:'خدت حلقة نص قطرها r وسُمكها dr. التيار بيعدّيها بالعرض، فطول المسار dr. والمساحة اللي بيعدي منها هي سطح الاسطوانة `2πrl`. وطبّقت `R = ρl/a` عليها.'},
-   {t:'اجمع الحلقات',w:'Ri = ∫ dR   (r : R1 → R2)\n   = (ρ / 2πl) ∫ dr / r',y:'الحلقات ورا بعض في طريق التيار، يعني series، فمقاوماتها بتتجمع. والجمع المستمر تكامل، من سطح الموصل R1 لحد السطح الخارجي R2. وطلّعت الثوابت برا.'},
-   {t:'كامل',w:'Ri = (ρ / 2πl) ln(R2 / R1)',y:'تكامل `1/r` هو ln. والمعنى: الحلقات القريبة من الموصل مساحتها أصغر فمقاومتها أكبر.'}],
-  ans:'Ri = (ρ / 2πl) ln(R2 / R1)'},
- {t:'كابل 1 km وزيادة المقاومة 20%',src:[['فاينل 2020','r'],['فاينل 2026','r'],['ميد 2025','r'],['8 درجات','']],
-  q:'A single core cable has a conductor of diameter 1.2 cm and its insulation thickness of 1.6 cm, the specific resistance of the insulating material is 7.5x10^8 MΩcm. Calculate the insulation resistance per km of a cable. If now this resistance is to be increased by 20%, calculate the thickness of the additional layer of insulation required.',
-  think:['فيه مطلوبين. الأول تعويض مباشر، بس فيه 3 فخاخ وحدات لازم أعدّي منهم.','التاني معكوس: معايا المقاومة الجديدة ومحتاج R2 الجديدة. و ρ و l مش هيتغيروا، فالمقاومة بتتناسب مع الـ ln بس. دي أسرع طريق.'],
-  steps:[
-   {t:'حوّل الـ resistivity',w:'ρ = 7.5×10⁸ MΩ·cm\n  = 7.5×10⁸ × 10⁶ × 10⁻²\n  = 7.5×10¹² Ω·m',y:'الـ M يعني 10⁶، والـ cm يعني 10⁻² m. بعمل التحويل في سطر لوحده عشان لو غلطت فيه أشوفه.'},
-   {t:'الطول',w:'l = 1 km = 1000 m',y:'المطلوب per km.'},
-   {t:'أنصاف الأقطار',w:'R1 = 1.2 / 2 = 0.6 cm\nR2 = 0.6 + 1.6 = 2.2 cm',y:'المعطى **قطر** الموصل والقانون عايز نص القطر. والسُمك بيتضاف على نص القطر، مش على القطر.'},
-   {t:'عوّض',w:'Ri = (7.5×10¹² / (2π × 1000))\n     × ln(2.2/0.6)\n   = 1.1937×10⁹ × 1.2993\n   = 1550.9×10⁶ Ω = 1550.9 MΩ',y:'سبت النسبة جوه الـ ln بالـ cm لأن الوحدة بتتشطب. وكتبت الناتج بالـ MΩ عشان الرقم يتقري.'},
-   {t:'المقاومة الجديدة',w:'Ri′ = 1.2 × 1550.9 = 1861.08 MΩ',y:'زيادة 20% يعني ضرب في 1.2.'},
-   {t:'اقسم المقاومتين',w:'Ri′ / Ri = 1.2\nln(R2′/0.6) / ln(2.2/0.6) = 1.2\nln(R2′/0.6) = 1.2 × 1.2993 = 1.5591',y:'الـ ρ والـ l ثابتين فاتشطبوا من النسبة. ده أسرع وأأمن من إني أعوّض بكل الأرقام تاني.'},
-   {t:'فك الـ ln',w:'R2′ / 0.6 = e^1.5591 = 4.7547\nR2′ = 2.8528 cm',y:'عشان أتخلص من الـ ln برفع e للطرفين.'},
-   {t:'الطبقة الإضافية',w:'Additional = R2′ − R2\n   = 2.8528 − 2.2 = 0.6528 cm',y:'المطلوب سُمك الطبقة **الإضافية**، مش نص القطر الجديد. دي آخر حتة بتتنسي.'}],
-  ans:'Ri = 1550.9 MΩ\nadditional thickness = 0.6528 cm',chk:'زيادة 20% في المقاومة احتاجت حوالي 41% زيادة في السُمك. منطقي، لأن العلاقة ln مش خطية.'}
- ]},
-
-{id:'ds',L:'4-3',ar:'الـ Dielectric Strength',en:'Dielectric strength',
- f:'E<sub>bd</sub> = V<sub>bd</sub> / t',
- also:['εr = C / C0'],
- sym:[['Ebd','kV/mm','الـ dielectric strength'],['Vbd','kV','جهد الانهيار'],['t','mm','سُمك العازل'],['εr','—','الـ dielectric constant']],
- x:['الـ dielectric strength هو **أقل** potential gradient يبوّظ العزل. وحدته kV لكل وحدة سُمك.',
-    'يعني أقصى جهد يستحمله العازل = الـ strength في السُمك. والهوا 30 kV/cm.',
-    'الـ dielectric constant هو سعة المكثف بالعازل على سعته بالهوا.'],
- ex:[
- {t:'أقصى جهد على لوح mica',src:[['تدريب','']],
-  qa:'لوح mica سُمكه 0.5 mm، والـ dielectric strength بتاعه 80 kV/mm (جدول الملزمة). إيه أقصى جهد يستحمله؟ ولو مكانه هوا بنفس السُمك؟',
-  think:['القانون ضرب بس، لكن الفخ في الوحدات: الـ mica بالـ kV/mm والهوا بالـ kV/cm.'],
-  steps:[
-   {t:'الـ mica',w:'Vbd = Ebd × t = 80 × 0.5 = 40 kV',y:'الـ strength بالـ kV/mm والسُمك بالـ mm، فالضرب مباشر.'},
-   {t:'وحّد وحدة الهوا',w:'Ebd (air) = 30 kV/cm = 3 kV/mm',y:'السنتي فيه 10 مللي، فبقسم على 10 عشان الوحدة تبقى زي السُمك.'},
-   {t:'الهوا',w:'Vbd = 3 × 0.5 = 1.5 kV',y:'نفس القانون.'}],
-  ans:'mica : 40 kV\nair : 1.5 kV',chk:'الـ mica بيستحمل حوالي 27 مرة أكتر من الهوا في نفس السُمك.'}
- ]},
-
-{id:'dl',L:'4-4',ar:'الـ Dielectric Loss',en:'Dielectric loss',
- f:'P = V² · 2πf C · tan δ',
- also:['δ = 90° − φ','tan δ ≈ sin δ = power factor'],
- sym:[['P','W','القدرة اللي بتضيع حرارة في العازل'],['V','V','الجهد'],['f','Hz','التردد'],['C','F','سعة العازل'],['δ','°','الـ loss angle']],
- x:['في العازل المثالي التيار بيسبق الجهد بـ 90° بالظبط، ومفيش فقد. في الحقيقة الزاوية φ بتبقى أقل شوية، والفرق δ هو الـ loss angle.',
-    'الفقد بيتناسب مع **مربع الجهد**، ومع التردد، ومع السعة، ومع tan δ.',
-    'والـ δ صغيرة جدًا، فالـ tan والـ sin تقريبًا رقم واحد، وهو الـ power factor بتاع العازل.'],
- ex:[
- {t:'فقد عزل كابل',src:[['تدريب','']],
-  qa:'كابل سعته 0.2 µF شغال على 11 kV و 50 Hz، و tan δ لعزله 0.002. احسب الـ dielectric loss. ولو التردد بقى 60 Hz؟',
-  think:['تعويض مباشر، والمهم الوحدات: الجهد بالـ V والسعة بالـ F.','والجزء التاني مش محتاج حساب من الأول، لأن الفقد بيتناسب مع f.'],
-  steps:[
-   {t:'وحدات SI',w:'V = 11 kV = 11 000 V\nC = 0.2 µF = 0.2×10⁻⁶ F',y:'القانون فيه V²، فأي غلطة في وحدة الجهد بتتربّع.'},
-   {t:'عوّض',w:'P = V² × 2πf × C × tan δ\n  = (11 000)² × 2π × 50\n    × 0.2×10⁻⁶ × 0.002',y:'بكتب القانون الأول وبعدين الأرقام بنفس الترتيب.'},
-   {t:'الناتج',w:'P = 15.2 W',y:'رقم صغير، وده متوقع لأن tan δ صغيرة جدًا.'},
-   {t:'عند 60 Hz',w:'P60 = 15.2 × (60 / 50) = 18.2 W',y:'كل حاجة ثابتة غير f، والفقد بيتناسب معاها مباشرة، فبضرب في نسبة الترددين.'}],
-  ans:'P = 15.2 W (50 Hz)\n18.2 W (60 Hz)'}
- ]},
-
-{id:'cap',L:'4-6',ar:'المكثف: السعة والمجال والطاقة',en:'Parallel-plate capacitor',
- f:'C = Q / V = ε<sub>0</sub> ε<sub>r</sub> A / d',
- also:['D = Q / A = ε0 εr E','E = V / d','W = ½ C V² = Q² / 2C'],
- sym:[['C','F','السعة'],['Q','C','الشحنة'],['A','m²','مساحة اللوح'],['d','m','المسافة بين اللوحين'],['D','C/m²','الـ electric flux density'],['E','V/m','شدة المجال'],['W','J','الطاقة المخزنة']],
- x:['السعة بتتحدد من الأبعاد والعازل بس: بتزيد مع المساحة ومع εr، وبتقل مع المسافة.',
-    'الـ D هي الشحنة لكل وحدة مساحة ومالهاش دعوة بالعازل. والـ E هي اللي العازل بيقللها.',
-    'للطاقة صيغتين. اختار اللي فيها الكمية **الثابتة**: المكثف لسه متوصل بالمصدر يبقى V ثابت. المكثف اتفصل يبقى Q ثابتة.'],
- trap:['فخ ε0 و µ0',['المكثفات بتستخدم ε0، والمغناطيسية بتستخدم µ0. ما تبدّلهمش.','$ ε0 = 8.85×10⁻¹² F/m']],
- ex:[
- {t:'5 مطاليب من شحنة واحدة',src:[['ميد 2019','r'],['أسئلة الملزمة 4.6','m']],
-  q:'A parallel plate capacitor has 0.1 cm apart, a plate area of 100 cm² and a dielectric with relative permittivity of 4. Determine the electric flux density, electric field intensity, voltage between the plates, value of capacitance and energy stored if the capacitor has a charge of 0.05 μC.',
-  think:['المعطى **شحنة** مش جهد، فمش هقدر أبدأ بـ `E = V/d`.','هبدأ بالكمية اللي بتطلع من الشحنة مباشرة وهي D. وبعدين كل كمية تجيب اللي بعدها: D ثم E ثم V.','والسعة من الأبعاد، والطاقة من Q و C.'],
-  steps:[
-   {t:'وحدات SI',w:'d = 0.1 cm = 10⁻³ m\nA = 100 cm² = 10⁻² m²\nQ = 0.05 µC = 0.05×10⁻⁶ C',y:'الـ cm² بتتحول لـ m² بالضرب في 10⁻⁴، مش 10⁻².'},
-   {t:'الـ flux density',w:'D = Q / A = 0.05×10⁻⁶ / 10⁻²\n  = 5×10⁻⁶ C/m²',y:'D هي الشحنة لكل وحدة مساحة، ومش بتعتمد على نوع العازل. عشان كده بدأت بيها.'},
-   {t:'المجال',w:'E = D / (ε0 εr)\n  = 5×10⁻⁶ / (8.85×10⁻¹² × 4)\n  = 1.412×10⁵ V/m',y:'العازل بيقلل المجال، وعشان كده بقسم على εr.'},
-   {t:'الجهد',w:'V = E d = 1.412×10⁵ × 10⁻³ = 141.2 V',y:'المجال منتظم بين اللوحين، فالجهد = المجال في المسافة.'},
-   {t:'السعة',w:'C = ε0 εr A / d\n  = 8.85×10⁻¹² × 4 × 10⁻² / 10⁻³\n  = 3.54×10⁻¹⁰ F = 354 pF',y:'حسبتها من الأبعاد، وبتأكد منها بـ `C = Q/V`. لو الرقمين مش زي بعض يبقى فيه غلطة فوق.'},
-   {t:'الطاقة',w:'W = Q² / (2C)\n  = (0.05×10⁻⁶)² / (2 × 3.54×10⁻¹⁰)\n  = 3.53×10⁻⁶ J',y:'اخترت صيغة Q² لأن Q هي المعطى الأصلي. فلو كان فيه غلطة في V مش هتتنقل للطاقة.'}],
-  ans:'D = 5×10⁻⁶ C/m²\nE = 1.412×10⁵ V/m\nV = 141.2 V\nC = 354 pF\nW = 3.53 µJ'},
- {t:'مكثف اتشحن واتفصل وبعدين اتحط في زيت',src:[['Example 4.3 · الملزمة','m']],
-  qa:'مكثف هوا سعته 0.005 µF اتشحن لـ 500 V واتفصل عن المصدر، وبعدين اتغمر في زيت εr بتاعه 2.5. احسب الطاقة قبل وبعد.',
-  think:['أول سؤال أسأله لنفسي: إيه اللي ثابت؟ المكثف **اتفصل**، فمفيش طريق الشحنة تروح منه أو تيجي. يبقى Q ثابتة، والجهد هو اللي هيتغير.','فالطاقة بعد الزيت لازم تتحسب بصيغة Q².'],
-  steps:[
-   {t:'الطاقة قبل',w:'W1 = ½ C V²\n   = ½ × 0.005×10⁻⁶ × 500²\n   = 625 µJ',y:'قبل الزيت معايا C و V، فصيغة ½CV² مباشرة.'},
-   {t:'الشحنة',w:'Q = C V = 0.005×10⁻⁶ × 500\n  = 2.5×10⁻⁶ C',y:'دي الكمية اللي هتفضل ثابتة بعد الفصل.'},
-   {t:'السعة بعد الزيت',w:'C2 = εr C = 2.5 × 0.005 = 0.0125 µF',y:'الزيت دخل مكان الهوا، فالسعة اتضربت في εr.'},
-   {t:'الطاقة بعد',w:'W2 = Q² / (2 C2) = W1 / εr\n   = 625 / 2.5 = 250 µJ',y:'استخدمت صيغة Q² لأن Q هي الثابتة. لو استخدمت ½CV² بالـ 500 V هتغلط، لأن الجهد نفسه نزل لـ 200 V.'}],
-  ans:'W1 = 625 µJ\nW2 = 250 µJ',chk:'الطاقة قلّت مع إن السعة زادت. ده بيحصل بس لما المكثف يكون مفصول.'}
- ]},
-
-{id:'cl',L:'4-6',ar:'مكثف فيه طبقتين عازل',en:'Capacitor with two dielectric layers',
- f:'C = ε<sub>0</sub> A / (d<sub>1</sub>/ε<sub>r1</sub> + d<sub>2</sub>/ε<sub>r2</sub>)',
- sym:[['d1 , d2','m','سُمك كل طبقة'],['εr1 , εr2','—','الـ relative permittivity لكل طبقة']],
- x:['طبقتين عازل ورا بعض بين اللوحين كأنهم مكثفين على **التوالي**.',
-    'كل طبقة بتدخل بسُمكها مقسوم على εr بتاعتها. كأنك حوّلتها لسُمك هوا مكافئ وجمعت.',
-    'لو طبقة واحدة القانون بيرجع للعادي: `C = ε0 εr A / d`.'],
- ex:[
- {t:'هات εr للطبقة التانية',src:[['أسئلة الملزمة 4.7','m']],
-  q:'A capacitor is composed of two plates separated by a sheet of insulating material 3 mm thick and of relative permittivity 4. The distance between plates is increases to allow the insertion of a second sheet 5 mm thick and relative permittivity εr. If the capacitance of the capacitor so formed is one half of the original capacitance, find the value of εr.',
-  think:['مفيش مساحة ولا قيمة للسعة، بس فيه **نسبة** بين سعتين.','فهكتب السعتين بالرموز وأقارن، و ε0 و A هيتشطبوا. والمكثف الجديد بقى فيه طبقتين ورا بعض.'],
-  steps:[
-   {t:'السعة الأصلية',w:'C1 = ε0 A / (d1/εr1) = ε0 A / (3/4)',y:'كتبتها بصيغة السُمك المكافئ عشان تبقى بنفس شكل المكثف التاني. وسبت السُمك بالـ mm لأني هقارن سعتين والوحدة هتتشطب.'},
-   {t:'السعة بعد إضافة اللوح',w:'C2 = ε0 A / (3/4 + 5/εr)',y:'اللوحين بعدوا عن بعض عشان اللوح التاني يدخل، فالطبقتين series وسُمكهم المكافئ بيتجمع.'},
-   {t:'شرط النص',w:'C2 = C1 / 2\n3/4 + 5/εr = 2 × (3/4) = 1.5',y:'البسط واحد في السعتين. فالسعة النص معناها إن المقام بقى **الضعف**.'},
-   {t:'هات εr',w:'5/εr = 1.5 − 0.75 = 0.75\nεr = 5 / 0.75 = 6.67',y:'نقلت 0.75 وقلبت الكسر.'}],
-  ans:'εr = 6.67'},
- {t:'لوح زجاج وطبقة ورق',src:[['أسئلة الملزمة 4.10','m']],
-  q:'A capacitor consists of two metallic plates, each 40 cm x 40 cm and placed 6 mm apart. The space between plates is filled with a glass plate 5 mm thick and a layer of paper 1 mm thick. The relative permittivities are 8 and 2 respectively. Calculate the capacitor capacitance.',
-  think:['طبقتين مختلفتين بين نفس اللوحين، يعني series.','هنا المطلوب قيمة فعلية بالـ Farad، فلازم كل حاجة بالـ SI.'],
-  steps:[
-   {t:'المساحة',w:'A = 0.4 × 0.4 = 0.16 m²',y:'حوّلت 40 cm لـ 0.4 m قبل ما أضرب، عشان ما أتلخبطش في تحويل cm².'},
-   {t:'السُمك المكافئ',w:'d1/εr1 + d2/εr2 = 0.005/8 + 0.001/2\n                = 1.125×10⁻³ m',y:'الزجاج 5 mm بـ εr = 8، والورق 1 mm بـ εr = 2. لاحظ إن الورق الرفيع بيأثر تقريبًا زي الزجاج التخين، لأن εr بتاعته صغيرة.'},
-   {t:'السعة',w:'C = ε0 A / (d1/εr1 + d2/εr2)\n  = 8.85×10⁻¹² × 0.16 / 1.125×10⁻³\n  = 1.259×10⁻⁹ F ≈ 1.26 nF',y:'عوّضت في القانون مباشرة.'}],
-  ans:'C ≈ 1.26 nF'}
- ]},
-
-{id:'csp',L:'4-6',ar:'توصيل المكثفات وتقاسم الشحنة',en:'Capacitors in series & parallel',
- f:'1/C<sub>eq</sub> = 1/C<sub>1</sub> + 1/C<sub>2</sub> + …',
- fk:'SERIES',
- also:['Parallel : Ceq = C1 + C2 + …','Series : Q same , V = Q / C','Sharing : V = Qtotal / (C1 + C2)'],
- sym:[['Ceq','F','السعة المكافئة'],['Q','C','الشحنة']],
- x:['المكثفات **عكس** المقاومات: الـ parallel بيتجمع عادي، والـ series بيتجمع بالمقلوب.',
-    'في الـ series نفس الشحنة على الكل، والجهد بيتوزع بـ `V = Q/C`، فالمكثف الأصغر بياخد الجهد الأكبر.',
-    'لما مكثف مشحون يتوصل بمكثف تاني من غير مصدر: **الشحنة الكلية محفوظة**، والجهد بيتساوى. والطاقة مش محفوظة.'],
- ex:[
- {t:'3 مكثفات series وبعدين parallel',src:[['أسئلة الملزمة 4.11','m']],
-  q:'Three capacitors of 5, 10, and 15 μF are connected in series across a 100 V supply. Find the equivalent capacitance and the voltage across each. If the capacitors, after being charged in series are disconnected and then connected in parallel, with plates of like polarity together, find the total charge of the parallel combination.',
-  think:['الجزء الأول series عادي: أجيب المكافئة، ومنها الشحنة المشتركة، ومنها جهد كل مكثف.','الجزء التاني: بعد الفصل كل مكثف محتفظ بشحنته. ولما يتوصلوا parallel الموجب مع الموجب، الشحنات بتتجمع.'],
-  steps:[
-   {t:'السعة المكافئة',w:'1/Ceq = 1/5 + 1/10 + 1/15 = 11/30\nCeq = 30/11 = 2.727 µF',y:'توالي، فبجمع المقلوب. والناتج لازم يطلع أصغر من أصغر مكثف (5 µF)، وده حصل.'},
-   {t:'الشحنة',w:'Q = Ceq V = 2.727 × 100 = 272.7 µC',y:'في التوالي نفس الشحنة بتعدي على الكل، فشحنة كل مكثف هي شحنة المكافئة.'},
-   {t:'جهد كل مكثف',w:'V5  = 272.7 / 5  = 54.55 V\nV10 = 272.7 / 10 = 27.27 V\nV15 = 272.7 / 15 = 18.18 V',y:'من `V = Q/C`. المكثف الأصغر خد الجهد الأكبر. وبتأكد إن المجموع 100 V.'},
-   {t:'بعد التوصيل parallel',w:'Qtotal = 3 × 272.7 = 818.2 µC',y:'كل مكثف شايل 272.7 µC. والتوصيل like polarity together يعني الموجب مع الموجب، فالشحنات بتتجمع ومفيش حاجة بتلغي حاجة.'}],
-  ans:'Ceq = 2.727 µF\nV = 54.55 , 27.27 , 18.18 V\nQtotal = 818.2 µC'},
- {t:'مكثف مشحون اتوصل بمكثف فاضي',src:[['أسئلة الملزمة 4.12','m']],
-  q:'A 20 μF capacitor is charged to a potential difference of 800 V. The terminals of the charged capacitor are then connected to those of an uncharged 9 μF capacitor. Calculate: i) The original charge, ii) Final potential difference, iii) Final energy of the system, and iv) The decrease in energy when the capacitors are connected.',
-  think:['مفيش مصدر بعد التوصيل، فالشحنة ملهاش مكان تروحه: **الشحنة الكلية محفوظة**.','والمكثفين بقوا parallel، فجهدهم واحد. من الحاجتين دول يطلع الجهد النهائي.','ما ينفعش أحسب الجهد النهائي من حفظ الطاقة، لأن جزء منها بيضيع.'],
-  steps:[
-   {t:'الشحنة الأصلية',w:'Q = C1 V = 20×10⁻⁶ × 800\n  = 16×10⁻³ C',y:'المكثف التاني فاضي، فدي كل الشحنة اللي في النظام.'},
-   {t:'الجهد النهائي',w:'V′ = Q / (C1 + C2)\n   = 16×10⁻³ / 29×10⁻⁶ = 551.7 V',y:'نفس الشحنة اتوزعت على سعة أكبر (20 + 9)، فالجهد نزل.'},
-   {t:'الطاقة قبل',w:'W1 = ½ × 20×10⁻⁶ × 800² = 6.4 J',y:'المكثف الأول لوحده وهو مشحون.'},
-   {t:'الطاقة بعد',w:'W2 = ½ × 29×10⁻⁶ × 551.7² = 4.414 J',y:'المكثفين مع بعض: السعة الكلية والجهد المشترك.'},
-   {t:'النقص',w:'ΔW = 6.4 − 4.414 = 1.986 J',y:'الفرق ده ضاع حرارة وشرارة في سلك التوصيل لحظة التوصيل. وده سبب إن الطاقة مش محفوظة هنا.'}],
-  ans:'Q = 16 mC\nV′ = 551.7 V\nW2 = 4.414 J\nΔW = 1.986 J'}
- ]},
-
-{id:'pol',L:'4-6',ar:'الـ Polarization',en:'Dielectric displacement & polarization',
- f:'D = ε<sub>0</sub> E + P',
- also:['P = ε0 (εr − 1) E','D = ε0 εr E','p = q d'],
- sym:[['D','C/m²','الـ dielectric displacement'],['P','C/m²','الـ polarization: زيادة كثافة الشحنة بسبب العازل'],['E','V/m','شدة المجال'],['p','C·m','الـ dipole moment، واتجاهه من السالب للموجب']],
- x:['الـ D فيها جزئين: جزء كان هيبقى موجود حتى في الفراغ (`ε0E`)، وجزء زاد بسبب العازل وهو P.',
-    'يعني P هي مساهمة المادة نفسها. ولو εr = 1 (فراغ) تبقى P = صفر.'],
- ex:[
- {t:'C و Q و D و P لمكثف بعازل',src:[['Example 4.2 · الملزمة','m']],
-  qa:'مكثف parallel plate مساحة لوحه 6.45×10⁻⁴ m² والمسافة بين اللوحين 2×10⁻³ m وعليه 10 V، وبين اللوحين مادة الـ dielectric constant بتاعها 6. احسب السعة، والشحنة، والـ dielectric displacement، والـ polarization.',
-  think:['المطاليب مترتبة، وكل واحد بيستخدم اللي قبله.','والـ polarization آخر حاجة، لأنها الفرق بين D الكلية وجزء الفراغ.'],
-  steps:[
-   {t:'الـ permittivity',w:'ε = εr ε0 = 6 × 8.85×10⁻¹²\n  = 5.31×10⁻¹¹ F/m',y:'بحسبها مرة واحدة لأنها هتتكرر في كل الخطوات.'},
-   {t:'السعة',w:'C = ε A / l\n  = 5.31×10⁻¹¹ × 6.45×10⁻⁴ / 2×10⁻³\n  = 1.71×10⁻¹¹ F',y:'الملزمة بتسمي المسافة بين اللوحين l في المثال ده.'},
-   {t:'الشحنة',w:'Q = C V = 1.71×10⁻¹¹ × 10\n  = 1.71×10⁻¹⁰ C',y:'من تعريف السعة.'},
-   {t:'الـ displacement',w:'D = ε E = ε V / l\n  = 5.31×10⁻¹¹ × 10 / 2×10⁻³\n  = 2.66×10⁻⁷ C/m²',y:'عوّضت بـ `E = V/l`. وممكن تتأكد بـ `D = Q/A`، بتدي نفس الرقم.'},
-   {t:'الـ polarization',w:'P = D − ε0 E\n  = 2.66×10⁻⁷ − 8.85×10⁻¹² × 5000\n  = 2.21×10⁻⁷ C/m²',y:'المجال 10 على 2×10⁻³ يعني 5000 V/m. وبطرح جزء الفراغ من D، واللي يفضل هو مساهمة العازل.'}],
-  ans:'C = 1.71×10⁻¹¹ F\nQ = 1.71×10⁻¹⁰ C\nD = 2.66×10⁻⁷ C/m²\nP = 2.21×10⁻⁷ C/m²',chk:'P أغلب D (حوالي 83%)، وده متوقع لأن εr = 6.'}
- ]}
-]},
-
-/* ------------------------------------------------ CH 5 ------------------------------------------------ */
-{c:5,ar:'الخواص المغناطيسية',en:'Magnetic Properties of Materials',laws:[
-{id:'hb',L:'5-1',ar:'المجال H والـ Flux Density B',en:'Field strength & flux density',
- f:'H = N I / l',
- also:['B = μ H = μ0 μr H','B0 = μ0 H','μ0 = 4π×10⁻⁷ H/m'],
- sym:[['H','A/m','الـ magnetic field strength'],['N','turns','عدد اللفات'],['l','m','طول الملف'],['B','T','الـ flux density، والـ Tesla هو Wb/m²'],['μ','H/m','الـ permeability'],['μr','—','الـ relative permeability']],
- x:['الـ H بتيجي من الملف بس: لفات وتيار وطول. ومالهاش دعوة بالمادة اللي جوه.',
-    'الـ B هي اللي بتتغير حسب المادة. في الفراغ μr = 1.'],
- trap:['فخ µ0 و ε0',['الحل المتداول بخط اليد لمسألة الملف حط 8.85×10⁻¹² مكان µ0. ده ε0 بتاع الكهربية، وغلط هنا.','$ μ0 = 4π×10⁻⁷ H/m\n   = 1.2566×10⁻⁶ H/m']],
- ex:[
- {t:'الملف وجواه chromium',src:[['فاينل 2020','r'],['فاينل 2026','r'],['8 درجات','']],
-  q:'A coil of wire 0.25 m long and having 400 turns carries a current of 15 A. i- what is the magnitude of the magnetic field strength H? ii- compute the flux density B if the coil is in a vacuum, iii- compute the flux density inside a bar of chromium that is positioned within the coil, the susceptibility for chromium is 3.13x10^-4, iv- compute the magnitude of the magnetization M.',
-  think:['4 مطاليب مترتبين، وكل واحد بيستخدم اللي قبله.','الـ H بتتحسب مرة واحدة من الملف، وهي هي في الفراغ وفي الـ chromium. اللي بيتغير هو B.'],
-  steps:[
-   {t:'i) الـ H',w:'H = N I / l = 400 × 15 / 0.25\n  = 24 000 A/m',y:'كل المعطيات SI جاهزة، فتعويض مباشر.'},
-   {t:'ii) B في الفراغ',w:'B0 = μ0 H = 4π×10⁻⁷ × 24 000\n   = 0.03016 T',y:'في الفراغ μr = 1. وخد بالك إنها **µ0** مش ε0.'},
-   {t:'حوّل χ لـ μr',w:'μr = 1 + χm = 1 + 3.13×10⁻⁴\n   = 1.000313',y:'السؤال مدّي susceptibility مش permeability، فلازم أحوّل قبل ما أعوّض.'},
-   {t:'iii) B في الـ chromium',w:'B = μ0 μr H = 0.03016 × 1.000313\n  = 0.030169 T',y:'الفرق عن الفراغ في الرقم العشري الخامس بس، لأن الـ chromium من الـ paramagnetic و χ بتاعته صغيرة. فلازم تكتب أرقام عشرية كفاية عشان الفرق يبان.'},
-   {t:'iv) الـ M',w:'M = χm H = 3.13×10⁻⁴ × 24 000\n  = 7.51 A/m',y:'الـ magnetization هي استجابة المادة للمجال.'}],
-  ans:'H = 24 000 A/m\nB0 = 0.03016 T\nB = 0.030169 T\nM = 7.51 A/m',chk:'M أصغر من H بآلاف المرات، وده طبيعي في مادة paramagnetic.'},
- {t:'من M و H لكل حاجة',src:[['أسئلة الملزمة 5.8','m']],
-  q:'The magnetization within a bar of some metal alloy is 1.2x10^6 A/m at an H field of 200 A/m. Compute the following: (a) the magnetic susceptibility, (b) the permeability, and (c) the magnetic flux density within this material. (d) What type(s) of magnetism would you suggest as being displayed by this material? Why?',
-  think:['المعطى M و H. أول حاجة بتطلع منهم مباشرة هي χ.','ومن χ أجيب μ، ومن μ أجيب B. والنوع بيتحدد من قيمة χ وإشارتها.'],
-  steps:[
-   {t:'(a) الـ susceptibility',w:'χm = M / H = 1.2×10⁶ / 200 = 6000',y:'من `M = χm H`. والناتج من غير وحدة.'},
-   {t:'(b) الـ permeability',w:'μ = μ0 (1 + χm) = 4π×10⁻⁷ × 6001\n  = 7.54×10⁻³ H/m',y:'المطلوب μ نفسها مش μr، فبضرب في µ0.'},
-   {t:'(c) الـ flux density',w:'B = μ H = 7.54×10⁻³ × 200 = 1.51 T',y:'ممكن برضه `B = μ0(H + M)`، و H هنا مهملة جنب M.'},
-   {t:'(d) النوع',w:'Ferromagnetism (or ferrimagnetism)',y:'لأن χ كبيرة جدًا وموجبة. الـ paramagnetic بيبقى من 10⁻⁵ لـ 10⁻²، والـ diamagnetic سالب.'}],
-  ans:'χm = 6000\nμ = 7.54×10⁻³ H/m\nB = 1.51 T\nferromagnetic'}
- ]},
-
-{id:'mx',L:'5-1',ar:'الـ Magnetization والـ Susceptibility',en:'Relative permeability & susceptibility',
- f:'μ<sub>r</sub> = 1 + χ<sub>m</sub>',
- also:['B = μ0 H + μ0 M','M = χm H'],
- sym:[['M','A/m','الـ magnetization'],['χm','—','الـ magnetic susceptibility'],['μr','—','الـ relative permeability']],
- x:['الـ B فيها جزئين: جزء الفراغ `μ0H`، وجزء المادة `μ0M`.',
-    'والمادة بتستجيب للمجال بنسبة χ. لو χ سالبة المادة بتضعّف المجال (diamagnetic)، ولو موجبة بتقوّيه.',
-    {head:['النوع','χm'],rows:[['Diamagnetic','سالبة، حوالي −10⁻⁵'],['Paramagnetic','موجبة صغيرة، من 10⁻⁵ لـ 10⁻²'],['Ferromagnetic','كبيرة جدًا، لحد 10⁶']]}],
- ex:[
- {t:'العلاقة بين μr و χm',src:[['فاينل 2020','r'],['فاينل 2026','r'],['6 درجات','']],
-  q:'What is the relation between relative permeability and magnetic susceptibility?',
-  think:['السؤال شكله نظري بس هو **إثبات** عليه 6 درجات.','الفكرة: أكتب B بطريقتين. مرة بالـ permeability، ومرة بالـ magnetization. وأقارن.'],
-  steps:[
-   {t:'B بالـ permeability',w:'B = μ H = μ0 μr H        (1)',y:'ده تعريف μr.'},
-   {t:'B بالـ magnetization',w:'B = μ0 H + μ0 M          (2)',y:'ده تعريف M: اللي المادة بتزوّده على مجال الفراغ.'},
-   {t:'M بدلالة H',w:'M = χm H                  (3)',y:'ده تعريف χ. محتاجه عشان أشيل M وتبقى المعادلة كلها بدلالة H.'},
-   {t:'عوّض (3) في (2)',w:'B = μ0 H + μ0 χm H\n  = μ0 H (1 + χm)',y:'خدت `μ0H` عامل مشترك عشان الشكل يبقى زي المعادلة (1).'},
-   {t:'قارن بـ (1)',w:'μr = 1 + χm     or     χm = μr − 1',y:'المعادلتين بيوصفوا نفس B، فاللي مضروب في `μ0H` لازم يتساوى.'}],
-  ans:'μr = 1 + χm'},
- {t:'من B و H لنوع المادة',src:[['أسئلة الملزمة 5.7','m']],
-  q:'The magnetic flux density within a bar of some material is 0.630 Tesla at an H field of 5x10^5 A/m. Compute the following for this material: (a) the magnetic permeability, and (b) the magnetic susceptibility. (c) What type(s) of magnetism would you suggest is (are) being displayed by this material? Why?',
-  think:['المعطى B و H، فالـ μ بتطلع بقسمة مباشرة.','الـ χ هتطلع فرق بين رقمين قريبين جدًا من بعض، فلازم أحافظ على الأرقام العشرية.'],
-  steps:[
-   {t:'(a) الـ permeability',w:'μ = B / H = 0.630 / 5×10⁵\n  = 1.26×10⁻⁶ H/m',y:'من `B = μH`.'},
-   {t:'الـ relative permeability',w:'μr = μ / μ0\n   = 1.26×10⁻⁶ / 1.2566×10⁻⁶\n   = 1.0027',y:'استخدمت µ0 بأربع أرقام عشرية. لو قرّبتها لـ 1.26 هتطلع μr = 1 بالظبط وتضيع الإجابة كلها.'},
-   {t:'(b) الـ susceptibility',w:'χm = μr − 1 ≈ 2.7×10⁻³',y:'من العلاقة اللي فوق. الرقم ده حساس جدًا للتقريب: بالـ µ0 الكاملة بيطلع 2.68×10⁻³، وبالمقرّبة 2.71×10⁻³، والاتنين مقبولين.'},
-   {t:'(c) النوع',w:'Paramagnetism',y:'لأن χ صغيرة وموجبة، بين 10⁻⁵ و 10⁻².'}],
-  ans:'μ = 1.26×10⁻⁶ H/m\nχm ≈ 2.7×10⁻³\nparamagnetic'}
- ]},
-
-{id:'ms',L:'5-3',ar:'الـ Saturation Magnetization',en:'Saturation magnetization',
- f:'M<sub>s</sub> = n μ<sub>B</sub> N',
- also:['N = ρ NA / A','Bs = μ0 Ms','μB = 9.27×10⁻²⁴ A·m²'],
- sym:[['Ms','A/m','أقصى magnetization'],['n','—','عدد الـ Bohr magnetons لكل ذرة'],['N','atoms/m³','عدد الذرات في المتر المكعب'],['ρ','g/cm³','الكثافة'],['A','g/mol','الوزن الذري'],['NA','atoms/mol','عدد Avogadro: 6.023×10²³']],
- x:['عند التشبع كل الذرات عزمها في اتجاه المجال. يبقى Ms = عزم الذرة الواحدة في عدد الذرات في المتر المكعب.',
-    'وعدد الذرات بيتجاب من الكثافة والوزن الذري.',
-    'والـ Ms بتقل مع الحرارة، وبتوصل صفر عند الـ Curie temperature.'],
- trap:['فخ الـ cm³',['الكثافة بالـ g/cm³، فعدد الذرات بيطلع لكل cm³. لازم تضرب في 10⁶ عشان يبقى لكل m³.']],
- ex:[
- {t:'الحديد: Ms و Bs',src:[['أسئلة الملزمة 5.9','m']],
-  q:'Compute (a) the saturation magnetization and (b) the saturation flux density for iron, which has a net magnetic moment per atom of 2.2 Bohr magnetons and a density of 7.87 g/cm³.',
-  think:['عزم الذرة معطى (2.2 Bohr magneton)، لكن عدد الذرات مش معطى. بس الكثافة معطاة، ومنها أجيبه.','الوزن الذري للحديد (55.85) مش في السؤال، ولازم تبقى عارفه.'],
-  steps:[
-   {t:'عدد الذرات في الـ cm³',w:'N = ρ NA / A\n  = 7.87 × 6.023×10²³ / 55.85\n  = 8.49×10²² atoms/cm³',y:'الكثافة على الوزن الذري بتدي عدد المولات في الـ cm³. والضرب في Avogadro بيحوّلها لذرات.'},
-   {t:'حوّل للمتر المكعب',w:'N = 8.49×10²² × 10⁶\n  = 8.49×10²⁸ atoms/m³',y:'المتر المكعب فيه 10⁶ cm³. لو نسيت الخطوة دي الإجابة هتطلع أصغر مليون مرة.'},
-   {t:'(a) الـ Ms',w:'Ms = 2.2 μB N\n   = 2.2 × 9.27×10⁻²⁴ × 8.49×10²⁸\n   = 1.73×10⁶ A/m',y:'عزم الذرة الواحدة في عدد الذرات.'},
-   {t:'(b) الـ Bs',w:'Bs = μ0 Ms = 4π×10⁻⁷ × 1.73×10⁶\n   = 2.18 T',y:'عند التشبع H مهملة جنب M، فبيفضل `B = μ0 M`.'}],
-  ans:'Ms = 1.73×10⁶ A/m\nBs = 2.18 T',chk:'نفس الطريقة للنيكل (Example 5.1): 0.6 Bohr magneton، وكثافة 8.9، ووزن ذري 58.71. بيطلع Ms = 5.1×10⁵ A/m و Bs = 0.64 T.'}
- ]},
-
-{id:'hy',L:'5-4',ar:'الـ Hysteresis Loop',en:'Hysteresis loop & loss',
- f:'Loss / volume / cycle = area of B–H loop',
- fk:'HYSTERESIS LOSS',
- also:['Ms = Bs / μ0'],
- sym:[['Bs','T','الـ saturation flux density: قمة الـ loop المسطحة'],['Br','T','الـ remanence: قيمة B عند H = 0'],['Hc','A/m','الـ coercivity: قيمة H عند B = 0']],
- x:['مساحة الـ loop هي الطاقة اللي بتضيع حرارة، لكل وحدة حجم، في كل دورة. ووحدتها J/m³.',
-    'الـ loop الرفيعة يعني Hc صغيرة وفقد قليل: مادة **soft** (transformer cores). والعريضة: مادة **hard** (permanent magnets).'],
- ex:[
- {t:'اقرا الـ loop وصنّف المادة',src:[['أسئلة الملزمة 5.10','m']],
-  q:'Fig. P5.1 shows the B-versus-H curve for a nickel–iron alloy. (a) What is the saturation flux density? (b) What is the saturation magnetization? (c) What is the remanence? (d) What is the coercivity? And compute the hysteresis loss per unit volume. (e) Classify this material as a soft or hard magnetic material? Why?',
-  think:['كل المطاليب قراءة من الرسمة، ما عدا Ms والفقد.','فلازم أعرف كل كمية بتتقري منين على الـ loop: القمة، وتقاطع محور B، وتقاطع محور H.'],
-  steps:[
-   {t:'(a) الـ Bs',w:'Bs ≈ 1.5 T',y:'هي القيمة اللي المنحنى بيسطّح عندها من فوق.'},
-   {t:'(b) الـ Ms',w:'Ms = Bs / μ0 = 1.5 / 4π×10⁻⁷\n   ≈ 1.19×10⁶ A/m',y:'عند التشبع `B = μ0 M` تقريبًا، فبقسم على µ0.'},
-   {t:'(c) الـ Br',w:'Br ≈ 1.25 T',y:'نقطة تقاطع الـ loop مع محور B، يعني عند H = 0.'},
-   {t:'(d) الـ Hc',w:'Hc ≈ 14 A/m',y:'نقطة تقاطع الـ loop مع محور H، يعني عند B = 0.'},
-   {t:'الفقد',w:'Loss ≈ 2Bs × 2Hc = 2(1.5) × 2(14)\n     ≈ 84 J/m³ per cycle',y:'الفقد هو مساحة الـ loop. ومفيش معادلة للمنحنى، فقرّبت الـ loop لمستطيل عرضه 2Hc وارتفاعه 2Bs.'},
-   {t:'(e) التصنيف',w:'Soft magnetic material',y:'لأن Hc صغيرة جدًا (حوالي 14 A/m) والـ loop رفيعة، فالفقد قليل.'}],
-  ans:'Bs ≈ 1.5 T\nMs ≈ 1.19×10⁶ A/m\nBr ≈ 1.25 T\nHc ≈ 14 A/m\n≈ 84 J/m³\nsoft'}
- ]},
-
-{id:'ed',L:'5-5',ar:'الـ Eddy Current Loss',en:'Eddy current loss',
- f:'P<sub>e</sub> = π² f² t² B<sub>m</sub>² V / (6ρ)',
- sym:[['f','Hz','التردد'],['t','m','سُمك الشريحة (lamination)'],['Bm','T','أقصى flux density'],['V','m³','حجم القلب'],['ρ','Ω·m','resistivity مادة القلب']],
- x:['مجال مغناطيسي متغير جوه موصل بيولّد emf، فتمشي تيارات دوامية بتطلّع حرارة.',
-    'الفقد بيتناسب مع **مربع** السُمك ومربع التردد، وعكسيًا مع الـ resistivity.',
-    'عشان كده بنقلله بشرائح **رفيعة** ومادة مقاومتها عالية.'],
- ex:[
- {t:'غيّرنا السُمك والتردد: الفقد بقى كام؟',src:[['تدريب','']],
-  qa:'قلب محول شرايحه 0.5 mm وشغال على 50 Hz. لو استخدمنا شرايح 0.35 mm من نفس المادة وشغّلناه على 60 Hz بنفس Bm، الـ eddy current loss يتغير بنسبة كام؟',
-  think:['مفيش أرقام كفاية أحسب بيها الفقد نفسه، والمطلوب **نسبة**.','فهقسم القانون على نفسه في الحالتين، وكل اللي ثابت هيتشطب.'],
-  steps:[
-   {t:'إيه اللي اتغير؟',w:'Pe ∝ f² t²',y:'الـ Bm والحجم والـ ρ ثابتين (نفس المادة)، فاللي فاضل من القانون التردد والسُمك، والاتنين **تربيع**.'},
-   {t:'النسبة',w:'P2 / P1 = (f2/f1)² × (t2/t1)²\n        = (60/50)² × (0.35/0.5)²',y:'سبت السُمك بالـ mm لأنها نسبة.'},
-   {t:'الناتج',w:'P2 / P1 = 1.44 × 0.49 = 0.706',y:'التردد زوّد الفقد 44%، لكن السُمك نزّله للنص تقريبًا.'}],
-  ans:'P2 ≈ 0.71 P1   (−29%)'}
- ]}
-]},
-
-/* ------------------------------------------------ CH 8 ------------------------------------------------ */
-{c:8,ar:'أنظمة التأريض',en:'Principles of Grounding Systems',laws:[
-{id:'gr',L:'8-2',ar:'مقاومة الأرضي وقياس التربة',en:'Electrode resistance & soil resistivity',
- f:'R<sub>rod</sub> = (ρ / 2πL) [ln(4L/a) − 1]',
- also:['Rhemisphere = ρ / (2π r)','ρ (Wenner) = 2π S R'],
- sym:[['ρ','Ω·m','الـ soil resistivity'],['L','m','طول الـ rod المدفون'],['a','m','نص قطر الـ rod'],['r','m','نص قطر الـ hemisphere'],['S','m','المسافة بين أوتاد Wenner'],['R','Ω','قراية الجهاز']],
- x:['أكبر جزء في مقاومة الإلكترود هو مقاومة **التربة اللي حواليه**.',
-    'الطول موجود برا القوس وجوه الـ ln، فتأثيره كبير. نص القطر جوه الـ ln بس، فتأثيره ضعيف.',
-    'طريقة Wenner: 4 أوتاد على خط واحد بنفس المسافة S. الطرفين للتيار واللي في النص للجهد.'],
- ex:[
- {t:'قياس الـ soil resistivity',src:[['تدريب','']],
-  qa:'في قياس Wenner المسافة بين الأوتاد 5 m والجهاز قرا 2 Ω. احسب الـ soil resistivity.',
-  think:['تعويض مباشر. والمهم إن R هنا هي قراية الجهاز، مش مقاومة إلكترود.'],
-  steps:[
-   {t:'عوّض في قانون Wenner',w:'ρ = 2π S R = 2π × 5 × 2 = 62.8 Ω·m',y:'القراية دي بتمثل التربة لحد عمق حوالي 0.8 من المسافة S، يعني حوالي 4 m هنا.'}],
-  ans:'ρ = 62.8 Ω·m'},
- {t:'مقاومة rod، وتأثير مضاعفة الطول',src:[['تدريب','']],
-  qa:'rod طوله 3 m وقطره 16 mm مدفون في تربة الـ resistivity بتاعتها 100 Ω·m. احسب مقاومته. ولو طوله بقى 6 m؟',
-  think:['القانون عايز **نص** القطر، وبالمتر.','وبعد كده هحسب مرتين وأقارن، عشان أشوف كلام الملزمة إن مضاعفة الطول بتقلل المقاومة حوالي 40%.'],
-  steps:[
-   {t:'نص القطر',w:'a = 16 / 2 = 8 mm = 0.008 m',y:'المعطى قطر، ولازم نفس وحدة L عشان النسبة جوه الـ ln تبقى من غير وحدة.'},
-   {t:'الطول 3 m',w:'R = (100 / (2π × 3))\n    × [ln(12/0.008) − 1]\n  = 5.305 × (7.313 − 1)\n  = 33.5 Ω',y:'جوه الـ ln: 4 في 3 على 0.008 يعني 1500.'},
-   {t:'الطول 6 m',w:'R = (100 / (2π × 6))\n    × [ln(24/0.008) − 1]\n  = 2.653 × (8.006 − 1)\n  = 18.6 Ω',y:'الجزء اللي برا القوس نزل للنص، لكن الـ ln زادت شوية. عشان كده المقاومة مش بتنزل للنص بالظبط.'},
-   {t:'نسبة التقليل',w:'(33.5 − 18.6) / 33.5 ≈ 44%',y:'قريبة من رقم الملزمة (حوالي 40%).'}],
-  ans:'R = 33.5 Ω (L = 3 m)\n18.6 Ω (L = 6 m)'}
- ]}
-]},
-
-/* ------------------------------------------------ CH 9 ------------------------------------------------ */
-{c:9,ar:'ملحق: الذرة والبلورات (د. إيمان)',en:'Appendix · atoms & crystal structures',laws:[
-{id:'iso',L:'9-1',ar:'متوسط الوزن الذري للنظائر',en:'Average atomic weight of isotopes',
- f:'A<sub>avg</sub> = f<sub>1</sub> A<sub>1</sub> + f<sub>2</sub> A<sub>2</sub>',
- also:['f1 + f2 = 1'],
- sym:[['A1 , A2','amu','الوزن الذري لكل نظير'],['f1 , f2','—','نسبة وجود كل نظير']],
- x:['الوزن الذري اللي في الجدول الدوري هو **متوسط موزون** لأوزان النظائر بنسب وجودها.',
-    'ومجموع النسب لازم يساوي 1. فلو نظيرين، يبقى مجهول واحد كفاية.'],
- ex:[
- {t:'نسب نظائر الـ Indium',src:[['ميد 2023 · د. إيمان','m'],['ميد 2024 · د. إيمان','m'],['فاينل 2023 · د. إيمان','m'],['فاينل 2025 · د. إيمان','m']],
-  q:'Indium has two naturally occurring isotopes: 113In, with an atomic weight of 112.904 amu, and 115In, with an atomic weight of 114.904 amu. If the average atomic weight for In is 114.818 amu, calculate the fraction-of-occurrences of these two isotopes.',
-  think:['مجهولين (النسبتين)، بس مجموعهم 1. فهسمّي واحدة x والتانية تبقى 1 − x.','وأعوّض في قانون المتوسط، فتبقى معادلة في مجهول واحد.'],
-  steps:[
-   {t:'سمّي المجهول',w:'f(113In) = x\nf(115In) = 1 − x',y:'نظيرين بس ومجموع النسب 1، فمجهول واحد كفاية.'},
-   {t:'قانون المتوسط',w:'x (112.904) + (1 − x)(114.904)\n   = 114.818',y:'كل وزن في نسبته، والمجموع هو المتوسط المعطى.'},
-   {t:'فك القوس',w:'112.904 x + 114.904 − 114.904 x\n   = 114.818\n114.904 − 2x = 114.818',y:'الفرق بين الوزنين 2 بالظبط، فحدود x اتلمّت في 2x.'},
-   {t:'هات x',w:'2x = 0.086   →   x = 0.043',y:'نقلت وقسمت على 2.'},
-   {t:'النسبتين',w:'f(113In) = 0.043\nf(115In) = 0.957',y:'التانية هي 1 − x.'}],
-  ans:'113In : 0.043 (4.3%)\n115In : 0.957 (95.7%)',chk:'المتوسط 114.818 قريب جدًا من وزن النظير التقيل 114.904، فطبيعي هو اللي يبقى الغالب.'}
- ]},
-
-{id:'apf',L:'9-2',ar:'الـ Unit Cell والـ APF',en:'Unit cell & atomic packing factor',
- f:'APF = n × (4/3)π R³ / a³',
- also:['SC : a = 2R , n = 1','BCC : a = 4R/√3 , n = 2','FCC : a = 2√2 R , n = 4'],
- sym:[['n','atoms','عدد الذرات في الخلية'],['R','nm','نص قطر الذرة'],['a','nm','ضلع المكعب'],['APF','—','حجم الذرات جوه الخلية على حجم الخلية']],
- x:['الـ APF بيقول قد إيه من حجم الخلية مليان ذرات فعلًا.',
-    'العلاقة بين a و R بتيجي من الاتجاه اللي الذرات **بتلمس** بعض فيه: الضلع في الـ SC، وقطر المكعب في الـ BCC، وقطر الوش في الـ FCC.',
-    {head:['','SC','BCC','FCC'],rows:[['APF','0.52','0.68','0.74'],['CN','6','8','12']]}],
- ex:[
- {t:'خلية الرصاص (FCC)',src:[['مثال الملزمة · د. إيمان','m']],
-  qa:'الرصاص تركيبه FCC ونص قطر ذرته 0.175 nm. احسب ضلع الـ unit cell وحجمها.',
-  think:['التركيب FCC، فالعلاقة بين الضلع ونص القطر معروفة. والحجم تكعيب الضلع.'],
-  steps:[
-   {t:'الضلع',w:'a = 2√2 R = 2 × 1.414 × 0.175\n  = 0.495 nm',y:'في الـ FCC الذرات بتلمس بعض على قطر الوش. وقطر الوش طوله `a√2` وفيه 4 أنصاف أقطار.'},
-   {t:'الحجم',w:'V = a³ = (0.495)³ = 0.121 nm³',y:'الخلية مكعب.'}],
-  ans:'a = 0.495 nm\nV = 0.121 nm³'},
- {t:'اثبت إن APF للـ FCC = 0.74',src:[['تدريب','']],
-  qa:'استخدم تعريف الـ APF عشان تثبت إن قيمته للـ FCC بتساوي 0.74.',
-  think:['التعريف: حجم الذرات على حجم الخلية. فمحتاج عدد الذرات، وحجم الخلية بدلالة R عشان R تتشطب.'],
-  steps:[
-   {t:'حجم الذرات',w:'n = 4 atoms\nV atoms = 4 × (4/3)π R³ = (16/3)π R³',y:'الـ FCC فيه 4 ذرات: الأركان التمانية بيساووا ذرة، والأوجه الستة بيساووا 3.'},
-   {t:'حجم الخلية بدلالة R',w:'a = 2√2 R\nVc = a³ = (2√2 R)³ = 16√2 R³',y:'بكتب الحجم بدلالة R عشان يتشطب مع البسط.'},
-   {t:'اقسم',w:'APF = (16/3)π R³ / (16√2 R³)\n    = π / (3√2) = 0.74',y:'الـ 16 و R³ اتشطبوا. والناتج رقم ثابت مش بيعتمد على حجم الذرة.'}],
-  ans:'APF (FCC) = π / (3√2) = 0.74'}
- ]}
-]}
-];
-
-/* constants, numbers to memorise and unit conversions used by the formulas above */
-window.LAWS_CONST=[
- {t:'ثوابت',k:'CONSTANTS',rows:[
-  ['ε0 = 8.85×10⁻¹² F/m','المكثفات والعوازل'],
-  ['μ0 = 4π×10⁻⁷ = 1.2566×10⁻⁶ H/m','المغناطيسية'],
-  ['μB = 9.27×10⁻²⁴ A·m²','الـ Bohr magneton'],
-  ['NA = 6.023×10²³ atoms/mol','عدد Avogadro']]},
- {t:'أرقام بتتحفظ',k:'NUMBERS',rows:[
-  ['Si : 0.7 V   ·   Ge : 0.3 V','الـ barrier potential'],
-  ['Vcell ≈ 0.5 V','جهد الخلية الشمسية عند أقصى قدرة'],
-  ['Air : 30 kV/cm','الـ dielectric strength للهوا'],
-  ['Cu : 1/α0 = 234.5','النحاس: 254.5 عند 20 °C و 294.5 عند 60 °C'],
-  ['Fe : 55.85   ·   Ni : 58.71','الأوزان الذرية (g/mol)'],
-  ['valence e⁻ : 1–3 · 4 · 8','conductor · semiconductor · insulator']]},
- {t:'تحويلات الوحدات',k:'UNITS',rows:[
-  ['mm² → m² : × 10⁻⁶','مساحة مقطع السلك'],
-  ['cm² → m² : × 10⁻⁴','مساحة لوح المكثف'],
-  ['MΩ·cm → Ω·m : × 10⁴','resistivity العزل'],
-  ['atoms/cm³ → atoms/m³ : × 10⁶','الـ saturation magnetization'],
-  ['µF = 10⁻⁶ F   ·   pF = 10⁻¹² F','السعة'],
-  ['kV/cm → kV/mm : ÷ 10','الـ dielectric strength']]}
-];
-
-/* ---------- القوانين: the formulas page (data in window.LAWS) ---------- */
-(function(){
-  const LW=window.LAWS||[],ALL=[];
-  LW.forEach(c=>c.laws.forEach(l=>{l.C=c.c;l.no=ALL.length+1;ALL.push(l)}));
-  window.LAWS_N=ALL.length;window.LAWS_EX=ALL.reduce((s,l)=>s+l.ex.length,0);
-  window.LAWS_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 6.5V4.5H6.5l6 7.5-6 7.5h11v-2"/></svg>';
-  const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-  const plain=f=>f.replace(/<[^>]+>/g,'');
-  const eq=t=>`<div class="lw-eq">${esc(t)}</div>`;
-  const para=x=>typeof x==='object'?Blocks.table(x).outerHTML:(x.startsWith('$ ')?eq(x.slice(2)):`<p>${fmt(x)}</p>`);
-  const pills=a=>(a||[]).map(p=>`<span class="pill ${p[1]||''}">${esc(p[0])}</span>`).join('');
-  function exHTML(x,i,n){
-    return `<details class="lw-ex"><summary><span class="k">${n>1?'EXAMPLE '+(i+1):'EXAMPLE'}</span><b>${fmt(x.t)}</b>${CHEV}<span class="src">${pills(x.src)}</span></summary><div class="in">
-      ${x.q?`<div class="lw-q" lang="en">${esc(x.q)}</div>`:`<div class="lw-q ar"><p>${fmt(x.qa)}</p></div>`}
-      <div class="note tip"><span class="ic">✦</span><div><b class="t">بفكّر إزاي قبل ما أكتب</b>${x.think.map(t=>`<p>${fmt(t)}</p>`).join('')}</div></div>
-      <ol class="lw-steps">${x.steps.map((s,k)=>`<li><div class="sh"><span class="sn">${k+1}</span><b class="st">${fmt(s.t)}</b></div>${eq(s.w)}<p class="lw-why"><span class="yk">ليه كده؟</span>${fmt(s.y)}</p></li>`).join('')}</ol>
-      <div class="lw-ans"><span class="k">ANSWER</span><div class="v">${esc(x.ans)}</div></div>
-      ${x.chk?`<p class="lw-chk"><span class="yk">اتأكد من الناتج:</span> ${fmt(x.chk)}</p>`:''}
-    </div></details>`}
-  function lawHTML(l){
-    const long=plain(l.f).length>24;
-    return `<article class="law card" id="law-${l.id}">
-      <header class="law-h"><span class="n">${pad2(l.no)}</span><div class="tt"><span class="en">${esc(l.en)}</span><h3>${fmt(l.ar)}</h3></div><a class="pill lk" href="#l-${l.L}">الدرس ${l.L.replace('-','.')}</a></header>
-      <div class="law-f">${l.fk?`<span class="fk">${esc(l.fk)}</span>`:''}<div class="m ${long?'long':''}">${l.f}</div>${l.also&&l.also.length?`<div class="a">${l.also.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`:''}</div>
-      <div class="law-b">
-        <div class="law-sym">${l.sym.map(r=>`<div><code>${esc(r[0])}</code><i>${esc(r[1])}</i><span>${fmt(r[2])}</span></div>`).join('')}</div>
-        <div class="law-x"><span class="k">الشرح</span>${l.x.map(para).join('')}</div>
-        ${l.trap?`<div class="note trap"><span class="ic">!</span><div><b class="t">${fmt(l.trap[0])}</b>${l.trap[1].map(para).join('')}</div></div>`:''}
-        <div class="law-exs"><span class="k">${l.ex.length>1?'أصعب مثالين':'مثال محلول'}</span>${l.ex.map((x,i)=>exHTML(x,i,l.ex.length)).join('')}</div>
-      </div></article>`}
-  Views.laws=function(){
-    setCrumbs([['الرئيسية','#home'],['القوانين']]);
-    view.innerHTML=pageHead('FORMULAS','القوانين','كل قوانين المادة في صفحة واحدة. كل قانون معاه معنى رموزه وشرحه، وتحته أصعب مسألة أو مسألتين عليه. وكل خطوة في الحل مكتوب تحتها اتعملت ليه واتفكّر فيها إزاي. شابتر 1 و 6 و 7 نظري ومفيهمش قوانين.',pad2(ALL.length))+
-    `<div class="rv-bar"><span class="pill m">${ALL.length} قانون</span><span class="pill">${window.LAWS_EX} مثال محلول</span><span class="tb-sp"></span><button class="btn sm ghost" id="lwAll" aria-pressed="false">افتح كل الأمثلة</button></div>
-    <nav class="subnav" aria-label="الشابترات"><div class="in" id="lwn">${LW.map(c=>`<a href="#laws" data-s="lw-c${c.c}"><b>${pad2(c.c)}</b>${esc(c.ar.split(':')[0])}</a>`).join('')}<a href="#laws" data-s="lw-const"><b>π</b>ثوابت وتحويلات</a></div></nav>
-    <section class="card lw-sheet" id="lw-sheet"><div class="hd"><span class="k">QUICK SHEET</span><h2>الشيت السريع</h2><p>القوانين كلها من غير شرح. دوس على أي قانون عشان تروح لشرحه وأمثلته.</p></div>
-      <div class="g">${LW.map(c=>`<div class="grp"><span class="ch">CH ${pad2(c.c)} · ${esc(c.en)}</span>${c.laws.map(l=>`<a href="#laws" data-s="law-${l.id}"><b class="num">${pad2(l.no)}</b><code>${esc(plain(l.f))}</code><span>${fmt(l.ar)}</span></a>`).join('')}</div>`).join('')}</div></section>
-    <div id="lwb">${LW.map(c=>`<section class="lw-sec" id="lw-c${c.c}"><div class="rv-h"><span class="n">${pad2(c.c)}</span><div><span class="en">${esc(c.en)}</span><h2>${esc(c.ar)}</h2></div></div>${c.laws.map(lawHTML).join('')}</section>`).join('')}
-      <section class="lw-sec" id="lw-const"><div class="rv-h"><span class="n">π</span><div><span class="en">CONSTANTS &amp; UNITS</span><h2>ثوابت وأرقام وتحويلات</h2></div></div>
-        <div class="lw-cg">${(window.LAWS_CONST||[]).map(g=>`<div class="card lw-const"><span class="k">${esc(g.k)}</span><h4>${esc(g.t)}</h4>${g.rows.map(r=>`<div><code>${esc(r[0])}</code><span>${fmt(r[1])}</span></div>`).join('')}</div>`).join('')}</div></section>
-    </div>`;
-    const nav=$('#lwn');
-    const go=id=>{const t=document.getElementById(id);if(!t)return;const top=(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top'))||64)+nav.parentNode.offsetHeight+12;const y=t.getBoundingClientRect().top+scrollY-top;window.scrollTo({top:y,behavior:RM||Math.abs(y-scrollY)>2500?'auto':'smooth'})};
-    $$('a[data-s]',view).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.s)}));
-    const all=$('#lwAll');all.addEventListener('click',()=>{const on=all.getAttribute('aria-pressed')!=='true';$$('.lw-ex',view).forEach(d=>d.open=on);all.setAttribute('aria-pressed',on);all.textContent=on?'اقفل كل الأمثلة':'افتح كل الأمثلة'});
-    let cur='';const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=e.target.id;$$('a',nav).forEach(a=>a.classList.toggle('on',a.dataset.s===cur));const a=$(`a[data-s="${cur}"]`,nav);if(a)nav.scrollTo({left:a.offsetLeft-nav.offsetWidth/2+a.offsetWidth/2,behavior:'auto'})}})},{rootMargin:'-25% 0px -65% 0px'});
-    $$('.lw-sec',view).forEach(s=>io.observe(s));cleanup.push(()=>io.disconnect());
-  };
-})();
+/* ---------- القوانين: the formula sheet page (data in window.LAWSHEET) ---------- */
+Views.laws=function(){
+  setCrumbs([['الرئيسية','#home'],['القوانين']]);
+  view.innerHTML=pageHead(esc(CFG.brand)+' · FORMULAS','القوانين','كل قوانين المنهج بترتيب الشابترات، ومع كل قانون فكرته ومعنى رموزه. الرمز متعرّف أول مرة يظهر بس، ولو معناه اتغيّر هتلاقيه متعرّف تاني. شابتر 1 و 6 نظري ومفيهمش قوانين.',window.LAWS_N)+
+    `<div class="rv-bar"><span class="pill m">${window.LAWS_N} قانون</span><span class="tb-sp"></span><button class="btn sm ghost" id="lqPrint">اطبعه</button></div>
+    <nav class="subnav" aria-label="الشابترات"><div class="in" id="lqn">${lawSheetNav(chOf).map(x=>`<a href="#laws" data-s="${x[0]}"><b>${x[1]}</b>${esc(x[2])}</a>`).join('')}</div></nav>`+lawSheetHTML(chOf);
+  $('#lqPrint').addEventListener('click',()=>window.print());
+  cleanup.push(lawSheetFit(view));
+  const nav=$('#lqn');
+  $$('a',nav).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById(a.dataset.s);if(!t)return;
+    const top=(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top'))||64)+nav.parentNode.offsetHeight+10;
+    const y=t.getBoundingClientRect().top+scrollY-top;window.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches||Math.abs(y-scrollY)>2500?'auto':'smooth'})}));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;$$('a',nav).forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id));const a=$(`a[data-s="${e.target.id}"]`,nav);if(a)nav.scrollTo({left:a.offsetLeft-nav.offsetWidth/2+a.offsetWidth/2,behavior:'auto'})}),{rootMargin:'-25% 0px -65% 0px'});
+  $$('.lqc',view).forEach(s=>io.observe(s));cleanup.push(()=>io.disconnect());
+};
 
 COURSE.chapters.forEach(c=>c.weight=(window.WEIGHTS||{})[c.id]||0);
 route();

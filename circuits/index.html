@@ -41,6 +41,76 @@ pre.nx .tok-com{white-space:pre-wrap}
 .qfig:has(img[src^="data:image/svg"]){padding:8px}
 .viz .ckeq .row{white-space:normal;overflow-wrap:anywhere}
 </style>
+<style id="lawsheet">
+.hub .hcard.lwcard .ic{background:var(--red-soft);color:var(--red)}
+@media (min-width:901px){.hcard.lwcard{grid-column:span 2}.hub .hcard.wide{grid-column:1/-1}}
+@media (max-width:900px){.hcard.lwcard{order:1;grid-column:1/-1}}
+.lqs{--q-ink:var(--ink);--q-ink2:var(--ink-2);--q-ink3:var(--ink-3);--q-line:var(--hair);--q-bg:var(--stage);--q-acc:var(--red);--q-num:var(--f-num);--q-head:var(--f-head)}
+/* ---------- القوانين (formula sheet) ---------- */
+.lqs{--q-m:"STIX Two Text","STIX Two Math","Cambria Math","Times New Roman","Liberation Serif",serif}
+.lqc{margin-top:18px;padding:18px 20px 4px;min-width:0}
+.lqc header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center;padding-bottom:12px}
+.lqc header .n{grid-row:1/3;font-family:var(--q-num);font-weight:600;font-size:46px;line-height:.9;color:var(--q-acc);direction:ltr;min-width:26px;text-align:center}
+.lqc header h2{font-family:var(--q-head);font-size:20px;font-weight:700;line-height:1.35;margin:0;min-width:0;overflow-wrap:anywhere;color:var(--q-ink)}
+.lqc header .en{font-family:var(--q-num);font-size:12.5px;letter-spacing:.08em;color:var(--q-ink3);direction:ltr;text-align:right;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
+.lq{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:14px 0;border-top:1px solid var(--q-line);min-width:0}
+.lq h3{font-family:var(--q-head);font-size:16px;font-weight:700;line-height:1.4;margin:0;color:var(--q-ink)}
+.lq p{font-size:14.5px;line-height:1.65;margin:0;color:var(--q-ink2);max-width:none}
+.lq p b{font-weight:700;color:var(--q-ink)}
+.lqx{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 28px;direction:ltr;background:var(--q-bg);border-radius:14px;padding:10px 12px;min-width:0;color:var(--q-ink)}
+.lqf{font-family:var(--q-m);line-height:1.45;text-align:center;min-width:0;max-width:100%;text-wrap:balance}
+.lqf i,.lqm i{font-style:italic}
+.lqf sub,.lqf sup,.lqm sub,.lqm sup{font-size:.68em;line-height:0}
+.lqb{white-space:nowrap}
+.lqr{display:inline-block;vertical-align:middle;text-align:center;margin:0 .12em;white-space:nowrap}
+.lqr>span{display:block;padding:.06em .28em;line-height:1.28}
+.lqr>span+span{border-top:1.2px solid currentColor}
+.lqq{display:inline-flex;vertical-align:middle;align-items:stretch;white-space:nowrap}
+.lqq>svg{width:.55em;flex:none;overflow:visible}
+.lqq>svg path{fill:none;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.lqq>span{border-top:1.2px solid currentColor;padding:0 .12em;margin-top:.04em}
+.lqm{font-family:var(--q-m);direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.lq p .lqm{color:var(--q-ink);font-size:1.06em;line-height:1.3}
+.lqd{display:flex;flex-wrap:wrap;gap:3px 18px;font-size:13.5px;line-height:1.6;color:var(--q-ink2);min-width:0}
+.lqd>span{white-space:nowrap}
+.lqd .lqm{color:var(--q-acc);font-size:1.16em;line-height:1.2;margin-inline-end:3px}
+.lqk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 28px;padding-bottom:10px}
+.lqk>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--q-line);font-size:13.5px;color:var(--q-ink2);min-width:0}
+.lqk .lqm{color:var(--q-ink);font-size:16px;white-space:normal}
+@media (min-width:760px){
+  .lqc{padding:20px 26px 6px}
+  .lq{grid-template-columns:minmax(0,1.12fr) minmax(0,1.2fr) minmax(0,.8fr);grid-template-rows:auto 1fr;gap:2px 22px;align-items:start}
+  .lq h3{grid-area:1/1}.lq p{grid-area:2/1}
+  .lqx{grid-area:1/2/3/3;align-self:center}
+  .lqd{grid-area:1/3/3/4;align-self:center}.lqd>span{white-space:normal}
+}
+@media screen{.lqf{font-size:var(--fs,19px)}.lqf.one{white-space:nowrap}}
+@page lawsheet{size:A4;margin:9mm 9mm 8mm}
+@media print{
+  body:has(.lqs){page:lawsheet}
+  .lqs{--q-ink:#111;--q-ink2:#222;--q-ink3:#666;--q-line:#cfc9be;--q-bg:none;--q-acc:#b3261b;columns:2;column-gap:7mm;column-rule:.2mm solid #cfc9be}
+  .lqc{margin:0 0 1.6mm;padding:0;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;overflow:visible;box-decoration-break:clone}
+  .lqc header{display:flex;align-items:baseline;gap:2mm;padding:0 0 .5mm;border-bottom:.45mm solid var(--q-ink);break-after:avoid;break-inside:avoid}
+  .lqc header .n{font-size:14pt;line-height:1;min-width:0}
+  .lqc header h2{font-size:11pt;line-height:1.3}
+  .lqc header .en{display:none}
+  .lq{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 3mm;padding:.7mm 0 .8mm;break-inside:avoid}
+  .lq:first-of-type{border-top:0}
+  .lq h3{font-size:10pt;line-height:1.3;flex:0 1 auto}
+  .lqx{flex:1 1 auto;justify-content:flex-end;padding:0;gap:0 4.5mm;border-radius:0;background:none}
+  [dir=rtl] .lqx{justify-content:flex-start}
+  .lqf{font-size:11.5pt;line-height:1.2;text-align:left}
+  .lqr>span{line-height:1.1;padding:0 .25em}
+  .lq::after{content:"";order:1;flex:1 0 100%;height:0}
+  .lq p{order:2;font-size:10pt;line-height:1.32;flex:0 1 auto}
+  .lqd{order:2;font-size:10pt;line-height:1.3;gap:0 3.2mm;flex:0 1 auto;margin-inline-end:auto}
+  .lqd .lqm{font-size:1.08em}
+  .lqk{display:flex;flex-wrap:wrap;gap:0 5mm;padding:0}
+  .lqk>div{padding:.3mm 0;font-size:10pt;border-top:0;gap:1.5mm}
+  .lqk .lqm{font-size:11pt}
+}
+@media print{.page-h{display:block;padding:0 0 1mm!important;margin:0 0 1.5mm!important;border-width:.5mm!important}.page-h p,.page-h .bignum{display:none!important}.page-h h1{font-size:15pt!important;line-height:1.2;margin:0;color:#111!important}.page-h .k{float:left;font-size:10pt}.wrap,.main{padding:0!important;margin:0!important;max-width:none!important}body::before,body::after{display:none!important}}
+</style>
 </head>
 <body>
 <title>CIRCUITS</title>
@@ -746,6 +816,158 @@ bdi.rtl,.nx bdi{direction:rtl;unicode-bidi:isolate}
 </aside>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+window.LAWSHEET=[
+{c:2,laws:[
+['قانون Coulomb',['F = {k Q_1 Q_2|d^2}'],'قوة بين شحنتين. لو المسافة اتضاعفت القوة بتبقى **الربع**.',{'F':'القوة','k':'ثابت','Q_1, Q_2':'الشحنتين','d':'المسافة'}],
+['الجهد',['V = {W|Q}'],'الطاقة اللي بتاخدها كل شحنة.',{'V':'الجهد','W':'الطاقة','Q':'الشحنة'}],
+['التيار',['I = {Q|t}','i = {dq|dt}'],'الشحنة في الثانية. ولو q معادلة في t لازم **تفاضل**.',{'I':'التيار','t':'الزمن','i, q':'قيم لحظية'}],
+]},
+{c:3,laws:[
+['مقاومة السلك',['R = {ρ ℓ|A}','A = {π d^2|4}'],'ضعف القطر بيخلي المقاومة **الربع** مش النص.',{'R':'المقاومة','ρ':'الـ resistivity','ℓ':'الطول','A':'مساحة المقطع','d':'القطر'}],
+['المقاومة مع الحرارة',['R_2 = R_1[1 + α_1(T_2 − T_1)]'],'الـ α موجبة في المعادن وسالبة في أشباه الموصلات.',{'R_1, T_1':'عند البداية','R_2, T_2':'عند النهاية','α_1':'معامل الحرارة'}],
+['الـ conductance',['G = {1|R}'],'عكس المقاومة، بالـ siemens.',{'G':'الـ conductance'}],
+]},
+{c:4,laws:[
+['قانون أوم',['V = I R'],'التيار بيدخل المقاومة من الطرف الموجب.',{}],
+['القدرة',['P = V I = I^2 R = {V^2|R}'],'لو أكبر من الـ rating المقاومة بتتحرق وتبقى **open**.',{'P':'القدرة'}],
+['الطاقة',['W = P t'],'بالـ kW والساعة تطلع **kWh**، واضربها في السعر.',{}],
+['الكفاءة',['η = {P_{out}|P_{in}}','η_T = η_1 η_2','P_{in} = {hp × 746|η}'],'الـ hp دايمًا **خارجة** من الموتور. وجهازين ورا بعض: اضرب الكفاءتين.',{'η':'الكفاءة','P_{out}':'قدرة خارجة','P_{in}':'قدرة داخلة','η_T':'كفاءة كلية','hp':'حصان'}],
+]},
+{c:5,laws:[
+['مقاومات series',['R_T = R_1 + R_2 + … + R_n'],'نفس التيار بيعدي في الكل.',{'R_T':'المقاومة الكلية'}],
+['KVL',['ΣV = 0','E = V_1 + V_2 + … + V_n'],'مجموع الجهود في أي loop = صفر.',{'E':'جهد المصدر'}],
+['مقسّم الجهد VDR',['V_x = E {R_x|R_T}'],'جهد مقاومة في series من غير ما تحسب التيار.',{'R_x, V_x':'المقاومة المطلوبة'}],
+['فرق الجهد',['V_{ab} = V_a − V_b','V_{ba} = −V_{ab}'],'موجب لو a جهدها أعلى من b.',{'V_a, V_b':'جهد النقطتين'}],
+['المقاومة الداخلية',['I = {E|r + R_L}','V_L = E − I r'],'كل ما r تكبر جهد الحمل بيقل.',{'r':'مقاومة داخلية','R_L':'مقاومة الحمل','V_L':'جهد الحمل'}],
+]},
+{c:6,laws:[
+['KCL',['ΣI_{in} = ΣI_{out}'],'عند أي node: الداخل = الخارج.',{'I_{in}, I_{out}':'داخل وخارج'}],
+['مقاومات parallel',['{1|R_T} = {1|R_1} + {1|R_2} + …','R_T = {R_1 R_2|R_1 + R_2}','R_T = {R|N}'],'نفس الجهد. التانية لمقاومتين، والتالتة لو كلهم متساويين.',{'N':'عدد المقاومات'}],
+['مقسّم التيار CDR',['I_1 = I_T {R_2|R_1 + R_2}','I_x = I_T {R_T|R_x}'],'لفرعين: تيار الفرع بيتضرب في المقاومة **التانية**.',{'I_T':'التيار الكلي','I_x':'تيار الفرع'}],
+]},
+{c:7,laws:[
+['Wheatstone bridge',['R_1 R_4 = R_2 R_3','R_X = R_V {R_2|R_4}'],'شرط الاتزان: `V_{ab} = 0` ومفيش تيار بين a و b.',{'R_X':'المقاومة المجهولة','R_V':'المقاومة المتغيرة'}],
+['Δ → Y',['R_1 = {R_b R_c|R_a + R_b + R_c}'],'الضلعين اللي **لامسين** النقطة ÷ مجموع التلاتة.',{'R_a, R_b, R_c':'أضلاع Δ','R_1, R_2, R_3':'أرجل Y'}],
+['Y → Δ',['R_a = {R_1 R_2 + R_2 R_3 + R_3 R_1|R_1}'],'مجموع حواصل الضرب ÷ الرجل اللي **قصاد** الضلع.',{}],
+['لو التلاتة متساويين',['R_Y = {R_Δ|3}'],'والعكس: `R_Δ = 3 R_Y`.',{'R_Y, R_Δ':'مقاومة الشكل'}],
+]},
+{c:8,laws:[
+['Source conversion',['E = I R_s','I = {E|R_s}'],'جهد series مع `R_s` = تيار parallel مع نفس الـ `R_s`.',{'R_s':'مقاومة المصدر'}],
+['Mesh',['R_{11} I_1 − R_{12} I_2 − R_{13} I_3 = E_1'],'معادلة لكل شباك، وكل التيارات clockwise.',{'R_{11}':'مجموع الـ loop','R_{12}, R_{13}':'المقاومة المشتركة','I_1, I_2, I_3':'تيارات الشبابيك','E_1':'مصادر الـ loop'}],
+['Nodal',['G_{11} V_1 − G_{12} V_2 = ΣI_{in}'],'معادلة لكل node غير الـ reference. و `G = 1/R`.',{'G_{11}':'مجموع الـ node','G_{12}':'المشتركة','V_1, V_2':'جهود النقط'}],
+['Superposition',['I = I′ + I″'],'شغّل مصدر واحد كل مرة: الجهد short والتيار open. **ممنوع على القدرة**.',{'I′, I″':'تيار المصدر'}],
+['Thévenin',['E_{Th} = V_{ab} (open)','I_L = {E_{Th}|R_{Th} + R_L}'],'شيل الحمل، و `R_{Th}` هي مقاومة ab والمصادر متصفّرة.',{'E_{Th}':'جهد Thévenin','R_{Th}':'مقاومته','I_L':'تيار الحمل'}],
+['Norton',['R_N = R_{Th}','I_N = {E_{Th}|R_{Th}}'],'الـ `I_N` هو تيار الـ short بين a و b.',{'R_N':'مقاومة Norton','I_N':'تيار Norton'}],
+['أقصى نقل للقدرة',['R_L = R_{Th}','P_{max} = {E_{Th}^2|4R_{Th}}'],'وساعتها جهد الحمل = نص `E_{Th}`.',{'P_{max}':'أقصى قدرة'}],
+]},
+{c:9,laws:[
+['السعة والطاقة',['C = {Q|V}','W = ½ C V^2'],'المكثف بيخزن شحنة في مجال كهربي.',{'C':'السعة'}],
+['سعة اللوحين',['C = {ε_0 ε_r A|d}'],'حوّل `"cm^2"` بالقسمة على `10^4` و `"mm"` على `10^3`.',{'ε_0':'ثابت الفراغ','ε_r':'ثابت العازل','A':'مساحة اللوح','d':'مسافة اللوحين'}],
+['مكثفات series',['{1|C_T} = {1|C_1} + {1|C_2} + …','V_x = {C_T|C_x} V_T'],'الشحنة واحدة، والمكثف الأصغر عليه جهد **أكبر**.',{'C_T':'السعة الكلية','C_x, V_x':'المكثف المطلوب','V_T':'الجهد الكلي'}],
+['مكثفات parallel',['C_T = C_1 + C_2 + …','Q_x = C_x V'],'الجهد واحد، والشحنات بتتجمع.',{'Q_x':'شحنة المكثف'}],
+['تيار المكثف',['i_C = C {dv|dt}'],'جهد ثابت = تيار صفر، فالمكثف في الـ DC **open**.',{'i_C':'تيار المكثف','v':'الجهد اللحظي'}],
+['شحن RC',['v_C = E(1 − e^{−t/τ})','i = {E|R} e^{−t/τ}','τ = R C'],'بعد τ واحدة بيوصل `63%`، وبعد `5τ` خلص.',{'v_C':'جهد المكثف','τ':'ثابت الزمن'}],
+['تفريغ RC',['v_C = V_0 e^{−t/τ}'],'بعد τ واحدة بيفضل `37%`. والتيار بيعكس اتجاهه.',{'V_0':'جهد البداية'}],
+]},
+{c:10,laws:[
+['كثافة الفيض',['B = {Φ|A}'],'بالـ tesla. حوّل المساحة لـ m² الأول.',{'B':'كثافة الفيض','Φ':'الفيض','A':'مساحة القلب'}],
+['الـ permeability',['μ = μ_r μ_0'],'قد إيه المادة بتسهّل مرور الفيض.',{'μ':'permeability','μ_r':'النسبية','μ_0':'بتاعة الهوا'}],
+['الـ reluctance',['ℛ = {ℓ|μ A}'],'زي المقاومة بالظبط، بس للفيض.',{'ℛ':'الـ reluctance'}],
+['أوم المغناطيسي',['F = N I','Φ = {F|ℛ}'],'الملف هو البطارية، والفيض هو التيار.',{'F':'الـ mmf','N':'عدد اللفات'}],
+['شدة المجال',['H = {N I|ℓ}','B = μ H'],'للهوا احسبها `H = B/μ_0`، وللحديد هاتها من **المنحنى**.',{'H':'شدة المجال'}],
+['قانون Ampère',['N I = ΣH ℓ'],'ترتيب الحل: B لكل جزء، ثم H، ثم `H ℓ`، واجمع.',{}],
+['فروع القلب',['Φ_1 = Φ_2 + Φ_3'],'زي KCL. والفرعين الـ parallel عليهم نفس الـ `H ℓ`.',{'Φ_1, Φ_2, Φ_3':'فيض الفروع'}],
+['Faraday و Lenz',['e = −N {dΦ|dt}','e = N {ΔΦ|Δt}'],'الجهد من **تغيّر** الفيض بس، والسالب يعني بيعارضه.',{'e':'الجهد المستحث'}],
+['سلك بيتحرك في مجال',['e = B ℓ v'],'لازم الحركة عمودي على المجال، والموازي = صفر.',{'v':'سرعة السلك'}],
+]},
+{c:11,laws:[
+['حساب الـ L',['L = {N^2 μ A|ℓ}'],'ضعف اللفات بيخلي L **4 أضعاف**.',{'L':'الـ inductance'}],
+['جهد الملف',['v_L = L {di|dt}'],'تيار ثابت = جهد صفر، فالملف في الـ DC **short**.',{'v_L':'جهد الملف'}],
+['طاقة الملف',['W = ½ L I^2'],'بتتناسب مع **مربع** التيار.',{}],
+['توصيل الملفات',['L_T = L_1 + L_2 + …','{1|L_T} = {1|L_1} + {1|L_2} + …'],'series وبعدين parallel، زي المقاومات بالظبط.',{'L_T':'inductance الكل'}],
+['تخزين RL',['i_L = {E|R}(1 − e^{−t/τ})','v_L = E e^{−t/τ}','τ = {L|R}'],'التيار بيبني بالتدريج، ومابيقفزش أبدًا.',{'i_L':'تيار الملف'}],
+['تفريغ RL',['i_L = I_0 e^{−t/τ}','v_L = −I_0 R e^{−t/τ}'],'الـ R هنا وفي τ هي اللي الملف شايفها **دلوقتي**.',{'I_0':'تيار البداية'}],
+['أي transient',['i = I_f + (I_i − I_f) e^{−t/τ}'],'قانون واحد يغطي التخزين والتفريغ.',{'I_i':'التيار الابتدائي','I_f':'التيار النهائي'}],
+]},
+{c:12,laws:[
+['معادلة الموجة',['v = V_m sin(ω t + θ)','rad = {π|180} × deg'],'صاحبة الـ θ الأكبر **leads**. وحوّل الـ `ω t` لدرجات قبل ما تجمع θ.',{'v':'الجهد اللحظي','V_m':'أقصى قيمة','ω':'سرعة زاوية','θ':'زاوية الطور'}],
+['التردد والـ period',['T = {1|f}','ω = 2π f'],'في مصر `50 "Hz"`، يعني `T = 20 "ms"` و `ω = 314`.',{'T':'زمن الدورة','f':'التردد'}],
+['قيم الـ sine',['V_{pp} = 2V_m','V_{rms} = {V_m|√{2}}','V_{avg} = {2V_m|π}'],'الـ avg دي لنص دورة، والدورة الكاملة = صفر.',{'V_{pp}':'peak-to-peak','V_{rms}':'القيمة الفعالة','V_{avg}':'المتوسط'}],
+['تحويل cos والسالب',['cos x = sin(x + 90°)','−sin x = sin(x ± 180°)','−cos x = sin(x − 90°)'],'وحّد الموجتين sin موجبة قبل ما تقارن.',{}],
+['زاوية لزمن',['Δt = {θ|360°} T'],'الدورة الكاملة `360°` بتاخد T.',{'Δt':'فرق الزمن'}],
+['متوسط و rms أي موجة',['V_{avg} = {Σ areas|T}','V_{rms} = √{{area of v^2|T}}'],'دورة واحدة بس. في الـ avg السالب بيتطرح، وفي الـ rms بيتربّع موجب.',{}],
+['rms لـ DC + sine',['V_{rms} = √{V_{dc}^2 + V_m^2/2}'],'والمتوسط بتاعها = `V_{dc}` بس.',{'V_{dc}':'الجزء الثابت'}],
+]},
+{c:13,laws:[
+['Rectangular لـ polar',['|C| = √{a^2 + b^2}','θ = tan^{−1}{b|a}'],'لو a سالبة زوّد `180°` على زاوية الحاسبة.',{'|C|':'طول السهم','a, b':'حقيقي وتخيلي'}],
+['Polar لـ rectangular',['a = |C| cos θ','b = |C| sin θ'],'الجمع والطرح لازم `a + jb`.',{}],
+['الضرب والقسمة',['A∠α × B∠β = AB∠(α + β)','{A∠α|B∠β} = {A|B}∠(α − β)'],'الأطوال بتتضرب أو تتقسم، والزوايا بتتجمع أو تتطرح.',{}],
+['خواص j',['j^2 = −1','{1|j} = −j'],'الضرب في j بيلف السهم `90°`.',{'j':'الوحدة التخيلية'}],
+['الـ phasor',['V = {V_m|√{2}} ∠θ'],'الطول rms والزاوية زي ما هي. ولنفس التردد بس.',{}],
+['الـ reactance',['X_L = ω L','X_C = {1|ω C}'],'تيار الملف متأخر `90°`، وتيار المكثف سابق `90°`.',{'X_L':'بتاعة الملف','X_C':'بتاعة المكثف'}],
+['الـ impedance',['Z = {V|I} = |Z|∠θ','Z_L = jX_L','Z_C = −jX_C'],'زاوية θ الموجبة inductive، والسالبة capacitive.',{'Z':'الـ impedance'}],
+['Power factor',['PF = cos θ = {R|¦Z¦}'],'lagging للملف و leading للمكثف.',{'PF':'power factor'}],
+]},
+{c:14,laws:[
+['P و Q',['P = V I cos θ','Q = V I sin θ'],'الـ P شغل حقيقي، والـ Q رايحة جاية مع L و C.',{'Q':'reactive power'}],
+['قدرة كل عنصر',['P = I^2 R','Q_L = I^2 X_L = {V^2|X_L}','Q_C = I^2 X_C = {V^2|X_C}'],'المقاومة P بس، والملف والمكثف Q بس.',{'Q_L, Q_C':'ملف ومكثف'}],
+['مثلث القدرة',['S = V I = √{P^2 + Q^2}','PF = {P|S}','I = {P|V × PF}'],'فيثاغورس مش جمع. وكل ما الـ PF يقل التيار بيزيد لنفس P.',{'S':'apparent power'}],
+['S كرقم مركب',['S = V I^* = P + jQ'],'اعكس إشارة زاوية التيار قبل ما تضرب.',{'I^*':'الـ conjugate'}],
+['أحمال كتير',['P_T = ΣP','Q_T = ΣQ_L − ΣQ_C','S_T = √{P_T^2 + Q_T^2}'],'**ممنوع** تجمع الـ S بتاعة الأحمال.',{'P_T, Q_T, S_T':'الإجمالي'}],
+['تحسين الـ PF',['Q_c = P(tan θ_1 − tan θ_2)','C = {Q_c|ω V^2}'],'مكثف **parallel**: الـ P ثابتة، والـ Q والـ S والتيار بيقلوا.',{'Q_c':'Q المكثف','θ_1, θ_2':'قبل وبعد'}],
+]},
+{c:15,laws:[
+['الـ impedance الكلية',['Series: Z_T = ΣR + j(X_L − X_C)','Parallel: Z_T = {Z_1 Z_2|Z_1 + Z_2}'],'زي المقاومات بس الجمع والضرب **مركب**. وبعدها `I = E/Z_T`.',{'Z_T':'الـ impedance الكلية','Z_1, Z_2':'الفرعين'}],
+['VDR و CDR في الـ AC',['V_x = E {Z_x|Z_T}','I_1 = I_T {Z_2|Z_1 + Z_2}'],'نفس قوانين الـ DC. وجهد L أو C ممكن يطلع **أكبر** من المصدر.',{'Z_x':'العنصر المطلوب'}],
+['Admittance',['Y = {1|Z} = G ± jB','B_L = {1|X_L}','B_C = {1|X_C}'],'بتتجمع في الـ parallel: `Y_T = Y_1 + Y_2`. الملف `−j` والمكثف `+j`.',{'Y':'الـ admittance','B':'الـ susceptance'}],
+]},
+{k:'Prefixes وثوابت',e:'UNITS & CONSTANTS',list:[
+['"T = 10^{12} · G = 10^9"','tera, giga'],['"M = 10^6 · k = 10^3"','mega, kilo'],['"m = 10^{−3} · µ = 10^{−6}"','milli, micro'],['"n = 10^{−9} · p = 10^{−12}"','nano, pico'],
+['"1 C = 6.24 × 10^{18}"','إلكترون'],['"1 hp = 746 W"','القدرة'],['ε_0 = 8.85 × 10^{−12} "F/m"','للمكثفات'],['μ_0 = 4π × 10^{−7} "Wb/A·m"','للمغناطيسية'],
+]},
+];
+/* ===================== القوانين: every formula of the course on one short sheet =====================
+   window.LAWSHEET = [{c:chapterId, laws:[[name, [formulas], idea, {symbol:meaning}]]}, …, {k,e,list:[[formula,label]]}]
+   Formula markup: x_1 x_{ab} subscript · x^2 x^{ab} superscript · {a|b} fraction · "…" upright text · √{…} root (¦ prints a bar inside {})
+   A symbol is defined once, where it first appears; it is defined again only when its meaning changes. */
+(function(){
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const ROOT='<svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.5 12 3 10.4 6 19 9.8.8"/></svg>';
+  let up=false; /* "…" keeps units and chemical names upright */
+  const run=s=>{const e=esc(s.replace(/¦/g,'|'));return up?e:e.replace(/(^|[^A-Za-z&])([A-Za-zα-ωμ]|d[a-zRΦ]|j[A-Z]|AB)(?![A-Za-z;])/g,'$1<i>$2</i>')};
+  function parse(s,p,stop){
+    let out='',buf='';const flush=()=>{out+=run(buf);buf=''};
+    const arg=()=>{if(s[p]==='{'){const r=parse(s,p+1,'}');p=r.p+1;return r.h}const c=s[p++];return run(c)};
+    while(p<s.length&&!stop.includes(s[p])){
+      const c=s[p];
+      if(c==='"'){flush();up=!up;p++}
+      else if(c==='_'||c==='^'){p++;const prev=buf;buf='';out+=run(prev);const t=c==='_'?'sub':'sup';out+=`<${t}>${arg()}</${t}>`}
+      else if(c==='√'){p++;flush();out+=`<span class="lqq">${ROOT}<span>${arg()}</span></span>`}
+      else if(c==='{'){flush();const n=parse(s,p+1,'|');const d=parse(s,n.p+1,'}');p=d.p+1;out+=`<span class="lqr"><span>${n.h}</span><span>${d.h}</span></span>`}
+      else{buf+=c;p++}
+    }
+    flush();return{h:out,p};
+  }
+  const M=s=>parse(s,0,'').h.replace(/\((<i>.<\/i>\/<i>.<\/i>,[^()]*)\)/g,'<span class="lqb">($1)</span>').replace(/\((<i>.<\/i> [−+] <i>.<\/i>)\)/g,'<span class="lqb">($1)</span>');
+  const say=s=>s.split(/(`[^`]+`[.،:]?)/).map(x=>x[0]==='`'?`<span class="lqb"><span class="lqm">${M(x.slice(1,x.lastIndexOf('`')))}</span>${x.slice(x.lastIndexOf('`')+1)}</span>`:esc(x).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')).join('');
+  const D=window.LAWSHEET;
+  window.LAWS_N=D.reduce((s,g)=>s+(g.laws?g.laws.length:0),0);
+  window.LAWS_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 6.5V4.5H6.5l6 7.5-6 7.5h11v-2"/></svg>';
+  const law=l=>`<div class="lq"><h3>${say(l[0])}</h3><div class="lqx">${l[1].map(f=>`<span class="lqf">${M(f)}</span>`).join('')}</div><p>${say(l[2])}</p>${Object.keys(l[3]).length?`<div class="lqd">${Object.entries(l[3]).map(([k,v])=>`<span><span class="lqm">${M(k)}</span> ${esc(v)}</span>`).join('')}</div>`:''}</div>`;
+  /* chap(id) -> {ar,en} */
+  window.lawSheetHTML=chap=>`<div class="lqs">${D.map(g=>g.laws?
+    `<section class="card lqc" id="lq-${g.c}"><header><span class="n">${g.c}</span><h2>${esc(chap(g.c).ar)}</h2><span class="en">${esc(chap(g.c).en)}</span></header>${g.laws.map(law).join('')}</section>`:
+    `<section class="card lqc" id="lq-k"><header><span class="n">π</span><h2>${esc(g.k)}</h2><span class="en">${esc(g.e)}</span></header><div class="lqk">${g.list.map(r=>`<div><span class="lqm">${M(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div></section>`).join('')}</div>`;
+  /* keep each formula on one line: shrink a wide one a little, and let it wrap only when it still doesn't fit */
+  window.lawSheetFit=root=>{const F=[...root.querySelectorAll('.lqf')];
+    const fit=()=>{F.forEach(f=>{f.style.removeProperty('--fs');f.classList.add('one')});
+      const R=F.map(f=>{const s=getComputedStyle(f.parentNode);return (f.parentNode.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight))/f.scrollWidth});
+      F.forEach((f,i)=>{if(R[i]>=1)return;const z=Math.floor(19*R[i]*10)/10-.2;if(z>=14.5)f.style.setProperty('--fs',z+'px');else{f.classList.remove('one');f.style.setProperty('--fs','17px')}})};
+    fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);return()=>removeEventListener('resize',fit)};
+  window.lawSheetNav=chap=>D.map(g=>g.laws?[`lq-${g.c}`,g.c,chap(g.c).ar]:['lq-k','π',g.k]);
+})();
+</script>
 <script>
 window.COURSE=window.COURSE||{chapters:[]};
 window.CFG={
@@ -3408,7 +3630,7 @@ function renderDrawer(){
     mistakeList(B,'open',true);
   }else{
     const h=(location.hash||'#home').slice(1);
-    let s=`<div class="nav-tree"><a href="#home" class="${h==='home'?'on':''}"><span class="n">${ICON.compass.replace('<svg','<svg width="18" height="18"')}</span>الرئيسية</a><a href="#how" class="${h==='how'?'on':''}"><span class="n">?</span>إزاي هنشتغل</a><a href="#review" class="${h==='review'?'on':''}"><span class="n">${ICON.moon.replace('<svg','<svg width="17" height="17"')}</span>مراجعة ليلة الامتحان</a>`;
+    let s=`<div class="nav-tree"><a href="#home" class="${h==='home'?'on':''}"><span class="n">${ICON.compass.replace('<svg','<svg width="18" height="18"')}</span>الرئيسية</a><a href="#how" class="${h==='how'?'on':''}"><span class="n">?</span>إزاي هنشتغل</a><a href="#review" class="${h==='review'?'on':''}"><span class="n">${ICON.moon.replace('<svg','<svg width="17" height="17"')}</span>مراجعة ليلة الامتحان</a><a href="#laws" class="${h==='laws'?'on':''}"><span class="n">${window.LAWS_ICON.replace('<svg','<svg width="17" height="17"')}</span>القوانين</a>`;
     [1,2].forEach(part=>{
       s+=`<h5>PART 0${part} · ${part===1?'لحد الميد':'لحد الفاينل'}</h5>`;
       COURSE.chapters.filter(c=>c.part===part).forEach(c=>{const p=chapterProgress(c);const on=h==='ch-'+c.id||h==='full-'+c.id||h.startsWith('l-'+c.id+'-')||h==='quiz-'+c.id;
@@ -3444,6 +3666,7 @@ function route(){
   else if(h==='how')Views.how();
   else if(h==='review')Views.review();
   else if(h==='review-run')Views.rrun();
+  else if(h==='laws')Views.laws();
   else if(h==='learn')Views.learn();
   else if(h==='mids')Views.exams(1);
   else if(h==='finals')Views.exams(2);
@@ -3501,10 +3724,11 @@ Views.home=function(){
       <div class="chap-strip" style="position:relative;z-index:6">${strip}</div></a>
     <a class="hcard card" href="#how"><span class="no">02 · START</span><span class="ic">${ICON.compass}</span><h3>إزاي هنشتغل</h3><p>الطريقة في دقيقة: الشرح، والأسئلة، ودفتر الغلط، والامتحانات.</p><div class="meta"><span class="pill">اقراها الأول</span></div></a>
     <a class="hcard card rvcard" href="#review"><span class="no">03 · LAST NIGHT</span><span class="ic">${ICON.moon}</span><h3>مراجعة ليلة الامتحان</h3><p>المنهج كله في صفحة واحدة: أهم النقط، وشيت الأوامر، والفخاخ، وأكتر الأسئلة اللي اتكررت.</p><div class="meta"><span class="pill m">${COURSE.chapters.length} شابترات</span>${rvSeen()?`<span class="pill ok">راجعت ${rvSeen()} من ${COURSE.chapters.length}</span>`:'<span class="pill">ملخص + اختبار سريع</span>'}</div></a>
-    <a class="hcard card" href="#mids"><span class="no">04 · MIDTERM</span><span class="ic">${ICON.timer}</span><h3>امتحانات الميد التجريبية</h3><p>من أسئلة الميد اللي فاتت بصيغتها، على الشابترات من 1 لـ 6.</p><div class="meta">${exPills(midE)}</div></a>
-    <a class="hcard card" href="#finals"><span class="no">05 · FINAL</span><span class="ic">${ICON.trophy}</span><h3>امتحانات الفاينل التجريبية</h3><p>المادة كلها، ومعاها True/False وأسئلة كتابة كود.</p><div class="meta">${exPills(finE)}</div></a>
-    <a class="hcard card papers" href="#papers"><span class="no">06 · ARCHIVE</span><span class="ic">${ICON.paper}</span><h3>الامتحانات الأصلية</h3><p>كل ورقة زي ما هي وبنفس الترقيم، وتجاوب وتشوف الشرح على طول.</p><div class="meta"><span class="pill m">${PAPERS.length} ورق</span><span class="pill">${CFG.papersRange}</span></div></a>
-    <a class="hcard card wide ${open?'alert':''}" href="#mistakes"><span class="big-count">${open}</span><div class="wt"><span class="no">07 · MISTAKES</span><h3>أسئلتي الغلط</h3><p>${open?`مستنيين تحلهم تاني${topCh.length?'، وأكتر شابتر فيه غلط: '+chOf(+topCh[0][0]).ar:''}. تقدر تفتحهم كمان من زرار ☰ في أي صفحة.`:'كل سؤال تغلط فيه في أي حتة بيتسجل هنا لحد ما تحله صح. وتقدر تفتحه من زرار ☰ في أي صفحة.'}</p><div class="meta">${topCh.map(([c,k])=>`<span class="pill r">شابتر ${c} · ${k}</span>`).join('')||'<span class="pill">فاضي لحد دلوقتي</span>'}</div></div><span class="ic">${ICON.x}</span></a>
+    <a class="hcard card lwcard" href="#laws"><span class="no">04 · FORMULAS</span><span class="ic">${window.LAWS_ICON}</span><h3>القوانين</h3><p>كل قوانين المنهج في شيت واحد مختصر: كل قانون بفكرته ومعنى رموزه. راجعه قبل ما تبدأ تحل.</p><div class="meta"><span class="pill m">${window.LAWS_N} قانون</span><span class="pill">مراجعة قبل الحل</span></div></a>
+    <a class="hcard card" href="#mids"><span class="no">05 · MIDTERM</span><span class="ic">${ICON.timer}</span><h3>امتحانات الميد التجريبية</h3><p>من أسئلة الميد اللي فاتت بصيغتها، على الشابترات من 1 لـ 6.</p><div class="meta">${exPills(midE)}</div></a>
+    <a class="hcard card" href="#finals"><span class="no">06 · FINAL</span><span class="ic">${ICON.trophy}</span><h3>امتحانات الفاينل التجريبية</h3><p>المادة كلها، ومعاها True/False وأسئلة كتابة كود.</p><div class="meta">${exPills(finE)}</div></a>
+    <a class="hcard card papers" href="#papers"><span class="no">07 · ARCHIVE</span><span class="ic">${ICON.paper}</span><h3>الامتحانات الأصلية</h3><p>كل ورقة زي ما هي وبنفس الترقيم، وتجاوب وتشوف الشرح على طول.</p><div class="meta"><span class="pill m">${PAPERS.length} ورق</span><span class="pill">${CFG.papersRange}</span></div></a>
+    <a class="hcard card wide ${open?'alert':''}" href="#mistakes"><span class="big-count">${open}</span><div class="wt"><span class="no">08 · MISTAKES</span><h3>أسئلتي الغلط</h3><p>${open?`مستنيين تحلهم تاني${topCh.length?'، وأكتر شابتر فيه غلط: '+chOf(+topCh[0][0]).ar:''}. تقدر تفتحهم كمان من زرار ☰ في أي صفحة.`:'كل سؤال تغلط فيه في أي حتة بيتسجل هنا لحد ما تحله صح. وتقدر تفتحه من زرار ☰ في أي صفحة.'}</p><div class="meta">${topCh.map(([c,k])=>`<span class="pill r">شابتر ${c} · ${k}</span>`).join('')||'<span class="pill">فاضي لحد دلوقتي</span>'}</div></div><span class="ic">${ICON.x}</span></a>
   </div>`;
   grow('.part-bars .tr i, .chap-strip i');
   (window.HERO||heroFx)($('#herofx'));
@@ -4683,6 +4907,22 @@ Blocks.solve=o=>{const fig=o.fig&&window.FIGS&&FIGS[o.fig]?`<figure class="qfig"
 /* written problems with a step-by-step model solution: w.steps = [[paras...], ...], w.final = code text */
 (function(){const _rwS=renderWritten;renderWritten=function(w,num){const b=_rwS(w,num);if(!w.steps)return b;const sol=b.querySelector('.sol');if(!sol)return b;
   sol.innerHTML=(w.how?`<div class="sv-how">${paras(w.how)}</div>`:'')+`<ol class="wsteps">${w.steps.map((st,i)=>`<li><span class="sn">${i+1}</span><div class="sv-s">${paras(st)}</div></li>`).join('')}</ol>`+(w.final?codeBlock({src:w.final,title:'FINAL ANSWERS'}).outerHTML:'');return b}})();
+
+/* ---------- القوانين: the formula sheet page (data in window.LAWSHEET) ---------- */
+Views.laws=function(){
+  setCrumbs([['الرئيسية','#home'],['القوانين']]);
+  view.innerHTML=pageHead(esc(CFG.brand)+' · FORMULAS','القوانين','كل قوانين المنهج بترتيب الشابترات، ومع كل قانون فكرته ومعنى رموزه. الرمز متعرّف أول مرة يظهر بس، ولو معناه اتغيّر هتلاقيه متعرّف تاني. وشابتر 1 (الـ prefixes) في الجدول اللي في الآخر.',window.LAWS_N)+
+    `<div class="rv-bar"><span class="pill m">${window.LAWS_N} قانون</span><span class="tb-sp"></span><button class="btn sm ghost" id="lqPrint">اطبعه</button></div>
+    <nav class="subnav" aria-label="الشابترات"><div class="in" id="lqn">${lawSheetNav(chOf).map(x=>`<a href="#laws" data-s="${x[0]}"><b>${x[1]}</b>${esc(x[2])}</a>`).join('')}</div></nav>`+lawSheetHTML(chOf);
+  $('#lqPrint').addEventListener('click',()=>window.print());
+  cleanup.push(lawSheetFit(view));
+  const nav=$('#lqn');
+  $$('a',nav).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById(a.dataset.s);if(!t)return;
+    const top=(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top'))||64)+nav.parentNode.offsetHeight+10;
+    const y=t.getBoundingClientRect().top+scrollY-top;window.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches||Math.abs(y-scrollY)>2500?'auto':'smooth'})}));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;$$('a',nav).forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id));const a=$(`a[data-s="${e.target.id}"]`,nav);if(a)nav.scrollTo({left:a.offsetLeft-nav.offsetWidth/2+a.offsetWidth/2,behavior:'auto'})}),{rootMargin:'-25% 0px -65% 0px'});
+  $$('.lqc',view).forEach(s=>io.observe(s));cleanup.push(()=>io.disconnect());
+};
 
 COURSE.chapters.forEach(c=>c.weight=(window.WEIGHTS||{})[c.id]||0);
 route();

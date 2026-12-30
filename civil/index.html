@@ -323,9 +323,168 @@ svg text{user-select:none;-webkit-user-select:none}
 .syncfoot[hidden]{display:none}
 .sync-dot{width:8px;height:8px;border-radius:50%;background:var(--ink3);flex:none}.sync-dot.ok{background:var(--grn)}
 @media (prefers-color-scheme: dark){:root:not([data-theme=light]){--paper:#111316;--paper2:#16191D;--card:#1A1D21;--ink:#ECE8E1;--ink2:#A2A6AB;--ink3:#767B81;--line:#2B3036;--acc:#FF7C35;--acc-s:#3A2418;--blue:#79A8EA;--blue-s:#172235;--yel:#F5C23C;--yel-s:#3A3014;--grn:#5DBB84;--grn-s:#15301F;--red:#F0685C;--red-s:#3B1A17;--grid:rgba(121,168,234,.09);--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -10px rgba(0,0,0,.6);--sh2:0 2px 6px rgba(0,0,0,.5),0 18px 40px -12px rgba(0,0,0,.7);--soil:#6E5638;--soil2:#8A6C46;--conc:#4A4D52;--steel:#8E99A6}}</style>
+<style id="lawsheet">
+.lqs{--q-ink:var(--ink);--q-ink2:var(--ink2);--q-ink3:var(--ink3);--q-line:var(--line);--q-bg:color-mix(in srgb,var(--paper2) 50%,var(--card));--q-acc:var(--acc);--q-num:Changa,Kufam,sans-serif;--q-head:Kufam,Alex,sans-serif}
+/* ---------- القوانين (formula sheet) ---------- */
+.lqs{--q-m:"STIX Two Text","STIX Two Math","Cambria Math","Times New Roman","Liberation Serif",serif}
+.lqc{margin-top:18px;padding:18px 20px 4px;min-width:0}
+.lqc header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center;padding-bottom:12px}
+.lqc header .n{grid-row:1/3;font-family:var(--q-num);font-weight:600;font-size:46px;line-height:.9;color:var(--q-acc);direction:ltr;min-width:26px;text-align:center}
+.lqc header h2{font-family:var(--q-head);font-size:20px;font-weight:700;line-height:1.35;margin:0;min-width:0;overflow-wrap:anywhere;color:var(--q-ink)}
+.lqc header .en{font-family:var(--q-num);font-size:12.5px;letter-spacing:.08em;color:var(--q-ink3);direction:ltr;text-align:right;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
+.lq{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:14px 0;border-top:1px solid var(--q-line);min-width:0}
+.lq h3{font-family:var(--q-head);font-size:16px;font-weight:700;line-height:1.4;margin:0;color:var(--q-ink)}
+.lq p{font-size:14.5px;line-height:1.65;margin:0;color:var(--q-ink2);max-width:none}
+.lq p b{font-weight:700;color:var(--q-ink)}
+.lqx{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 28px;direction:ltr;background:var(--q-bg);border-radius:14px;padding:10px 12px;min-width:0;color:var(--q-ink)}
+.lqf{font-family:var(--q-m);line-height:1.45;text-align:center;min-width:0;max-width:100%;text-wrap:balance}
+.lqf i,.lqm i{font-style:italic}
+.lqf sub,.lqf sup,.lqm sub,.lqm sup{font-size:.68em;line-height:0}
+.lqb{white-space:nowrap}
+.lqr{display:inline-block;vertical-align:middle;text-align:center;margin:0 .12em;white-space:nowrap}
+.lqr>span{display:block;padding:.06em .28em;line-height:1.28}
+.lqr>span+span{border-top:1.2px solid currentColor}
+.lqq{display:inline-flex;vertical-align:middle;align-items:stretch;white-space:nowrap}
+.lqq>svg{width:.55em;flex:none;overflow:visible}
+.lqq>svg path{fill:none;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.lqq>span{border-top:1.2px solid currentColor;padding:0 .12em;margin-top:.04em}
+.lqm{font-family:var(--q-m);direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.lq p .lqm{color:var(--q-ink);font-size:1.06em;line-height:1.3}
+.lqd{display:flex;flex-wrap:wrap;gap:3px 18px;font-size:13.5px;line-height:1.6;color:var(--q-ink2);min-width:0}
+.lqd>span{white-space:nowrap}
+.lqd .lqm{color:var(--q-acc);font-size:1.16em;line-height:1.2;margin-inline-end:3px}
+.lqk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 28px;padding-bottom:10px}
+.lqk>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--q-line);font-size:13.5px;color:var(--q-ink2);min-width:0}
+.lqk .lqm{color:var(--q-ink);font-size:16px;white-space:normal}
+@media (min-width:760px){
+  .lqc{padding:20px 26px 6px}
+  .lq{grid-template-columns:minmax(0,1.12fr) minmax(0,1.2fr) minmax(0,.8fr);grid-template-rows:auto 1fr;gap:2px 22px;align-items:start}
+  .lq h3{grid-area:1/1}.lq p{grid-area:2/1}
+  .lqx{grid-area:1/2/3/3;align-self:center}
+  .lqd{grid-area:1/3/3/4;align-self:center}.lqd>span{white-space:normal}
+}
+@media screen{.lqf{font-size:var(--fs,19px)}.lqf.one{white-space:nowrap}}
+@page lawsheet{size:A4;margin:9mm 9mm 8mm}
+@media print{
+  body:has(.lqs){page:lawsheet}
+  .lqs{--q-ink:#111;--q-ink2:#222;--q-ink3:#666;--q-line:#cfc9be;--q-bg:none;--q-acc:#b3261b;columns:2;column-gap:7mm;column-rule:.2mm solid #cfc9be}
+  .lqc{margin:0 0 1.6mm;padding:0;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;overflow:visible;box-decoration-break:clone}
+  .lqc header{display:flex;align-items:baseline;gap:2mm;padding:0 0 .5mm;border-bottom:.45mm solid var(--q-ink);break-after:avoid;break-inside:avoid}
+  .lqc header .n{font-size:14pt;line-height:1;min-width:0}
+  .lqc header h2{font-size:11pt;line-height:1.3}
+  .lqc header .en{display:none}
+  .lq{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 3mm;padding:.7mm 0 .8mm;break-inside:avoid}
+  .lq:first-of-type{border-top:0}
+  .lq h3{font-size:10pt;line-height:1.3;flex:0 1 auto}
+  .lqx{flex:1 1 auto;justify-content:flex-end;padding:0;gap:0 4.5mm;border-radius:0;background:none}
+  [dir=rtl] .lqx{justify-content:flex-start}
+  .lqf{font-size:11.5pt;line-height:1.2;text-align:left}
+  .lqr>span{line-height:1.1;padding:0 .25em}
+  .lq::after{content:"";order:1;flex:1 0 100%;height:0}
+  .lq p{order:2;font-size:10pt;line-height:1.32;flex:0 1 auto}
+  .lqd{order:2;font-size:10pt;line-height:1.3;gap:0 3.2mm;flex:0 1 auto;margin-inline-end:auto}
+  .lqd .lqm{font-size:1.08em}
+  .lqk{display:flex;flex-wrap:wrap;gap:0 5mm;padding:0}
+  .lqk>div{padding:.3mm 0;font-size:10pt;border-top:0;gap:1.5mm}
+  .lqk .lqm{font-size:11pt}
+}
+@media print{.rv-head p,.rv-nav{display:none!important}.wrap{padding:0!important;max-width:none!important}.rv-head h2{font-size:15pt;color:#111!important;margin:0 0 1.5mm}.lqc header .n{font-weight:700}}
+</style>
 </head>
 <body>
-<div id="app"><div class="noscript" id="nojs"><h2 style="font-family:Kufam,sans-serif;margin:0 0 8px">ملف مذاكرة Civil Engineering</h2><p>الملف ده تفاعلي ومحتاج JavaScript. لو فاتح من تطبيق <b>Files</b> على الآيفون أو الآيباد مش هيشتغل — افتحه من <b>Safari</b> أو <b>Chrome</b>، أو افتح اللينك اللي اتبعتلك.</p></div></div><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script>if(!window.gsap){window.gsap={__shim:true};}</script><script>window.COURSE={
+<div id="app"><div class="noscript" id="nojs"><h2 style="font-family:Kufam,sans-serif;margin:0 0 8px">ملف مذاكرة Civil Engineering</h2><p>الملف ده تفاعلي ومحتاج JavaScript. لو فاتح من تطبيق <b>Files</b> على الآيفون أو الآيباد مش هيشتغل — افتحه من <b>Safari</b> أو <b>Chrome</b>، أو افتح اللينك اللي اتبعتلك.</p></div></div><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script>if(!window.gsap){window.gsap={__shim:true};}</script><script>
+window.LAWSHEET=[
+{c:2,laws:[
+['Dead load',['Dead load = Volume × ρ'],'دايمًا موجود ومش بيتغير مع الوقت.',{'Volume':'حجم العنصر','ρ':'كثافة المادة'}],
+['Wind load',['Wind load ∝ V^2'],'السرعة `× 2` تخلي الحمل `× 4`، و `× 3` تخليه `× 9`.',{'V':'سرعة الرياح'}],
+['وحدات الأحمال',['Slab: "t/m^2"','Beam: "t/m"','Column: "t"'],'الوحدة على شكل العنصر: مساحة، أو طول، أو نقطة.',{}],
+]},
+{c:3,laws:[
+['معادلات الاتزان',['ΣF_x = 0','ΣF_y = 0','ΣM = 0'],'أي منشأ ثابت لازم يحقق التلاتة.',{'ΣF_x':'القوى الأفقية','ΣF_y':'القوى الرأسية','ΣM':'العزوم'}],
+['العزم',['M = P × d'],'الذراع **عمودي** على القوة. ولو القوة بتعدي من النقطة عزمها صفر.',{'M':'العزم','P':'القوة','d':'الذراع'}],
+['مجاهيل كل support',['Roller = 1','Hinge = 2','Fixed = 3','Link = 1'],'عدد الحركات اللي بيمنعها. والـ link قوته في اتجاه العضو.',{}],
+['شرط الحل',['Unknowns = 3 + h'],'3 معادلات للكل، ومعادلة زيادة لكل hinge داخلي.',{'h':'hinges داخلية'}],
+['معادلة الـ hinge',['ΣM_{hinge} = 0 (one side)'],'خد **جزء واحد بس**. لو أخدت المنشأ كله هتطلع `0 = 0`.',{}],
+['حمل موزع منتظم',['R = w L  at  {L|2}'],'المحصلة في نص الحمل.',{'R':'المحصلة','w':'شدة الحمل','L':'طول الحمل'}],
+['حمل مثلث',['R = {w L|2}  at  {2L|3}'],'المسافة من الطرف **الصفر**، يعني `L/3` من الطرف الكبير.',{}],
+['شبه المنحرف',['R = R_1 + R_2'],'قسّمه مستطيل ومثلث، وكل واحد محصلته في مكانها.',{'R_1, R_2':'مستطيل ومثلث'}],
+['حمل مايل 3 : 4',['P_4 = {4|5} P','P_3 = {3|5} P'],'كل مركبة على حسب الضلع اللي قصادها. يعني `10 "t"` بتبقى `8 "t"` و `6 "t"`.',{'P_4':'قصاد الـ 4','P_3':'قصاد الـ 3'}],
+['Link مايل `45°`',['X = Y = {F|√{2}}'],'المركبتين متساويتين، فمجهول واحد بيكفي.',{'X, Y':'مركبتين القوة','F':'قوة الـ link'}],
+['عزم لوحده على جزء',['Y = {M|L}'],'بيتقاوم بقوتين **متساويتين ومتعاكستين** عند الطرفين.',{'Y':'رد الفعل','L':'طول الجزء'}],
+]},
+{c:4,laws:[
+['One-way slab',['{L|L_s} > 2'],'الحمل بيمشي في الاتجاه القصير بس.',{'L':'الطول الكبير','L_s':'الطول القصير'}],
+['Two-way slab',['{L|L_s} ≤ 2'],'الحمل في الاتجاهين، والقصير بياخد أكتر.',{}],
+['حماية الـ flat slab من الـ punching',['LL > 3 → Drop panel','LL > 6 → Column head','LL > 10 → Both'],'الحمل الحي بالـ `"kN/m^2"`.',{'LL':'الحمل الحي'}],
+]},
+{c:5,laws:[
+['Combined footing',['Resultant = Centroid'],'محصلة العمودين لازم تعدي من **مركز** القاعدة.',{'Resultant':'المحصلة','Centroid':'مركز القاعدة'}],
+['عدد الجسات',['Boreholes ≥ 2'],'لو نتيجة الجستين مختلفة خد جسة زيادة.',{'Boreholes':'الجسات'}],
+]},
+{c:6,laws:[
+['Stiffness',['Stiffness = E = slope'],'ميل الجزء المستقيم في منحنى الـ stress–strain.',{'E':'معامل المرونة'}],
+['Toughness',['Toughness = area under curve'],'الـ strength والـ plasticity مع بعض.',{'Toughness':'المتانة'}],
+]},
+{c:7,laws:[
+['الخرسانة',['Concrete = Cement + Sand + Gravel + Water + Admixtures'],'الركام لوحده حوالي `70%` من الحجم.',{'Admixtures':'إضافات'}],
+['الأسمنت',['Cement = Clinker + Gypsum (3–6%)'],'الجبس بيأخّر زمن الشك. والحرق عند `1300–1500 "°C"`.',{'Clinker':'ناتج الفرن','Gypsum':'الجبس'}],
+['مركبات المقاومة',['"C_3S + C_2S" = 70–80%'],'الـ `"C_3S"` للمقاومة المبكرة، والـ `"C_2S"` للمدى الطويل.',{'"C_3S"':'Alite','"C_2S"':'Belite'}],
+['تفاعل الأسمنت مع المية',['"2C_3S + 6H → C_3S_2H_3 + 3CH"','"2C_2S + 4H → C_3S_2H_3 + CH"'],'الناتج المهم هو الـ C-S-H، والـ `"C_3S"` بيطلّع CH أكتر.',{'"H"':'المية','"C_3S_2H_3"':'الـ C-S-H','"CH"':'هيدروكسيد الكالسيوم'}],
+['Blaine (النعومة)',['Fineness ≥ 2250 "cm^2/g"'],'والـ OPC العادي من 2600 لـ 3000. و `"1 cm^2 = 100 mm^2"`.',{'Fineness':'النعومة'}],
+['Vicat (الشك الابتدائي)',['Initial set: 5 "mm"'],'لما الإبرة توقف على بعد `5 "mm"` من القاع.',{}],
+]},
+{c:8,laws:[
+['Impact و Crushing value',['Value = {W_{2.36}|W_{sample}} × 100'],'الـ impact بيتضرب 15 ضربة، والـ crushing بيتحمّل لـ `400 "kN"`.',{'W_{2.36}':'وزن المارّ','W_{sample}':'وزن العينة'}],
+['Retained %',['Retained % = {W_{cum}|W_{total}} × 100'],'الـ cumulative = المحجوز على المنخل وكل اللي فوقه.',{'W_{cum}':'المحجوز التراكمي','W_{total}':'الوزن الكلي'}],
+['Passing %',['Passing % = 100 − Retained %'],'هي اللي بتترسم في منحنى التدرج.',{}],
+['Fineness modulus',['FM = {Σ Retained %|100}'],'الـ fine من 2.3 لـ 3.1، والـ coarse من 5 لـ 8.',{'FM':'معامل النعومة'}],
+['Nominal maximum size',['Passing ≥ 95%'],'الـ NMS هو **أصغر** منخل بيحقق الشرط ده.',{'NMS':'أكبر مقاس'}],
+['الحبيبات حسب المقاس',['Fine: d ≤ 4 "mm"','Coarse: d > 4 "mm"'],'المواصفة المصرية. والـ ASTM بتقول `4.75 "mm"`.',{'d':'مقاس الحبيبة'}],
+['الركام حسب الوزن',['Light: G_s < 2.4','Normal: 2.4 – 2.8','Heavy: G_s > 2.8'],'الـ heavy وزنه بيوصل لـ `6400 "kg/m^3"`.',{'G_s':'الوزن النوعي'}],
+]},
+];
+/* ===================== القوانين: every formula of the course on one short sheet =====================
+   window.LAWSHEET = [{c:chapterId, laws:[[name, [formulas], idea, {symbol:meaning}]]}, …, {k,e,list:[[formula,label]]}]
+   Formula markup: x_1 x_{ab} subscript · x^2 x^{ab} superscript · {a|b} fraction · "…" upright text · √{…} root (¦ prints a bar inside {})
+   A symbol is defined once, where it first appears; it is defined again only when its meaning changes. */
+(function(){
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const ROOT='<svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.5 12 3 10.4 6 19 9.8.8"/></svg>';
+  let up=false; /* "…" keeps units and chemical names upright */
+  const run=s=>{const e=esc(s.replace(/¦/g,'|'));return up?e:e.replace(/(^|[^A-Za-z&])([A-Za-zα-ωμ]|d[a-zRΦ]|j[A-Z]|AB)(?![A-Za-z;])/g,'$1<i>$2</i>')};
+  function parse(s,p,stop){
+    let out='',buf='';const flush=()=>{out+=run(buf);buf=''};
+    const arg=()=>{if(s[p]==='{'){const r=parse(s,p+1,'}');p=r.p+1;return r.h}const c=s[p++];return run(c)};
+    while(p<s.length&&!stop.includes(s[p])){
+      const c=s[p];
+      if(c==='"'){flush();up=!up;p++}
+      else if(c==='_'||c==='^'){p++;const prev=buf;buf='';out+=run(prev);const t=c==='_'?'sub':'sup';out+=`<${t}>${arg()}</${t}>`}
+      else if(c==='√'){p++;flush();out+=`<span class="lqq">${ROOT}<span>${arg()}</span></span>`}
+      else if(c==='{'){flush();const n=parse(s,p+1,'|');const d=parse(s,n.p+1,'}');p=d.p+1;out+=`<span class="lqr"><span>${n.h}</span><span>${d.h}</span></span>`}
+      else{buf+=c;p++}
+    }
+    flush();return{h:out,p};
+  }
+  const M=s=>parse(s,0,'').h.replace(/\((<i>.<\/i>\/<i>.<\/i>,[^()]*)\)/g,'<span class="lqb">($1)</span>').replace(/\((<i>.<\/i> [−+] <i>.<\/i>)\)/g,'<span class="lqb">($1)</span>');
+  const say=s=>s.split(/(`[^`]+`[.،:]?)/).map(x=>x[0]==='`'?`<span class="lqb"><span class="lqm">${M(x.slice(1,x.lastIndexOf('`')))}</span>${x.slice(x.lastIndexOf('`')+1)}</span>`:esc(x).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')).join('');
+  const D=window.LAWSHEET;
+  window.LAWS_N=D.reduce((s,g)=>s+(g.laws?g.laws.length:0),0);
+  window.LAWS_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 6.5V4.5H6.5l6 7.5-6 7.5h11v-2"/></svg>';
+  const law=l=>`<div class="lq"><h3>${say(l[0])}</h3><div class="lqx">${l[1].map(f=>`<span class="lqf">${M(f)}</span>`).join('')}</div><p>${say(l[2])}</p>${Object.keys(l[3]).length?`<div class="lqd">${Object.entries(l[3]).map(([k,v])=>`<span><span class="lqm">${M(k)}</span> ${esc(v)}</span>`).join('')}</div>`:''}</div>`;
+  /* chap(id) -> {ar,en} */
+  window.lawSheetHTML=chap=>`<div class="lqs">${D.map(g=>g.laws?
+    `<section class="card lqc" id="lq-${g.c}"><header><span class="n">${g.c}</span><h2>${esc(chap(g.c).ar)}</h2><span class="en">${esc(chap(g.c).en)}</span></header>${g.laws.map(law).join('')}</section>`:
+    `<section class="card lqc" id="lq-k"><header><span class="n">π</span><h2>${esc(g.k)}</h2><span class="en">${esc(g.e)}</span></header><div class="lqk">${g.list.map(r=>`<div><span class="lqm">${M(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div></section>`).join('')}</div>`;
+  /* keep each formula on one line: shrink a wide one a little, and let it wrap only when it still doesn't fit */
+  window.lawSheetFit=root=>{const F=[...root.querySelectorAll('.lqf')];
+    const fit=()=>{F.forEach(f=>{f.style.removeProperty('--fs');f.classList.add('one')});
+      const R=F.map(f=>{const s=getComputedStyle(f.parentNode);return (f.parentNode.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight))/f.scrollWidth});
+      F.forEach((f,i)=>{if(R[i]>=1)return;const z=Math.floor(19*R[i]*10)/10-.2;if(z>=14.5)f.style.setProperty('--fs',z+'px');else{f.classList.remove('one');f.style.setProperty('--fs','17px')}})};
+    fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);return()=>removeEventListener('resize',fit)};
+  window.lawSheetNav=chap=>D.map(g=>g.laws?[`lq-${g.c}`,g.c,chap(g.c).ar]:['lq-k','π',g.k]);
+})();
+</script>
+<script>window.COURSE={
  title:'Civil Engineering · CIV119',
  midBoundary:5,
  intro:'من مراحل المشروع للأحمال وردود الأفعال والبلاطات والأساسات، لحد خواص المواد والأسمنت والركام. كل درس مضغوط، فيه رسومات متحركة، وتحته أسئلة الامتحانات القديمة بنصها الإنجليزي.',
@@ -3134,7 +3293,7 @@ function renderDrawer(){
   if(drawerTab==='m') renderMistakes(body,true); else renderToc(body);
 }
 function renderToc(body){
-  var html='<div class="toc"><a href="#home">🏠 الرئيسية</a><a href="#how">🧭 إزاي هنشتغل</a><a href="#review">🌙 مراجعة ليلة الامتحان</a>';
+  var html='<div class="toc"><a href="#home">🏠 الرئيسية</a><a href="#how">🧭 إزاي هنشتغل</a><a href="#review">🌙 مراجعة ليلة الامتحان</a><a href="#laws">📐 القوانين</a>';
   C.chapters.forEach(function(ch){
     if(ch.id===1) html+='<div class="dim" style="margin:12px 0 4px"><b>الجزء الأول · الميدتيرم</b></div>';
     if(ch.id===MID_PART_LAST+1) html+='<div class="dim" style="margin:12px 0 4px"><b>الجزء التاني · الفاينل</b></div>';
@@ -3359,11 +3518,12 @@ function vHome(){
     ['#chapters','book','الشرح',C.chapters.length+' شابترات · '+LORDER.length+' درس، كل درس فيه رسومات متحركة وأسئلته.'+strip],
     ['#how','compass','إزاي هنشتغل','الخطة بالترتيب، وإزاي تستفيد من كل جزء في الفايل.'],
     ['#review','moon','مراجعة ليلة الامتحان','المنهج كله في قعدة واحدة: أهم النقط، شيت سريع، الفخاخ، وأكتر الأسئلة اتكررت بإجاباتها. وفي الآخر اختبار سريع.'],
+    ['#laws','laws','القوانين','كل قوانين المنهج في شيت واحد مختصر: '+isoNum(window.LAWS_N)+' قانون بفكرتهم ومعنى رموزهم. راجعه قبل ما تبدأ تحل.'],
     ['#mids','clock','امتحانات الميد التجريبية','3 امتحانات بتوقيت حقيقي ('+isoNum('60 min')+') على الجزء الأول بس.'],
     ['#finals','crane','امتحانات الفاينل التجريبية','3 امتحانات بتوقيت حقيقي ('+isoNum('180 min')+') على المنهج كله.'],
     ['#papers','archive','الامتحانات الأصلية',EX.papers.length+' امتحانات بترتيبها وأرقامها الأصلية، بالإجابات المتصححة.']
   ];
-  tiles.forEach(function(t){ var a=h('a',{cls:'card tile',href:t[0]}); a.innerHTML='<div class="ic">'+ICON[t[1]]+'</div><h3>'+t[2]+'</h3><p>'+t[3]+'</p>'; g.appendChild(a); });
+  tiles.forEach(function(t){ var lw=t[1]==='laws', a=h('a',{cls:'card tile'+(lw?' wide':''),href:t[0]}); a.innerHTML='<div class="ic">'+(lw?window.LAWS_ICON:ICON[t[1]])+'</div>'+(lw?'<div style="flex:1;min-width:0">':'')+'<h3>'+t[2]+'</h3><p>'+t[3]+'</p>'+(lw?'</div>':''); g.appendChild(a); });
   var mt=h('button',{cls:'card tile wide'}); mt.innerHTML='<div class="ic" style="background:var(--red-s);color:var(--red)">'+ICON.notebook+'</div><div style="flex:1;min-width:0"><h3>أسئلتي الغلط <span class="pill r">'+isoNum(openMist())+' مستنيين</span></h3><p>أي سؤال تغلط فيه أول مرة في أي حتة بيتسجل هنا مقسّم بالشابتر، وبيفضل لحد ما تحله صح من جوه الدفتر نفسه.</p></div><span class="btn sm">افتح النوتة</span>';
   mt.onclick=function(){ openDrawer('m'); };
   g.appendChild(mt);
@@ -3737,6 +3897,21 @@ function vReviewRun(){
 }
 
 /* ---------- router ---------- */
+/* ---------- القوانين: the formula sheet page (data in window.LAWSHEET) ---------- */
+function vLaws(){
+  setCrumbs([['الرئيسية','home'],['القوانين']]);
+  var chap=function(id){ return CHI[id]; };
+  var w=go('<div class="rv-head"><h2>القوانين</h2><p class="muted">كل قوانين المنهج بترتيب الشابترات، ومع كل قانون فكرته ومعنى رموزه. الرمز متعرّف أول مرة يظهر بس، ولو معناه اتغيّر هتلاقيه متعرّف تاني. شابتر '+isoNum('1')+' حفظ ومفيهوش قوانين.</p></div><div class="rv-bar"><span class="pill g">'+isoNum(window.LAWS_N)+' قانون</span><span class="sp"></span><button class="btn sm l" id="lqPrint">اطبعه</button></div><nav class="rv-nav" id="lqn" aria-label="الشابترات">'+window.lawSheetNav(chap).map(function(x){ return '<a href="#laws" data-s="'+x[0]+'"><b class="num">'+x[1]+'</b>'+fmt(x[2])+'</a>'; }).join('')+'</nav>'+window.lawSheetHTML(chap));
+  $('#lqPrint',w).onclick=function(){ window.print(); };
+  window.lawSheetFit(w);
+  var nav=$('#lqn',w);
+  $$('a',nav).forEach(function(a){ a.onclick=function(e){ e.preventDefault(); var t=document.getElementById(a.dataset.s); if(t) window.scrollTo({top:window.scrollY+t.getBoundingClientRect().top-120,behavior:'smooth'}); }; });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; $$('a',nav).forEach(function(a){ a.classList.toggle('on',a.dataset.s===e.target.id); }); var a=$('a[data-s="'+e.target.id+'"]',nav); if(a&&nav.scrollWidth>nav.clientWidth) nav.scrollLeft=a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2; }); },{rootMargin:'-30% 0px -60% 0px'});
+    $$('.lqc',w).forEach(function(s){ io.observe(s); }); vReview._io=io;
+  }
+}
+
 function route(){
   if(vReview._io){ vReview._io.disconnect(); vReview._io=null; }
   if(vChapterAll._off){ vChapterAll._off(); vChapterAll._off=null; }
@@ -3751,6 +3926,7 @@ function route(){
   else if(hs==='papers') vPapers();
   else if(hs==='review') vReview();
   else if(hs==='review-run') vReviewRun();
+  else if(hs==='laws') vLaws();
   else if(hs==='mistakes') vMistakesPage(false);
   else if(hs==='mistakes-run') vMistakesPage(true);
   else if((m=hs.match(/^ch-(\d+)$/))) vChapter(+m[1]);
